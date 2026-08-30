@@ -52,7 +52,7 @@ export default function App() {
                   lang={lang}
                   onContactClick={() => setActivePage('contact')}
                 />
-                <LogoMarquee />
+                <LogoMarquee lang={lang} />
               </>
             )}
 

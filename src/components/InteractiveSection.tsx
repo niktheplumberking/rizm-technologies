@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { StatsTicker } from './StatsTicker';
 import { WindowSelector } from './WindowSelector';
 import { FlowerDecoration } from './FlowerDecoration';
+import { ScrollCubeReveal } from './ScrollCubeReveal';
 import { LanguageType } from './Navbar';
 
 interface InteractiveSectionProps {
@@ -119,7 +120,7 @@ export const InteractiveSection: React.FC<InteractiveSectionProps> = ({
           <StatsTicker lang={lang} />
         </div>
 
-        {/* 2. macOS Window Selector with Organic Flower blooming full-width overlay */}
+        {/* 2. macOS Window Selector with Organic Flower blooming on right and 3D Cube + RIZM on the Left */}
         <div className="w-full relative">
           {/* Full-viewport-width Flower Overlay Layer spanning left edge to right edge without distortion */}
           <div
@@ -127,6 +128,11 @@ export const InteractiveSection: React.FC<InteractiveSectionProps> = ({
             className="absolute inset-x-0 w-full aspect-[16/9] -top-28 sm:-top-36 md:-top-48 lg:-top-60 xl:-top-72 pointer-events-none select-none z-10 overflow-visible"
           >
             <FlowerDecoration className="w-full h-full" />
+          </div>
+
+          {/* Left-side Scroll-Driven 3D Cube + Emerging RIZM Animation (Vertically centered exactly between StatsTicker and Window Title) */}
+          <div className="absolute left-0 -top-12 sm:-top-16 md:-top-20 lg:-top-24 xl:-top-28 w-full h-[280px] sm:h-[360px] md:h-[440px] lg:h-[520px] xl:h-[560px] max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pointer-events-none z-20 flex items-center overflow-visible">
+            <ScrollCubeReveal lang={lang} />
           </div>
 
           <div data-parallax-layer="window" className="w-full relative z-30">
