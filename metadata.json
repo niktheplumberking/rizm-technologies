@@ -1,0 +1,6 @@
+{
+  "name": "RIZM — Digital Transformation",
+  "description": "The all-in-one Saudi businesses solutions platform for smart, cost-effective, revenue-driving technology integrations. Software, Automation, and AI Agents.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

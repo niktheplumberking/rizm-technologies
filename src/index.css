@@ -1,0 +1,267 @@
+@import "@fontsource/geist-sans";
+@import "@fontsource/geist-mono";
+@import "tailwindcss";
+
+/*
+  RIZM Brand Identity Guide V2 (2026) Color System & Typography:
+  - Deep Indigo (النيلي العميق): #0B1026 (60% background & canvas)
+  - Light Indigo (النيلي الفاتح): #141B3A (Surfaces & secondary containers)
+  - Off-White (الأبيض المائل): #F5F3EE (30% content, typography & marks)
+  - Indicative Purple (البنفسجي الإشاري): #8B5CF6 (10% key action & focal elements)
+  - Copper (النحاسي): #A87C2E (Rare accent for official seals & highlights)
+*/
+
+@theme {
+  --color-rizm-indigo: #0B1026;
+  --color-rizm-indigo-light: #141B3A;
+  --color-rizm-white: #F5F3EE;
+  --color-rizm-purple: #8B5CF6;
+  --color-rizm-copper: #A87C2E;
+  
+  --color-background: #0B1026;
+  --color-foreground: #F5F3EE;
+  --color-hero-sub: rgba(245, 243, 238, 0.82);
+
+  --font-sans: 'Geist', 'Geist Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Geist Mono', monospace;
+  --font-arabic: 'IBM Plex Sans Arabic', 'Geist', system-ui, sans-serif;
+}
+
+:root {
+  --background: #0B1026;
+  --foreground: #F5F3EE;
+  --rizm-indigo: #0B1026;
+  --rizm-indigo-light: #141B3A;
+  --rizm-purple: #8B5CF6;
+  --rizm-white: #F5F3EE;
+  --rizm-copper: #A87C2E;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Geist', 'Geist Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+.font-mono-brand {
+  font-family: 'Geist Mono', monospace;
+}
+
+.font-arabic-brand {
+  font-family: 'IBM Plex Sans Arabic', 'Geist', system-ui, sans-serif;
+}
+
+/* Glassmorphism & Liquid Glass matching RIZM Palette */
+.liquid-glass {
+  background: rgba(20, 27, 58, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(245, 243, 238, 0.08);
+  box-shadow: inset 0 1px 1px rgba(245, 243, 238, 0.12), 0 12px 40px rgba(11, 16, 38, 0.8);
+  position: relative;
+}
+
+/* RIZM Indicative Purple Action Button (البنفسجي للإجراء الواحد الأهم في الشاشة) */
+.btn-rizm-primary {
+  position: relative;
+  background-color: #8B5CF6;
+  color: #F5F3EE;
+  font-weight: 500;
+  border-radius: 9999px;
+  box-shadow: 0 0 24px rgba(139, 92, 246, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.btn-rizm-primary:hover {
+  background-color: #9d74f8;
+  box-shadow: 0 0 32px rgba(139, 92, 246, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.5);
+  transform: translateY(-1px);
+}
+
+.btn-rizm-primary:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* RIZM Secondary Glass Button */
+.btn-rizm-secondary {
+  position: relative;
+  background: rgba(245, 243, 238, 0.04);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 9999px;
+  color: #F5F3EE;
+  border: 1px solid rgba(245, 243, 238, 0.12);
+  box-shadow: inset 0 1px 1px rgba(245, 243, 238, 0.1);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.btn-rizm-secondary:hover {
+  background: rgba(245, 243, 238, 0.09);
+  border-color: rgba(245, 243, 238, 0.25);
+  box-shadow: inset 0 1px 1px rgba(245, 243, 238, 0.2), 0 0 20px rgba(139, 92, 246, 0.15);
+  transform: translateY(-1px);
+}
+
+.btn-rizm-secondary:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* Marquee Animation */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 22s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Swiper 3D Coverflow Stats Carousel */
+.swiper {
+  width: 100%;
+  height: 520px;
+  padding-bottom: 20px !important;
+  overflow: visible !important;
+}
+
+.swiper-slide {
+  width: 380px;
+  max-width: 85%;
+  height: 480px;
+  background-position: center;
+  background-size: cover;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.stat-card-outer {
+  padding: 6px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 480px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+}
+
+.swiper-slide-active .stat-card-outer {
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85), 0 0 50px rgba(139, 92, 246, 0.2);
+}
+
+.stat-card-inner {
+  background: rgba(0, 0, 0, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 23px;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+}
+
+.stat-title {
+  font-family: "Space Mono", "Geist Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #fff;
+  opacity: 0.8;
+}
+
+.stat-value {
+  font-size: clamp(54px, 5.5vw, 76px);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  color: #fff;
+  line-height: 1;
+  margin-top: 24px;
+}
+
+.stat-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 16px;
+}
+
+.stat-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 500;
+}
+
+.stat-detail .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.swiper-slide-active .stat-detail .dot {
+  background: #8B5CF6;
+  box-shadow: 0 0 6px rgba(139, 92, 246, 0.8);
+}
+
+.stat-footer {
+  padding: 12px 24px 10px;
+  font-family: "Space Mono", "Geist Mono", monospace;
+  font-size: 10px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.55);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+

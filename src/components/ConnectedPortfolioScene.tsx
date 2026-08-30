@@ -1,0 +1,865 @@
+import React, { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import {
+  Sparkles,
+  ArrowUpRight,
+  Shield,
+  Layers,
+  Cpu,
+  Zap,
+  Globe,
+  Terminal,
+  ChevronRight,
+  CheckCircle2,
+} from 'lucide-react';
+import { LanguageType } from './Navbar';
+
+gsap.registerPlugin(ScrollTrigger);
+
+interface ConnectedPortfolioSceneProps {
+  lang?: LanguageType;
+}
+
+// Portfolio & Service Item Definitions
+interface PortfolioCardData {
+  id: string;
+  tag: string;
+  tagAr: string;
+  title: string;
+  titleAr: string;
+  subtitle: string;
+  subtitleAr: string;
+  category: string;
+  categoryAr: string;
+  accentColor: string;
+  bgGradient: string;
+  imageTheme: 'fintech' | 'branding' | 'ai' | 'automation' | 'spatial' | 'cloud';
+  stats: string;
+  statsAr: string;
+}
+
+const BOTTOM_ROW_CARDS: PortfolioCardData[] = [
+  {
+    id: 'ai-platform',
+    tag: 'AI WORKFLOWS',
+    tagAr: 'منظومة الذكاء الاصطناعي',
+    title: 'Smarter. Move Faster.',
+    titleAr: 'أذكى وأسرع مع الذكاء الاصطناعي',
+    subtitle: 'Autonomous Agent Orchestration & Real-Time Reasoning',
+    subtitleAr: 'أتمتة الوكلاء الأذكياء والمعالجة الفورية',
+    category: 'AI & Machine Intelligence',
+    categoryAr: 'الذكاء الاصطناعي والتعلم الآلي',
+    accentColor: '#A855F7',
+    bgGradient: 'from-[#1e1035] via-[#120824] to-[#0a0515]',
+    imageTheme: 'ai',
+    stats: '120k Tasks/min',
+    statsAr: '١٢٠ ألف مهمة/دقيقة',
+  },
+  {
+    id: 'spatial-branding',
+    tag: 'BRAND & SPATIAL',
+    tagAr: 'الهوية والتجارب التفاعلية',
+    title: 'Building Brands That Resonate',
+    titleAr: 'بناء هويات استراتيجية مؤثرة',
+    subtitle: '50+ Enterprise Brands • 3D Spatial Interactions',
+    subtitleAr: 'أكثر من ٥٠ علامة تجارية • تجارب ثلاثية الأبعاد',
+    category: 'Bespoke Experience Design',
+    categoryAr: 'تصميم التجارب الرقمية الفائقة',
+    accentColor: '#F59E0B',
+    bgGradient: 'from-[#2b1e10] via-[#181108] to-[#0a0703]',
+    imageTheme: 'branding',
+    stats: '50+ Brands Launched',
+    statsAr: '+٥٠ علامة تم إطلاقها',
+  },
+  {
+    id: 'wavebank-card',
+    tag: 'FINTECH CORE',
+    tagAr: 'البنية المالية المتطورة',
+    title: 'Wavebank — Asset Treasury',
+    titleAr: 'ويف بنك — إدارة الأصول المتقدمة',
+    subtitle: 'Own the future of your assets with sub-millisecond settlement',
+    subtitleAr: 'امتلك مستقبل أصولك الرقمية بتسوية فورية فائقة السرعة',
+    category: 'FinTech & Core Banking Engines',
+    categoryAr: 'الأنظمة المصرفية والمالية الأساسية',
+    accentColor: '#8B5CF6',
+    bgGradient: 'from-[#18103c] via-[#0e0a24] to-[#060412]',
+    imageTheme: 'fintech',
+    stats: '45,000+ RPS',
+    statsAr: '+٤٥,٠٠٠ طلب/ثانية',
+  },
+  {
+    id: 'automation-system',
+    tag: 'ENTERPRISE AUTOMATION',
+    tagAr: 'الأتمتة المؤسسية',
+    title: 'Future of Smarter Automation',
+    titleAr: 'مستقبل الأتمتة الذكية المتكاملة',
+    subtitle: 'Zero-Downtime Microservices & Deterministic Pipelines',
+    subtitleAr: 'خدمات مصغرة بدون توقف وخطوط معالجة محكمة',
+    category: 'Mission-Critical Cloud Systems',
+    categoryAr: 'الأنظمة السحابية الحساسة',
+    accentColor: '#10B981',
+    bgGradient: 'from-[#0d281e] via-[#071711] to-[#030a07]',
+    imageTheme: 'automation',
+    stats: '99.999% Uptime',
+    statsAr: '٩٩.٩٩٩٪ استقرار تشغيلي',
+  },
+  {
+    id: 'spatial-webgl',
+    tag: '3D GRAPHICS',
+    tagAr: 'رسوميات ثلاثية الأبعاد',
+    title: 'Real-Time Spatial Web Engine',
+    titleAr: 'محرك الويب التفاعلي ثلاثي الأبعاد',
+    subtitle: 'Hardware-Accelerated WebGPU & Physics Shaders at 60fps',
+    subtitleAr: 'معالجة رسومية فورية ومحاكاة فيزيائية بسرعة ٦٠ إطاراً',
+    category: 'Spatial Web & Immersive 3D',
+    categoryAr: 'الويب التفاعلي والبيئات الغامرة',
+    accentColor: '#3B82F6',
+    bgGradient: 'from-[#0f1e3d] via-[#091124] to-[#040812]',
+    imageTheme: 'spatial',
+    stats: '60 FPS on Mobile',
+    statsAr: '٦٠ إطاراً على الهواتف',
+  },
+  {
+    id: 'sovereign-cloud',
+    tag: 'SOVEREIGN INFRA',
+    tagAr: 'البنية السحابية السيادية',
+    title: 'Saudi Sovereign Cloud Grid',
+    titleAr: 'الشبكة السحابية السيادية السعودية',
+    subtitle: 'Riyadh & Jeddah In-Kingdom GPU Clusters (<10ms latency)',
+    subtitleAr: 'عناقيد حوسبة ومعالجات داخل الرياض وجدة (<١٠ مللي ثانية)',
+    category: 'Edge Infrastructure & Sovereignty',
+    categoryAr: 'البنية التحتية الطرفية والسيادية',
+    accentColor: '#EC4899',
+    bgGradient: 'from-[#2e0e22] via-[#1a0813] to-[#0a0307]',
+    imageTheme: 'cloud',
+    stats: '< 10ms Latency',
+    statsAr: 'استجابة < ١٠ مللي ثانية',
+  },
+];
+
+const TOP_ROW_CARDS = [
+  {
+    id: 'top-sky',
+    tag: 'SPACE & DISCOVERY',
+    title: 'Venture Past Our Sky Across the Universe',
+    subtitle: 'Spatial exploration portals & interactive cosmic narratives',
+    color: '#8B5CF6',
+    bg: 'linear-gradient(135deg, #2b1f48 0%, #171128 50%, #0c0816 100%)',
+    badge: 'Spatial Media',
+  },
+  {
+    id: 'top-code',
+    tag: 'TALENT & EDTECH',
+    title: 'Launch Your High-Impact Career',
+    subtitle: 'Next-generation engineering academies and interactive simulators',
+    color: '#10B981',
+    bg: 'linear-gradient(135deg, #102e24 0%, #091a14 50%, #040d0a 100%)',
+    badge: 'EdTech Platform',
+  },
+  {
+    id: 'top-city',
+    tag: 'URBAN & SMART CITIES',
+    title: 'Shaping Tomorrow with Vision and Action',
+    subtitle: 'Digital twins and real-time infrastructure telemetries',
+    color: '#3B82F6',
+    bg: 'linear-gradient(135deg, #132442 0%, #0b1426 50%, #050a13 100%)',
+    badge: 'Smart Cities',
+  },
+  {
+    id: 'top-nature',
+    tag: 'CLEANTECH',
+    title: 'Sovereign Energy & Planetary Monitoring',
+    subtitle: 'Environmental sensor telemetry and predictive AI forecasting',
+    color: '#F59E0B',
+    bg: 'linear-gradient(135deg, #38240f 0%, #1e1308 50%, #0c0703 100%)',
+    badge: 'Clean Energy',
+  },
+  {
+    id: 'top-cyber',
+    tag: 'CYBERSECURITY',
+    title: 'Zero-Trust Autonomous Security Fabric',
+    subtitle: 'Cryptographic identity enforcement & automated threat shields',
+    color: '#EC4899',
+    bg: 'linear-gradient(135deg, #380f28 0%, #1f0816 50%, #0d0309 100%)',
+    badge: 'Zero Trust',
+  },
+];
+
+export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = ({
+  lang = 'en',
+}) => {
+  const isArabic = lang === 'ar';
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const topRowRef = useRef<HTMLDivElement | null>(null);
+  const pastWorkHeaderRef = useRef<HTMLDivElement | null>(null);
+  const whatWeDoContentRef = useRef<HTMLDivElement | null>(null);
+  const [activeVerticalIndex, setActiveVerticalIndex] = useState(0);
+
+  // Mouse tilt tracked via ref for smooth 60fps interaction without React re-renders
+  const mouse = useRef({ x: 0, y: 0, targetX: 0, targetY: 0 });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rx = (e.clientX - window.innerWidth / 2) / (window.innerWidth / 2);
+    const ry = (e.clientY - window.innerHeight / 2) / (window.innerHeight / 2);
+    mouse.current.targetX = Math.max(-1, Math.min(1, rx));
+    mouse.current.targetY = Math.max(-1, Math.min(1, ry));
+  };
+
+  const handleMouseLeave = () => {
+    mouse.current.targetX = 0;
+    mouse.current.targetY = 0;
+  };
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const container = containerRef.current;
+      if (!container) return;
+
+      const FOCAL_INDEX = 2;
+      const cardCount = BOTTOM_ROW_CARDS.length;
+
+      // 4. Responsive dimensions & Grid Alignment for right-side vertical card column
+      const getMetrics = () => {
+        const isMobile = window.innerWidth < 768;
+        const isTablet = window.innerWidth < 1024;
+        const isWide = window.innerWidth >= 1440;
+        const cardWidth = isMobile ? 300 : isTablet ? 360 : 420;
+        const cardH = isMobile ? 190 : isTablet ? 230 : 260;
+        const cardGap = isMobile ? 12 : 16;
+        const cardPitch = cardWidth + cardGap;
+
+        // Desktop right-side grid column alignment
+        const vCenterX = isMobile
+          ? 0
+          : isTablet
+          ? isArabic ? -230 : 230
+          : isWide
+          ? isArabic ? -390 : 390
+          : isArabic ? -340 : 340;
+
+        return { isMobile, isTablet, isWide, cardWidth, cardH, cardGap, cardPitch, vCenterX };
+      };
+
+      // Pure frame render function for seamless positioning at any progress (0 to 1)
+      const renderScene = (progress: number) => {
+        // Smoothly interpolate mouse coordinates with damping
+        mouse.current.x += (mouse.current.targetX - mouse.current.x) * 0.15;
+        mouse.current.y += (mouse.current.targetY - mouse.current.y) * 0.15;
+
+        // 1. Top row movement & fast, clean exit (Phase 1 -> Phase 2: complete fade by progress 0.32)
+        if (topRowRef.current) {
+          const topProgress = Math.max(0, Math.min(1, (progress - 0.08) / 0.24));
+          const topOpacity = Math.max(0, 1 - Math.pow(topProgress, 1.4));
+          const topX = progress * 720; // moves right
+          const topY = -progress * 70;
+          topRowRef.current.style.transform = `translate3d(${topX}px, ${topY}px, 0)`;
+          topRowRef.current.style.opacity = `${topOpacity}`;
+          topRowRef.current.style.pointerEvents = topOpacity < 0.05 ? 'none' : 'auto';
+        }
+
+        // 2. Past work header fade out (starts at 0.18, gone by 0.38)
+        if (pastWorkHeaderRef.current) {
+          const headerProgress = Math.max(0, Math.min(1, (progress - 0.16) / 0.20));
+          const headerOpacity = Math.max(0, 1 - Math.pow(headerProgress, 1.4));
+          const headerY = -progress * 80;
+          pastWorkHeaderRef.current.style.transform = `translate3d(0, ${headerY}px, 0)`;
+          pastWorkHeaderRef.current.style.opacity = `${headerOpacity}`;
+          pastWorkHeaderRef.current.style.pointerEvents = headerOpacity < 0.1 ? 'none' : 'auto';
+        }
+
+        // 3. What We Do content reveal (Smooth entry between 0.36 -> 0.48, remains active until end)
+        if (whatWeDoContentRef.current) {
+          const whatWeDoProgress = Math.max(0, Math.min(1, (progress - 0.36) / 0.14));
+          const easeW = Math.pow(whatWeDoProgress, 1.2);
+          const contentX = (1 - easeW) * (isArabic ? 60 : -60);
+          whatWeDoContentRef.current.style.transform = `translate3d(${contentX}px, 0, 0)`;
+          whatWeDoContentRef.current.style.opacity = `${easeW}`;
+          whatWeDoContentRef.current.style.pointerEvents = easeW > 0.4 ? 'auto' : 'none';
+        }
+
+        const { isMobile, cardH, cardPitch, vCenterX } = getMetrics();
+
+        // Morph Weight w (0: pure horizontal, 1: pure vertical 3D cylinder carousel)
+        // Transitions from horizontal to vertical between progress 0.22 and 0.44
+        const morphStart = 0.22;
+        const morphEnd = 0.44;
+        const rawMorph = Math.max(0, Math.min(1, (progress - morphStart) / (morphEnd - morphStart)));
+        // Smooth Hermite cubic ease for seamless arc
+        const morphW = rawMorph * rawMorph * (3 - 2 * rawMorph);
+
+        // Horizontal scroll offset during Phase 1
+        const horizTravel = progress * 650;
+
+        // Vertical carousel continuous progress derived directly from ScrollTrigger phase (0.44 -> 1.00)
+        // verticalProgress = 0.00 -> card 1 active
+        // verticalProgress = 0.20 -> card 2 active
+        // verticalProgress = 0.40 -> card 3 active
+        // verticalProgress = 0.60 -> card 4 active
+        // verticalProgress = 0.80 -> card 5 active
+        // verticalProgress = 1.00 -> card 6 active
+        const verticalProgress = Math.max(0, Math.min(1, (progress - morphEnd) / (1.0 - morphEnd)));
+        const continuousProgress = verticalProgress * (cardCount - 1);
+
+        // Compute vertical carousel transform parameters using EXACT requested function math
+        const cards = cardRefs.current;
+        const h = window.innerHeight;
+
+        // Exact magnetic-center logic from original implementation
+        const roundedIndex = Math.round(continuousProgress);
+        const diffFromRound = continuousProgress - roundedIndex;
+
+        const easedDiff =
+          Math.sign(diffFromRound) *
+          Math.pow(Math.abs(diffFromRound) * 2, 4.2) /
+          2;
+
+        const virtualActiveIndex = roundedIndex + easedDiff;
+
+        // Synchronize active capability indicator with magnetic active index
+        const activeNavIndex = Math.min(
+          cardCount - 1,
+          Math.max(0, roundedIndex)
+        );
+        setActiveVerticalIndex(activeNavIndex);
+
+        // Apply transforms to each card
+        for (let i = 0; i < cardCount; i++) {
+          const card = cards[i];
+          if (!card) continue;
+
+          // --- HORIZONTAL STATE ---
+          const deltaH = i - FOCAL_INDEX;
+          const hX = deltaH * cardPitch - horizTravel + (isMobile ? 100 : 180);
+          const hY = isMobile ? 165 : 195; // Lower row horizontal center
+          const hZ = 0;
+          const hRotX = 0;
+          const hRotY = 0;
+          const hRotZ = 0;
+
+          // --- EXACT VERTICAL CAROUSEL MOTION ---
+          // Exact circular wrapping
+          let offset = i - virtualActiveIndex;
+          const halfCount = cardCount / 2;
+
+          while (offset > halfCount) offset -= cardCount;
+          while (offset < -halfCount) offset += cardCount;
+
+          const absOffset = Math.abs(offset);
+          const sign = Math.sign(offset);
+
+          // 3-Card Visibility Rule: Only 3 cards visible at a time (1 center, 1 above, 1 underneath)
+          let cardOpacity = '1';
+          if (morphW > 0.75) {
+            if (absOffset > 1.25) {
+              card.style.visibility = 'hidden';
+              card.style.opacity = '0';
+              continue;
+            } else if (absOffset > 1.0) {
+              const fadeOut = Math.max(0, 1 - (absOffset - 1.0) / 0.25);
+              card.style.visibility = 'visible';
+              cardOpacity = `${fadeOut.toFixed(3)}`;
+            } else {
+              card.style.visibility = 'visible';
+              cardOpacity = '1';
+            }
+          } else {
+            card.style.visibility = 'visible';
+            cardOpacity = '1';
+          }
+
+          const gap = 36;
+          const peekAmount = -55;
+          const D = 1350;
+
+          let y = 0;
+          let z = 0;
+          let rot = 0;
+
+          // CENTER -> FIRST ADJACENT
+          if (absOffset <= 1) {
+            const t = absOffset;
+            const easedT = t * t * (3 - 2 * t);
+
+            const targetY = cardH + gap;
+            y = -sign * (easedT * targetY);
+
+            z = 400 + easedT * (220 - 400);
+
+            rot = easedT * 132;
+          }
+
+          // FIRST ADJACENT -> VIEWPORT EDGE
+          else if (absOffset <= 2) {
+            const t = absOffset - 1;
+            const easedT = t * t * (3 - 2 * t);
+
+            const yStart = cardH + gap;
+            const zStart = 220;
+            const rotStart = 132;
+
+            const zEnd = -60;
+            const rotEnd = 175;
+
+            const sEnd = D / (D - zEnd);
+            const yEnd =
+              (h / 2 - peekAmount) / sEnd -
+              cardH / 2;
+
+            const currentY =
+              yStart + easedT * (yEnd - yStart);
+
+            y = -sign * currentY;
+            z = zStart + easedT * (zEnd - zStart);
+            rot = rotStart + easedT * (rotEnd - rotStart);
+          }
+
+          // VIEWPORT EDGE -> COMPLETELY OFFSCREEN
+          else {
+            const t = Math.min(absOffset - 2, 1);
+            const easedT = t * t * (3 - 2 * t);
+
+            const zStart = -60;
+            const rotStart = 175;
+
+            const zEnd3 = -250;
+            const rotEnd3 = 195;
+
+            const sEnd2 = D / (D - zStart);
+            const yEnd2 =
+              (h / 2 - peekAmount) / sEnd2 -
+              cardH / 2;
+
+            const sEnd3 = D / (D - zEnd3);
+            const yEnd3 =
+              (h / 2 + 100) / sEnd3 +
+              cardH / 2;
+
+            const currentY =
+              yEnd2 + easedT * (yEnd3 - yEnd2);
+
+            y = -sign * currentY;
+            z = zStart + easedT * (zEnd3 - zStart);
+            rot =
+              rotStart +
+              easedT * (rotEnd3 - rotStart);
+          }
+
+          const localCardRotation = -sign * rot;
+
+          // Keep optional mouse tilt ONLY on the active/front card
+          const centerFactor = Math.max(0, 1 - absOffset);
+
+          const maxTiltY = 15;
+          const maxTiltX = 12;
+
+          const activeTiltX =
+            -mouse.current.y *
+            maxTiltX *
+            centerFactor;
+
+          const activeTiltY =
+            mouse.current.x *
+            maxTiltY *
+            centerFactor;
+
+          const totalRotX =
+            localCardRotation + activeTiltX;
+
+          const totalRotY = activeTiltY;
+
+          // Exact depth / opacity behavior
+          const zIndexVal = Math.round(z + 600);
+          card.style.zIndex = zIndexVal.toString();
+          card.style.opacity = cardOpacity;
+
+          if (morphW >= 0.999) {
+            // Pure vertical carousel phase
+            card.style.transform = `
+              translateX(${vCenterX.toFixed(2)}px)
+              translateY(${y.toFixed(2)}px)
+              translateZ(${z.toFixed(2)}px)
+              rotateX(${totalRotX.toFixed(2)}deg)
+              rotateY(${totalRotY.toFixed(2)}deg)
+              rotateZ(-3deg)
+            `;
+          } else {
+            // Smooth curved handoff from horizontal marquee to initial vertical carousel state
+            const arcLift = Math.sin(morphW * Math.PI) * (i <= FOCAL_INDEX ? -70 : 40);
+            const curX = (1 - morphW) * hX + morphW * vCenterX;
+            const curY = (1 - morphW) * hY + morphW * y + arcLift;
+            const curZ = (1 - morphW) * hZ + morphW * z;
+            const curRotX = (1 - morphW) * hRotX + morphW * totalRotX;
+            const curRotY = (1 - morphW) * hRotY + morphW * totalRotY;
+            const curRotZ = (1 - morphW) * hRotZ + morphW * (-3);
+
+            card.style.transform = `
+              translateX(${curX.toFixed(2)}px)
+              translateY(${curY.toFixed(2)}px)
+              translateZ(${curZ.toFixed(2)}px)
+              rotateX(${curRotX.toFixed(2)}deg)
+              rotateY(${curRotY.toFixed(2)}deg)
+              rotateZ(${curRotZ.toFixed(2)}deg)
+            `;
+          }
+        }
+      };
+
+      // IMMEDIATELY render frame 0 so the cards are distributed horizontally from the first moment
+      renderScene(0);
+
+      // Master scroll timeline pinned for scrub (Generous distance so user views ALL 6 cards before release)
+      const st = ScrollTrigger.create({
+        trigger: container,
+        start: 'top top',
+        end: '+=5200',
+        pin: true,
+        scrub: 1,
+        anticipatePin: 1,
+        onUpdate: (self) => {
+          renderScene(self.progress);
+        },
+        onRefresh: (self) => {
+          renderScene(self.progress);
+        },
+      });
+
+      const handleResize = () => {
+        renderScene(st ? st.progress : 0);
+      };
+
+      window.addEventListener('resize', handleResize);
+
+      // Trigger an initial refresh
+      const timer = setTimeout(() => {
+        ScrollTrigger.refresh();
+        renderScene(st ? st.progress : 0);
+      }, 80);
+
+      return () => {
+        clearTimeout(timer);
+        window.removeEventListener('resize', handleResize);
+        st.kill();
+      };
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, [isArabic]);
+
+  return (
+    <section
+      ref={containerRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className="relative w-full h-screen bg-[#07080f] text-[#F5F3EE] overflow-hidden select-none flex items-center justify-center"
+      style={{
+        perspective: '1350px',
+        WebkitPerspective: '1350px',
+      }}
+    >
+      {/* Video Background - Main & Only Background with Smooth Vertical Crossfade Blend (Point 1) */}
+      <div className="absolute inset-0 w-full h-full pointer-events-none -z-30 overflow-hidden bg-black">
+        <video
+          src="/casestudies.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          className="w-full h-full object-cover object-center opacity-85 scale-105 rotate-180"
+          style={{
+            maskImage:
+              'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.5) 120px, black 280px, black calc(100% - 240px), transparent 100%)',
+            WebkitMaskImage:
+              'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.5) 120px, black 280px, black calc(100% - 240px), transparent 100%)',
+          }}
+        />
+        {/* Soft near-black blending overlays at top and bottom (200-300px transition zone) */}
+        <div className="absolute inset-0 bg-[#07080f]/25 pointer-events-none" />
+        <div className="absolute inset-x-0 top-0 h-64 sm:h-80 bg-gradient-to-b from-[#07080f] via-[#07080f]/80 to-transparent pointer-events-none z-0" />
+        <div className="absolute inset-x-0 bottom-0 h-64 sm:h-80 bg-gradient-to-t from-[#07080f] via-[#07080f]/80 to-transparent pointer-events-none z-0" />
+      </div>
+
+      {/* PHASE 1 & 2: "Our Past Work" Section Header */}
+      <div
+        ref={pastWorkHeaderRef}
+        className="absolute top-6 sm:top-8 md:top-10 inset-x-0 w-full max-w-6xl mx-auto px-6 z-30 flex flex-col items-center text-center transition-opacity pointer-events-auto"
+      >
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-mono tracking-widest text-[#8B5CF6] uppercase mb-2 sm:mb-3">
+          <Sparkles className="w-3 h-3" />
+          <span>{isArabic ? 'سجل الأعمال والأنظمة' : 'OUR PAST WORK • CASE STUDIES'}</span>
+        </div>
+        <h2
+          className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight text-white mb-2"
+          style={{ fontFamily: "'Geist', 'Geist Sans', -apple-system, sans-serif" }}
+        >
+          {isArabic ? 'سجل الأعمال والأنظمة الفائقة' : 'Architected for Scale, Proven in Production'}
+        </h2>
+        <p className="text-white/60 text-xs sm:text-sm md:text-base max-w-xl">
+          {isArabic
+            ? 'مجموعة مختارة من البنى التحتية والتطبيقات الرقمية الفائقة المنفذة بدقة هندسية عالية.'
+            : 'A continuous showcase of enterprise engines, spatial interfaces, and sovereign infrastructure.'}
+        </p>
+      </div>
+
+      {/* TOP ROW: Horizontal Marquee Row (Rear Layer: z-10, lower than bottom row) (Point 2) */}
+      <div
+        ref={topRowRef}
+        className="absolute top-[31%] sm:top-[29%] md:top-[27%] left-0 w-full flex items-center gap-3 sm:gap-4 pointer-events-none select-none z-10 will-change-transform"
+        style={{ transformStyle: 'preserve-3d' }}
+      >
+        <div className="flex gap-3 sm:gap-4 shrink-0 -translate-x-12 sm:-translate-x-24">
+          {TOP_ROW_CARDS.concat(TOP_ROW_CARDS).map((card, i) => (
+            <div
+              key={`${card.id}-${i}`}
+              className="w-[300px] sm:w-[360px] md:w-[420px] h-[190px] sm:h-[230px] md:h-[260px] rounded-2xl p-5 sm:p-6 flex flex-col justify-between border border-white/10 shrink-0 shadow-[0_16px_40px_rgba(0,0,0,0.8)] relative overflow-hidden group"
+              style={{
+                background: card.bg,
+              }}
+            >
+              {/* Card Ambient Glow */}
+              <div
+                className="absolute top-0 right-0 w-32 h-32 rounded-full blur-2xl opacity-20 pointer-events-none"
+                style={{ backgroundColor: card.color }}
+              />
+
+              <div className="flex items-center justify-between z-10">
+                <span className="text-[10px] sm:text-[11px] font-mono font-bold tracking-wider text-white/70 uppercase px-2.5 py-1 rounded bg-black/40 border border-white/10">
+                  {card.tag}
+                </span>
+                <span
+                  className="w-2 h-2 rounded-full"
+                  style={{ backgroundColor: card.color }}
+                />
+              </div>
+
+              <div className="z-10">
+                <h3
+                  className="text-lg sm:text-xl md:text-2xl font-bold text-white mb-1.5 leading-snug"
+                  style={{ fontFamily: "'Geist', 'Geist Sans', -apple-system, sans-serif" }}
+                >
+                  {card.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-white/60 line-clamp-2">
+                  {card.subtitle}
+                </p>
+              </div>
+
+              <div className="flex items-center justify-between text-[11px] text-white/40 pt-2 border-t border-white/10 z-10 font-mono">
+                <span>{card.badge}</span>
+                <span className="text-white/60">RIZM STUDIO</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* PHASE 3: "What We Do" Content Panel (Left Content Column on Desktop, Right on RTL) (Point 4) */}
+      <div
+        ref={whatWeDoContentRef}
+        className={`absolute inset-y-0 ${
+          isArabic
+            ? 'right-6 sm:right-12 md:right-16 lg:right-24 xl:right-32 text-right'
+            : 'left-6 sm:left-12 md:left-16 lg:left-24 xl:left-32 text-left'
+        } max-w-md lg:max-w-lg xl:max-w-xl flex flex-col justify-center z-40 opacity-0 pointer-events-none select-auto will-change-transform`}
+      >
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#8B5CF6]/15 border border-[#8B5CF6]/40 text-xs font-mono text-[#C084FC] uppercase mb-4 w-fit">
+          <Layers className="w-3.5 h-3.5" />
+          <span>{isArabic ? 'إمكانياتنا وخدماتنا' : 'WHAT WE DO • CORE CAPABILITIES'}</span>
+        </div>
+
+        <h2
+          className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-4 leading-[1.15]"
+          style={{ fontFamily: "'Geist', 'Geist Sans', -apple-system, sans-serif" }}
+        >
+          {isArabic ? (
+            <>
+              من الرؤية المعمارية إلى{' '}
+              <span className="bg-gradient-to-r from-[#8B5CF6] via-[#C084FC] to-[#EC4899] bg-clip-text text-transparent">
+                الأنظمة الفائقة
+              </span>
+            </>
+          ) : (
+            <>
+              From architectural vision to{' '}
+              <span className="bg-gradient-to-r from-[#8B5CF6] via-[#C084FC] to-[#EC4899] bg-clip-text text-transparent">
+                high-performance reality.
+              </span>
+            </>
+          )}
+        </h2>
+
+        <p className="text-white/70 text-sm sm:text-base leading-relaxed mb-6">
+          {isArabic
+            ? 'نصمم ونبني منتجات رقمية فريدة، منصات ويب تفاعلية ثلاثية الأبعاد، وبنى تحتية مصرفية وسحابية سيادية لا تقبل المساومة.'
+            : 'We design and engineer bespoke digital products, immersive 3D spatial platforms, and sovereign enterprise infrastructure.'}
+        </p>
+
+        {/* Dynamic Service Selector Badge based on Active Vertical Card */}
+        <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/15 backdrop-blur-xl mb-6 shadow-[0_12px_32px_rgba(0,0,0,0.5)]">
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-[11px] font-mono text-[#8B5CF6] uppercase font-bold tracking-wider">
+              {isArabic ? 'القدرة التشغيلية المحددة' : 'ACTIVE CORE DOMAIN'}
+            </span>
+            <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-white/10 text-white/80">
+              0{activeVerticalIndex + 1} / 0{BOTTOM_ROW_CARDS.length}
+            </span>
+          </div>
+          <div className="text-base sm:text-lg font-bold text-white mb-1">
+            {isArabic
+              ? BOTTOM_ROW_CARDS[activeVerticalIndex]?.titleAr
+              : BOTTOM_ROW_CARDS[activeVerticalIndex]?.title}
+          </div>
+          <div className="text-xs text-white/60 flex items-center gap-2">
+            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+            <span>
+              {isArabic
+                ? BOTTOM_ROW_CARDS[activeVerticalIndex]?.subtitleAr
+                : BOTTOM_ROW_CARDS[activeVerticalIndex]?.subtitle}
+            </span>
+          </div>
+        </div>
+
+        {/* Capability Tags List */}
+        <div className="flex flex-wrap gap-2 mb-6">
+          {BOTTOM_ROW_CARDS.map((item, idx) => (
+            <div
+              key={item.id}
+              className={`px-3 py-1 rounded-lg text-xs font-mono transition-all duration-300 ${
+                idx === activeVerticalIndex
+                  ? 'bg-[#8B5CF6] text-white font-bold shadow-[0_0_16px_rgba(139,92,246,0.5)]'
+                  : 'bg-white/5 border border-white/10 text-white/60 hover:text-white'
+              }`}
+            >
+              {isArabic ? item.tagAr : item.tag}
+            </div>
+          ))}
+        </div>
+
+        {/* Action Button */}
+        <div className="flex items-center gap-3">
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-black font-semibold text-sm hover:bg-[#F5F3EE] hover:scale-105 transition-all shadow-[0_4px_20px_rgba(255,255,255,0.2)] cursor-pointer"
+          >
+            <span>{isArabic ? 'ابدأ مشروعك معنا' : 'Engage With Studio'}</span>
+            <ArrowUpRight className="w-4 h-4" />
+          </a>
+        </div>
+      </div>
+
+      {/* TRANSFORMING BOTTOM ROW CARDS (Foreground Layer: z-20, sits ABOVE top row) (Point 2) */}
+      <div
+        ref={stageRef}
+        className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-20"
+        style={{
+          transformStyle: 'preserve-3d',
+        }}
+      >
+        {BOTTOM_ROW_CARDS.map((card, idx) => {
+          const isFocal = idx === 2; // Wavebank flagship card
+          return (
+            <div
+              key={card.id}
+              ref={(el) => (cardRefs.current[idx] = el)}
+              className="absolute w-[300px] sm:w-[360px] md:w-[420px] h-[190px] sm:h-[230px] md:h-[260px] rounded-2xl p-5 sm:p-6 flex flex-col justify-between border border-white/15 shrink-0 shadow-[0_24px_60px_rgba(0,0,0,0.95)] overflow-hidden pointer-events-auto will-change-transform"
+              style={{
+                backgroundColor: '#0c0c14',
+                background: `linear-gradient(135deg, ${card.accentColor}30 0%, #12121c 55%, #08080f 100%)`,
+                transform: `translate3d(${(idx - 2) * 436 + 180}px, 195px, 0px)`,
+                transformStyle: 'preserve-3d',
+                backfaceVisibility: 'visible',
+                boxShadow: isFocal
+                  ? `0 24px 70px rgba(0,0,0,0.98), 0 0 35px ${card.accentColor}30, inset 0 1px 1px rgba(255,255,255,0.2)`
+                  : '0 20px 50px rgba(0,0,0,0.98), inset 0 1px 1px rgba(255,255,255,0.1)',
+              }}
+            >
+              {/* Specular Edge Highlights & Noise Texture */}
+              <div
+                className="absolute inset-0 pointer-events-none opacity-40 mix-blend-overlay"
+                style={{
+                  background:
+                    'radial-gradient(ellipse at 80% 20%, rgba(255,255,255,0.4) 0%, transparent 60%)',
+                }}
+              />
+
+              {/* Wavebank Signature Card Geometry (Reference Image 2 style) */}
+              {card.id === 'wavebank-card' && (
+                <>
+                  {/* Holographic radiating fan rays */}
+                  <div
+                    className="absolute -bottom-16 -right-12 w-64 h-64 rounded-full opacity-40 pointer-events-none"
+                    style={{
+                      background:
+                        'conic-gradient(from 180deg at 50% 50%, #8B5CF6 0deg, #EC4899 90deg, #3B82F6 180deg, #8B5CF6 360deg)',
+                      filter: 'blur(16px)',
+                    }}
+                  />
+                  {/* Metallic EMV Gold Chip */}
+                  <div className="absolute top-5 right-5 w-10 h-7 rounded-md bg-gradient-to-br from-[#f3e7be] via-[#d4af37] to-[#aa8010] border border-amber-300/40 p-1 flex flex-col justify-between shadow-sm opacity-90">
+                    <div className="w-full h-0.5 bg-amber-900/30 rounded-full" />
+                    <div className="w-full h-0.5 bg-amber-900/30 rounded-full" />
+                    <div className="w-full h-0.5 bg-amber-900/30 rounded-full" />
+                  </div>
+                </>
+              )}
+
+              {/* Card Ambient Glow */}
+              <div
+                className="absolute -top-12 -left-12 w-40 h-40 rounded-full blur-3xl opacity-30 pointer-events-none"
+                style={{ backgroundColor: card.accentColor }}
+              />
+
+              {/* Card Header */}
+              <div className="flex items-center justify-between z-10">
+                <span
+                  className="text-[10px] sm:text-[11px] font-mono font-bold tracking-widest uppercase px-2.5 py-1 rounded bg-black/60 border border-white/15"
+                  style={{ color: card.accentColor }}
+                >
+                  {isArabic ? card.tagAr : card.tag}
+                </span>
+
+                {card.id === 'wavebank-card' ? (
+                  <div className="text-sm font-extrabold tracking-wider text-white/90 font-mono italic">
+                    wavebank
+                  </div>
+                ) : (
+                  <span className="text-[10px] font-mono text-white/50 px-2 py-0.5 rounded bg-white/5 border border-white/10">
+                    {isArabic ? card.statsAr : card.stats}
+                  </span>
+                )}
+              </div>
+
+              {/* Card Center Content */}
+              <div className="z-10 my-auto py-2">
+                <h3
+                  className="text-lg sm:text-xl md:text-2xl font-bold text-white mb-1.5 leading-snug drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]"
+                  style={{ fontFamily: "'Geist', 'Geist Sans', -apple-system, sans-serif" }}
+                >
+                  {isArabic ? card.titleAr : card.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-white/70 line-clamp-2 leading-relaxed">
+                  {isArabic ? card.subtitleAr : card.subtitle}
+                </p>
+              </div>
+
+              {/* Card Footer */}
+              <div className="flex items-center justify-between text-[11px] text-white/50 pt-2.5 border-t border-white/10 z-10 font-mono">
+                <div className="flex items-center gap-1.5">
+                  <span
+                    className="w-1.5 h-1.5 rounded-full animate-pulse"
+                    style={{ backgroundColor: card.accentColor }}
+                  />
+                  <span>{isArabic ? card.categoryAr : card.category}</span>
+                </div>
+                <span className="text-white/80 font-bold">0{idx + 1}</span>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+};
