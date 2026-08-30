@@ -118,8 +118,20 @@ export const BackgroundVideo: React.FC = () => {
   }, []);
 
   return (
-    <div ref={containerRef} className="absolute inset-0 w-full h-full pointer-events-none -z-10 overflow-hidden">
-      <div ref={videoWrapperRef} className="w-full h-full will-change-transform">
+    <div
+      ref={containerRef}
+      className="absolute top-0 inset-x-0 h-[calc(100%+280px)] pointer-events-none -z-10 overflow-hidden"
+    >
+      <div
+        ref={videoWrapperRef}
+        className="w-full h-full will-change-transform"
+        style={{
+          maskImage:
+            'linear-gradient(to bottom, black 0%, black calc(100% - 340px), rgba(0,0,0,0.85) calc(100% - 240px), rgba(0,0,0,0.3) calc(100% - 100px), transparent 100%)',
+          WebkitMaskImage:
+            'linear-gradient(to bottom, black 0%, black calc(100% - 340px), rgba(0,0,0,0.85) calc(100% - 240px), rgba(0,0,0,0.3) calc(100% - 100px), transparent 100%)',
+        }}
+      >
         <video
           ref={videoRef}
           src={VIDEO_URL}
@@ -128,13 +140,18 @@ export const BackgroundVideo: React.FC = () => {
           playsInline
           preload="auto"
           className="w-full h-full object-cover transition-none pointer-events-none"
-          style={{ opacity: 0 }}
+          style={{
+            opacity: 0,
+            maskImage:
+              'linear-gradient(to bottom, black 0%, black calc(100% - 340px), rgba(0,0,0,0.85) calc(100% - 240px), rgba(0,0,0,0.3) calc(100% - 100px), transparent 100%)',
+            WebkitMaskImage:
+              'linear-gradient(to bottom, black 0%, black calc(100% - 340px), rgba(0,0,0,0.85) calc(100% - 240px), rgba(0,0,0,0.3) calc(100% - 100px), transparent 100%)',
+          }}
           aria-hidden="true"
         />
       </div>
-      {/* Subtle overlay & smooth seamless gradient blend at the bottom matching subsequent sections */}
+      {/* Subtle dark atmosphere tint */}
       <div className="absolute inset-0 bg-[#07080f]/20 pointer-events-none" />
-      <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-[#07080f] via-[#07080f]/80 to-transparent pointer-events-none" />
     </div>
   );
 };

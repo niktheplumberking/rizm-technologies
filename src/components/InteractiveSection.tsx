@@ -81,8 +81,8 @@ export const InteractiveSection: React.FC<InteractiveSectionProps> = ({
       id="interactive-stats-window-section"
       className="relative w-full overflow-visible bg-transparent pt-20 sm:pt-32 md:pt-40 pb-20 sm:pb-32 z-10"
     >
-      {/* Background Video Layer smoothly fading out into the shared dark atmosphere */}
-      <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none -z-10">
+      {/* Background Video Layer smoothly blending with Hero above and ConnectedPortfolioScene below */}
+      <div className="absolute -top-64 inset-x-0 h-[calc(100%+16rem)] overflow-hidden pointer-events-none -z-10">
         <div data-parallax-layer="bg-video" className="w-full h-full will-change-transform">
           <video
             ref={videoRef}
@@ -93,8 +93,10 @@ export const InteractiveSection: React.FC<InteractiveSectionProps> = ({
             playsInline
             className="w-full h-full object-cover opacity-50 scale-105"
             style={{
-              maskImage: 'linear-gradient(to bottom, black 35%, rgba(0,0,0,0.85) 60%, rgba(0,0,0,0.3) 82%, transparent 100%)',
-              WebkitMaskImage: 'linear-gradient(to bottom, black 35%, rgba(0,0,0,0.85) 60%, rgba(0,0,0,0.3) 82%, transparent 100%)',
+              maskImage:
+                'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.35) 120px, rgba(0,0,0,0.85) 240px, black 340px, black calc(100% - 280px), rgba(0,0,0,0.85) calc(100% - 160px), rgba(0,0,0,0.3) calc(100% - 80px), transparent 100%)',
+              WebkitMaskImage:
+                'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.35) 120px, rgba(0,0,0,0.85) 240px, black 340px, black calc(100% - 280px), rgba(0,0,0,0.85) calc(100% - 160px), rgba(0,0,0,0.3) calc(100% - 80px), transparent 100%)',
             }}
           />
         </div>

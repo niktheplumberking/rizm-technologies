@@ -242,7 +242,7 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
       const container = containerRef.current;
       if (!container) return;
 
-      const FOCAL_INDEX = 1;
+      const FOCAL_INDEX = 0;
       const TRANSITION_CARD_COUNT = 4;
       const totalCardCount = BOTTOM_ROW_CARDS.length;
 
@@ -303,7 +303,7 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
           whatWeDoContentRef.current.style.pointerEvents = easeW > 0.4 ? 'auto' : 'none';
         }
 
-        const { isMobile, cardH, cardPitch, vCenterX } = getMetrics();
+        const { isMobile, isTablet, cardH, cardPitch, vCenterX } = getMetrics();
 
         // Morph Weight w (0: pure horizontal, 1: pure vertical 3D cylinder carousel)
         // Transitions from horizontal to vertical between progress 0.20 and 0.44
@@ -316,7 +316,11 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
         // Horizontal scroll offset during Phase 1
         const horizTravel = progress * 650;
 
+        // Shift starting horizontal composition left so cards span the viewport naturally
+        const startOffsetX = isMobile ? -220 : isTablet ? -340 : -480;
+
         // Vertical carousel continuous progress derived directly from ScrollTrigger phase (0.44 -> 1.00)
+        // Strictly for the 4 designated transition cards
         const verticalProgress = Math.max(0, Math.min(1, (progress - morphEnd) / (1.0 - morphEnd)));
         const continuousProgress = verticalProgress * (TRANSITION_CARD_COUNT - 1);
 
@@ -342,32 +346,7 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
         );
         setActiveVerticalIndex(activeNavIndex);
 
-        // Handle right-side cards (indices >= 4): Move quickly to the right and exit
-        for (let i = TRANSITION_CARD_COUNT; i < totalCardCount; i++) {
-          const card = cards[i];
-          if (!card) continue;
-
-          const deltaH = i - FOCAL_INDEX;
-          const hX = deltaH * cardPitch - horizTravel + (isMobile ? 80 : 160);
-          const hY = isMobile ? 115 : 135; // Positioned below lowered top row with clean overlap
-
-          if (progress > 0.04) {
-            const exitProgress = Math.min(1, (progress - 0.04) / 0.18);
-            const exitX = Math.pow(exitProgress, 1.5) * 1500;
-            if (exitProgress >= 0.98) {
-              card.style.visibility = 'hidden';
-            } else {
-              card.style.visibility = 'visible';
-              card.style.transform = `translate3d(${hX + exitX}px, ${hY}px, 0px)`;
-            }
-          } else {
-            card.style.visibility = 'visible';
-            card.style.transform = `translate3d(${hX}px, ${hY}px, 0px)`;
-          }
-          card.style.opacity = '1';
-        }
-
-        // Helper to render all vertical transition cards along the single unified 3D track
+        // Render the 4 transition cards along the exact untouched 3D vertical wheel
         const renderVerticalCarousel = () => {
           for (let i = 0; i < TRANSITION_CARD_COUNT; i++) {
             const card = cards[i];
@@ -375,7 +354,7 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
 
             // --- HORIZONTAL STATE (Overlapping lowered top row with 100% solid opacity) ---
             const deltaH = i - FOCAL_INDEX;
-            const hX = deltaH * cardPitch - horizTravel + (isMobile ? 80 : 160);
+            const hX = deltaH * cardPitch - horizTravel + startOffsetX;
             const hY = isMobile ? 115 : 135;
             const hZ = 0;
             const hRotX = 0;
@@ -383,81 +362,59 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
             const hRotZ = 0;
 
             // --- EXACT UNIFIED CONTINUOUS VERTICAL 3D TRACK ---
+            // Concept: cardY = positionOnTrack(offset) for ALL 4 cards along ONE continuous invisible rail
+            // SLOT 1 (offset = 0): Current main/front card position
+            // SLOT 2 (offset = 1): Current second card position
+            // SLOT 3 (offset = 2): Guaranteed physically BELOW the bottom edge of the viewport
+            // SLOT 4 (offset = 3): Even farther below the bottom edge of the viewport
             const offset = i - virtualActiveIndex;
             const absOffset = Math.abs(offset);
             const sign = Math.sign(offset);
 
             const gap = 36;
-            const peekAmount = -55;
-            const D = 1350;
+            const yStep1 = cardH + gap; // SLOT 2 Y (e.g. 296)
+            const z0 = 400; // SLOT 1 Z
+            const z1 = 220; // SLOT 2 Z
+            const rot1 = 132; // SLOT 2 Rot
+
+            // SLOT 3 (offset = 2): Guaranteed physically below viewport: card3Y > h/2 + cardH
+            const yStep2 = Math.max(yStep1 + (cardH + gap) * 1.5, h / 2 + cardH + 80);
+            const z2 = 40; // SLOT 3 Z
+            const rot2 = 168; // SLOT 3 Rot
+
+            const stepY = yStep2 - yStep1;
+            const stepZ = z2 - z1; // -180
 
             let y = 0;
             let z = 0;
             let rot = 0;
 
-            // CENTER -> FIRST ADJACENT
+            // SLOT 1 -> SLOT 2
             if (absOffset <= 1) {
               const t = absOffset;
               const easedT = t * t * (3 - 2 * t);
 
-              const targetY = cardH + gap;
-              y = sign * (easedT * targetY);
-              z = 400 + easedT * (220 - 400);
-              rot = easedT * 132;
+              y = sign * (easedT * yStep1);
+              z = z0 + easedT * (z1 - z0);
+              rot = easedT * rot1;
             }
-            // FIRST ADJACENT -> VIEWPORT EDGE
+            // SLOT 2 -> SLOT 3 (crosses viewport bottom boundary to below viewport)
             else if (absOffset <= 2) {
               const t = absOffset - 1;
               const easedT = t * t * (3 - 2 * t);
 
-              const yStart = cardH + gap;
-              const zStart = 220;
-              const rotStart = 132;
-
-              const zEnd = -60;
-              const rotEnd = 175;
-
-              const sEnd = D / (D - zEnd);
-              const yEnd =
-                (h / 2 - peekAmount) / sEnd -
-                cardH / 2;
-
-              const currentY =
-                yStart + easedT * (yEnd - yStart);
-
+              const currentY = yStep1 + easedT * (yStep2 - yStep1);
               y = sign * currentY;
-              z = zStart + easedT * (zEnd - zStart);
-              rot = rotStart + easedT * (rotEnd - rotStart);
+              z = z1 + easedT * (z2 - z1);
+              rot = rot1 + easedT * (rot2 - rot1);
             }
-            // VIEWPORT EDGE -> COMPLETELY OFFSCREEN
+            // SLOT 3 -> SLOT 4 (even farther below viewport)
             else {
-              const t = Math.min(absOffset - 2, 1);
-              const easedT = t * t * (3 - 2 * t);
-
-              const zStart = -60;
-              const rotStart = 175;
-
-              const zEnd3 = -250;
-              const rotEnd3 = 195;
-
-              const sEnd2 = D / (D - zStart);
-              const yEnd2 =
-                (h / 2 - peekAmount) / sEnd2 -
-                cardH / 2;
-
-              const sEnd3 = D / (D - zEnd3);
-              const yEnd3 =
-                (h / 2 + 100) / sEnd3 +
-                cardH / 2;
-
-              const currentY =
-                yEnd2 + easedT * (yEnd3 - yEnd2);
-
+              const extraOffset = absOffset - 2;
+              const currentY = yStep2 + extraOffset * stepY;
               y = sign * currentY;
-              z = zStart + easedT * (zEnd3 - zStart);
-              rot =
-                rotStart +
-                easedT * (rotEnd3 - rotStart);
+              z = z2 + extraOffset * stepZ;
+              rot = Math.min(180, rot2 + extraOffset * (180 - rot2));
             }
 
             const localCardRotation = sign * rot;
@@ -483,15 +440,11 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
 
             const targetRotY = 180 + activeTiltY;
 
-            // Only hide AFTER the card has physically travelled completely beyond the viewport (absOffset > 3.2)
-            if (absOffset > 3.2) {
-              card.style.visibility = 'hidden';
-            } else {
-              card.style.visibility = 'visible';
-            }
+            // All cards physically stay on the rail with 100% solid opacity without premature hiding/fading
+            card.style.visibility = 'visible';
             card.style.opacity = '1';
 
-            // Exact depth
+            // Exact depth ordering
             const zIndexVal = Math.round(z + 600);
             card.style.zIndex = zIndexVal.toString();
 
@@ -525,6 +478,26 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
                 rotateZ(${curRotZ.toFixed(2)}deg)
               `;
             }
+          }
+
+          // Handle extra cards to the right (indices >= 4):
+          // Maintain uninterrupted horizontal trajectory toward the RIGHT until naturally outside viewport
+          for (let i = TRANSITION_CARD_COUNT; i < totalCardCount; i++) {
+            const card = cards[i];
+            if (!card) continue;
+
+            const deltaH = i - FOCAL_INDEX;
+            const hX = deltaH * cardPitch - horizTravel + startOffsetX;
+            const hY = isMobile ? 115 : 135;
+
+            // Extra cards continue their horizontal velocity to the right seamlessly when morph begins
+            const extraRightTravel = Math.max(0, progress - morphStart) * 1600;
+            const curX = hX + extraRightTravel;
+
+            card.style.transform = `translate3d(${curX.toFixed(2)}px, ${hY}px, 0px)`;
+            card.style.opacity = '1';
+            card.style.visibility = 'visible';
+            card.style.zIndex = (100 - i).toString();
           }
         };
 
@@ -732,7 +705,7 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
               {isArabic ? 'القدرة التشغيلية المحددة' : 'ACTIVE CORE DOMAIN'}
             </span>
             <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-white/10 text-white/80">
-              0{activeVerticalIndex + 1} / 0{BOTTOM_ROW_CARDS.length}
+              0{activeVerticalIndex + 1} / 04
             </span>
           </div>
           <div className="text-base sm:text-lg font-bold text-white mb-1">
@@ -750,9 +723,9 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
           </div>
         </div>
 
-        {/* Capability Tags List */}
+        {/* Capability Tags List for the 4 Core Domains */}
         <div className="flex flex-wrap gap-2 mb-6">
-          {BOTTOM_ROW_CARDS.map((item, idx) => (
+          {BOTTOM_ROW_CARDS.slice(0, 4).map((item, idx) => (
             <div
               key={item.id}
               className={`px-3 py-1 rounded-lg text-xs font-mono transition-all duration-300 ${
@@ -794,7 +767,7 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
               ref={(el) => (cardRefs.current[idx] = el)}
               className="absolute w-[300px] sm:w-[360px] md:w-[420px] h-[190px] sm:h-[230px] md:h-[260px] rounded-2xl shrink-0 pointer-events-auto will-change-transform bg-[#0c0c16]"
               style={{
-                transform: `translate3d(${(idx - 1) * 436 + 160}px, 135px, 0px)`,
+                transform: `translate3d(${idx * 436 - 480}px, 135px, 0px)`,
                 transformStyle: 'preserve-3d',
                 opacity: 1,
                 backgroundColor: '#0c0c16',

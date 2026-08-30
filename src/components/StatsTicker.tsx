@@ -153,18 +153,12 @@ export const StatsTicker: React.FC<StatsTickerProps> = ({ lang = 'en' }) => {
       const zIndex = Math.round(100 - absOffset * 20);
       const brightness = Math.max(0.65, 1 - absOffset * 0.16);
 
-      // All 4 cards remain clearly visible across the screen at all times.
-      // Progressive cosine fade only at the outer wrap boundary (1.65 -> 2.0)
+      // All 4 cards remain 100% solid opacity across the screen at all times.
+      // Smooth fade strictly at wrap boundaries (absOffset > 1.8)
       let opacity = 1;
-      if (absOffset <= 0.8) {
-        opacity = 1 - absOffset * 0.06; // 0.95 - 1.0 (center cards)
-      } else if (absOffset <= 1.65) {
-        // Flank cards (-1.5 and +1.5) remain crisp and clearly visible
-        opacity = 0.95 - (absOffset - 0.8) * 0.14; // ~0.83 - 0.95
-      } else {
-        // Smooth transition strictly at the wrap seam (1.65 to 2.0)
-        const edgeNorm = (absOffset - 1.65) / (2.0 - 1.65);
-        opacity = Math.max(0, 0.83 * Math.cos(edgeNorm * (Math.PI / 2)));
+      if (absOffset > 1.8) {
+        const edgeNorm = (absOffset - 1.8) / (2.0 - 1.8);
+        opacity = Math.max(0, Math.cos(edgeNorm * (Math.PI / 2)));
       }
 
       cardEl.style.transform = `translate3d(${x}px, 0px, ${z}px) rotateY(${rotateY}deg) scale(${scale})`;
@@ -353,10 +347,16 @@ export const StatsTicker: React.FC<StatsTickerProps> = ({ lang = 'en' }) => {
               backfaceVisibility: 'hidden',
             }}
           >
-            {/* Outer Card Glass Shell */}
-            <div className="stat-card-outer w-full h-[460px] sm:h-[480px] p-[6px] rounded-[26px] bg-white/[0.04] border border-white/10 backdrop-blur-xl flex flex-col justify-between shadow-[0_24px_60px_rgba(0,0,0,0.7)] group hover:border-[#8B5CF6]/40 transition-colors duration-300">
-              {/* Inner Dark Card Core */}
-              <div className="stat-card-inner flex-1 bg-black/60 border border-white/[0.05] backdrop-blur-2xl rounded-[21px] p-6 sm:p-7 flex flex-col justify-between">
+            {/* Outer Card Solid Shell - 100% Opaque Solid */}
+            <div
+              className="stat-card-outer w-full h-[460px] sm:h-[480px] p-[6px] rounded-[26px] border border-white/15 flex flex-col justify-between shadow-[0_24px_60px_rgba(0,0,0,0.9)] group hover:border-[#8B5CF6]/50 transition-colors duration-300"
+              style={{ backgroundColor: '#121320', opacity: 1 }}
+            >
+              {/* Inner Solid Card Core - 100% opaque solid background */}
+              <div
+                className="stat-card-inner flex-1 border border-white/[0.08] rounded-[21px] p-6 sm:p-7 flex flex-col justify-between"
+                style={{ backgroundColor: '#090a12', opacity: 1 }}
+              >
                 {/* Top Header: Symbol Tag + Monospace Title */}
                 <div>
                   <div className="flex items-center justify-between">
