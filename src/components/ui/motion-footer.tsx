@@ -306,7 +306,7 @@ export function CinematicFooter({ onNavigate, lang = 'en' }: CinematicFooterProp
           {/* Giant background text */}
           <div
             ref={giantTextRef}
-            className="footer-giant-bg-text absolute -bottom-[4vh] left-1/2 -translate-x-1/2 whitespace-nowrap z-[2] pointer-events-none select-none tracking-tighter"
+            className="brand-lock-ltr footer-giant-bg-text absolute -bottom-[4vh] left-1/2 -translate-x-1/2 whitespace-nowrap z-[2] pointer-events-none select-none tracking-tighter"
           >
             RIZM
           </div>
@@ -324,6 +324,9 @@ export function CinematicFooter({ onNavigate, lang = 'en' }: CinematicFooterProp
             <h2
               ref={headingRef}
               className="text-4xl sm:text-7xl md:text-8xl font-black footer-text-glow tracking-tight mb-8 sm:mb-12"
+              style={{
+                fontFamily: isAr ? "'IBM Plex Sans Arabic', 'Geist', sans-serif" : "'Geist', 'Plus Jakarta Sans', sans-serif"
+              }}
             >
               {isAr ? 'مستعد لبناء مشروعك القادم؟' : 'Ready to build what\'s next?'}
             </h2>
@@ -337,17 +340,17 @@ export function CinematicFooter({ onNavigate, lang = 'en' }: CinematicFooterProp
                   className="footer-glass-pill px-8 sm:px-12 py-4 sm:py-5 rounded-full text-[#F5F3EE] font-bold text-sm md:text-base flex items-center gap-3 border border-[#8B5CF6]/40 bg-[#8B5CF6]/15 hover:bg-[#8B5CF6]/30 shadow-[0_0_24px_rgba(139,92,246,0.35)]"
                 >
                   <span className="w-2.5 h-2.5 rounded-full bg-[#8B5CF6] animate-pulse" />
-                  {isAr ? 'احجز استشارة تقنية' : 'Book a Technical Consultation'}
+                  <span>{isAr ? 'احجز استشارة تقنية' : 'Book a Technical Consultation'}</span>
                 </MagneticButton>
                 
                 <MagneticButton
                   onClick={() => onNavigate && onNavigate('rizm-studio')}
                   className="footer-glass-pill px-8 sm:px-12 py-4 sm:py-5 rounded-full text-white/90 font-bold text-sm md:text-base flex items-center gap-3"
                 >
-                  <svg className="w-5 h-5 text-[#8B5CF6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <svg className={`w-5 h-5 text-[#8B5CF6] ${isAr ? 'rotate-180' : ''}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M5 12h14M12 5l7 7-7 7" />
                   </svg>
-                  {isAr ? 'استكشف استوديو رزم' : 'Explore Rizm Studio'}
+                  <span>{isAr ? 'استكشف استوديو رزم' : 'Explore Rizm Studio'}</span>
                 </MagneticButton>
               </div>
 
@@ -379,15 +382,23 @@ export function CinematicFooter({ onNavigate, lang = 'en' }: CinematicFooterProp
           <div className="relative z-20 w-full pb-8 px-6 md:px-12 flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6">
             {/* Copyright */}
             <div className="text-white/50 text-[11px] md:text-xs font-semibold tracking-widest uppercase order-2 md:order-1">
-              © {new Date().getFullYear()} Rizm Technologies. All rights reserved.
+              {isAr
+                ? `© ${new Date().getFullYear()} شركة رزم للتقنية. جميع الحقوق محفوظة.`
+                : `© ${new Date().getFullYear()} Rizm Technologies. All rights reserved.`}
             </div>
 
             {/* "Crafted with" Badge */}
             <div className="footer-glass-pill px-5 py-2.5 rounded-full flex items-center gap-2 order-1 md:order-2 cursor-default border-white/10">
-              <span className="text-white/50 text-[10px] md:text-xs font-bold uppercase tracking-widest">Crafted with</span>
+              <span className="text-white/50 text-[10px] md:text-xs font-bold uppercase tracking-widest">
+                {isAr ? 'صُنع بعناية' : 'Crafted with'}
+              </span>
               <span className="animate-footer-heartbeat text-sm md:text-base text-[#8B5CF6]">✦</span>
-              <span className="text-white/50 text-[10px] md:text-xs font-bold uppercase tracking-widest">by</span>
-              <span className="text-[#F5F3EE] font-black text-xs md:text-sm tracking-normal ml-0.5">Rizm Studio</span>
+              <span className="text-white/50 text-[10px] md:text-xs font-bold uppercase tracking-widest">
+                {isAr ? 'بواسطة' : 'by'}
+              </span>
+              <span className="brand-lock-ltr text-[#F5F3EE] font-black text-xs md:text-sm tracking-normal ml-0.5">
+                Rizm Studio
+              </span>
             </div>
 
             {/* Back to top */}

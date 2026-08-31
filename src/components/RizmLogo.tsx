@@ -15,30 +15,32 @@ interface RizmMarkProps {
  */
 export const RizmMark: React.FC<RizmMarkProps> = ({ size = 24, className = '' }) => {
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={`shrink-0 ${className}`}
-      aria-label="RIZM Mark"
-    >
-      {/* Main L-Shape body: 6x6 grid in 24px coordinate space (each unit = 4px) */}
-      {/* Top bar (0,0 to 24,12) + Right bar (12,12 to 24,24) */}
-      <path
-        d="M0 0H24V24H12V12H0V0Z"
-        fill="#F5F3EE"
-      />
-      {/* Detached 2x2 unit piece at (0,16 to 8,24) in Indicative Purple #8B5CF6 */}
-      <rect
-        x="0"
-        y="16"
-        width="8"
-        height="8"
-        fill="#8B5CF6"
-      />
-    </svg>
+    <div className="brand-lock-ltr inline-flex shrink-0">
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className={`shrink-0 ${className}`}
+        aria-label="RIZM Mark"
+      >
+        {/* Main L-Shape body: 6x6 grid in 24px coordinate space (each unit = 4px) */}
+        {/* Top bar (0,0 to 24,12) + Right bar (12,12 to 24,24) */}
+        <path
+          d="M0 0H24V24H12V12H0V0Z"
+          fill="#F5F3EE"
+        />
+        {/* Detached 2x2 unit piece at (0,16 to 8,24) in Indicative Purple #8B5CF6 */}
+        <rect
+          x="0"
+          y="16"
+          width="8"
+          height="8"
+          fill="#8B5CF6"
+        />
+      </svg>
+    </div>
   );
 };
 
@@ -65,11 +67,11 @@ export const RizmLogotype: React.FC<RizmLogotypeProps> = ({
   return (
     <div
       onClick={onClick}
-      className={`flex items-center select-none ${className}`}
+      className={`brand-lock-ltr flex items-center select-none ${className}`}
       style={{ gap: `${gap}px` }}
     >
       <RizmMark size={markSize} />
-      <div className="flex flex-col justify-center">
+      <div className="flex flex-col justify-center brand-lock-ltr">
         <span
           className="font-bold tracking-[-0.03em] leading-none text-[#F5F3EE] lowercase font-sans"
           style={{ fontSize: `${height * 0.92}px`, fontFamily: "'Geist', 'Geist Sans', -apple-system, sans-serif" }}

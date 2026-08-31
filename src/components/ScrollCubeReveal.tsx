@@ -320,9 +320,10 @@ export const ScrollCubeReveal: React.FC<ScrollCubeRevealProps> = ({
     <div
       ref={containerRef}
       id="scroll-cube-reveal-section"
-      className="relative w-full select-none pointer-events-none z-20 flex items-center justify-end overflow-visible py-4"
+      dir="ltr"
+      className="brand-lock-ltr relative w-full select-none pointer-events-none z-20 flex items-center justify-end overflow-visible py-4"
     >
-      <div className="flex items-center relative overflow-visible">
+      <div className="flex items-center relative overflow-visible brand-lock-ltr">
         {/* Cube Canvas Wrapper: Sitting in front (z-20) with generous bounds to prevent rotation clipping */}
         <div
           ref={canvasWrapperRef}
@@ -362,7 +363,7 @@ export const ScrollCubeReveal: React.FC<ScrollCubeRevealProps> = ({
           <span
             className="block text-[11px] sm:text-[13.5px] md:text-[16px] lg:text-[19px] xl:text-[21px] font-semibold tracking-[0.14em] sm:tracking-[0.18em] md:tracking-[0.22em] lg:tracking-[0.24em] xl:tracking-[0.25em] uppercase select-none whitespace-nowrap text-[#F5F3EE]"
             style={{
-              fontFamily: "'Geist Mono', 'JetBrains Mono', ui-monospace, monospace",
+              fontFamily: isArabic ? "'IBM Plex Sans Arabic', 'Geist Mono', sans-serif" : "'Geist Mono', 'JetBrains Mono', ui-monospace, monospace",
               color: '#F5F3EE',
               filter: 'none',
               backdropFilter: 'none',

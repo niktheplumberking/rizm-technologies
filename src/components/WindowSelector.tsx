@@ -79,12 +79,10 @@ export const WindowSelector: React.FC<WindowSelectorProps> = ({ lang = 'en' }) =
     },
   ];
 
-  const currentTabInfo = dockTabs.find((t) => t.id === activeTab) || dockTabs[0];
-
   return (
-    <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 pt-36 sm:pt-48 md:pt-64 lg:pt-80 xl:pt-96 pb-12 sm:pb-20 flex flex-col items-center select-none relative">
+    <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 pt-52 sm:pt-64 md:pt-80 lg:pt-[28rem] xl:pt-[34rem] pb-8 sm:pb-16 flex flex-col items-center select-none relative">
       {/* Section Header */}
-      <div className="text-center mb-10 sm:mb-14 relative w-full flex flex-col items-center">
+      <div className="text-center mb-14 sm:mb-18 relative w-full flex flex-col items-center">
         <h2
           className="relative z-20 text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#F5F3EE] mb-4 drop-shadow-[0_4px_24px_rgba(0,0,0,0.6)]"
           style={{ fontFamily: "'Geist', 'Geist Sans', -apple-system, sans-serif" }}
@@ -671,18 +669,11 @@ export const WindowSelector: React.FC<WindowSelectorProps> = ({ lang = 'en' }) =
         </div>
 
         {/* Dock Bar Selector with 4 Technical Pages */}
-        <div className="w-full pb-5 pt-2 flex flex-col items-center justify-center relative bg-[#070b16] border-t border-white/10">
-          {/* Active Tooltip Pill above Selected Dock Item */}
-          <div className="mb-2">
-            <span className="px-3 py-1 rounded-md bg-[#161f38] border border-white/15 text-[11px] font-medium text-white shadow-lg">
-              {currentTabInfo.label}
-            </span>
-          </div>
-
+        <div className="w-full py-4 sm:py-5 flex items-center justify-center relative bg-[#070b16] border-t border-white/10">
           {/* Dock Capsule Container */}
           <div
             id="window-dock-capsule"
-            className="rounded-2xl bg-[#0c1224]/95 backdrop-blur-2xl border border-white/20 p-1.5 flex items-center gap-2 shadow-[0_12px_32px_rgba(0,0,0,0.8)]"
+            className="rounded-2xl bg-[#0c1224]/95 backdrop-blur-2xl border border-white/20 p-1.5 sm:p-2 flex items-center gap-2 shadow-[0_12px_32px_rgba(0,0,0,0.8)]"
           >
             {dockTabs.map((tab) => {
               const isActive = activeTab === tab.id;
@@ -706,19 +697,6 @@ export const WindowSelector: React.FC<WindowSelectorProps> = ({ lang = 'en' }) =
             })}
           </div>
         </div>
-      </div>
-
-      {/* Bottom Dynamic Tagline */}
-      <div className="mt-8 text-center max-w-xl">
-        <p
-          className="text-xs sm:text-sm text-[#F5F3EE]/70 leading-relaxed font-normal"
-          style={{ fontFamily: "'Geist', 'Geist Sans', -apple-system, sans-serif" }}
-        >
-          <strong className="text-white font-bold mr-1.5">
-            {currentTabInfo.title}
-          </strong>
-          <span>{currentTabInfo.desc}</span>
-        </p>
       </div>
     </div>
   );

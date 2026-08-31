@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 56" fill="none">
+  <rect width="160" height="56" rx="8" fill="#FFFFFF"/>
+  <path d="M22 18c0-2.2 1.8-4 4-4h14c2.2 0 4 1.8 4 4v20c0 2.2-1.8 4-4 4H26c-2.2 0-4-1.8-4-4V18z" fill="#00833E"/>
+  <path d="M28 22h10c1.1 0 2 .9 2 2v8c0 1.1-.9 2-2 2H28c-1.1 0-2-.9-2-2v-8c0-1.1.9-2 2-2z" fill="#FDB913"/>
+  <path d="M30 26h6v4h-6z" fill="#004B87"/>
+  <text x="52" y="36" font-family="'Geist', 'Segoe UI', sans-serif" font-size="20" font-weight="900" fill="#00833E" letter-spacing="0.5">SADAD</text>
+</svg>

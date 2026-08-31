@@ -74,6 +74,22 @@ html.lenis, html.lenis body {
   font-family: 'IBM Plex Sans Arabic', 'Geist', system-ui, sans-serif;
 }
 
+/* RTL Brand Lock Isolation Class */
+.brand-lock-ltr {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.brand-lock-ltr img,
+.brand-lock-ltr svg,
+.brand-lock-ltr canvas {
+  direction: ltr !important;
+  transform: none;
+}
+
 /* Glassmorphism & Liquid Glass matching RIZM Palette */
 .liquid-glass {
   background: rgba(20, 27, 58, 0.45);
@@ -510,5 +526,85 @@ html.lenis, html.lenis body {
   }
   .rizm-loader-progress-bar {
     width: 100% !important;
+  }
+}
+
+/* Living Origami Background Animations & Styling */
+.rizm-origami-drifter {
+  position: absolute;
+  opacity: var(--opacity);
+  transform: translate3d(-50%, -50%, 0);
+  animation: rizm-origami-drift var(--duration) ease-in-out var(--delay) infinite alternate;
+  will-change: transform;
+}
+
+.rizm-origami {
+  position: relative;
+  width: 150px;
+  aspect-ratio: 1.35;
+  transform: scale(var(--scale));
+  transform-style: preserve-3d;
+  animation: rizm-origami-float 8s ease-in-out infinite;
+}
+
+.rizm-origami-face {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  border: 1px solid rgb(196 181 253 / 0.58);
+  background:
+    linear-gradient(135deg, rgb(167 139 250 / 0.4), rgb(139 92 246 / 0.06));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    0 0 28px rgb(139 92 246 / 0.12);
+}
+
+.rizm-origami-left {
+  transform: translateX(-27%) translateZ(20px) rotateY(-56deg) rotateZ(-8deg);
+}
+
+.rizm-origami-right {
+  transform: translateX(27%) translateZ(20px) rotateY(56deg) rotateZ(8deg);
+}
+
+.rizm-origami-tail {
+  transform: translateY(29%) translateZ(-8px) scale(0.6) rotateZ(45deg);
+}
+
+@keyframes rizm-origami-drift {
+  from {
+    transform: translate3d(-50%, calc(-50% + var(--drift-y)), 0) rotateZ(-9deg);
+  }
+
+  to {
+    transform: translate3d(calc(-50% + 70px), calc(-50% - var(--drift-y)), 0) rotateZ(12deg);
+  }
+}
+
+@keyframes rizm-origami-float {
+  0%,
+  100% {
+    transform: translateY(-10px) scale(var(--scale));
+  }
+
+  50% {
+    transform: translateY(13px) scale(var(--scale));
+  }
+}
+
+@media (max-width: 767px) {
+  .rizm-origami {
+    width: 104px;
+  }
+
+  .rizm-origami-optional {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rizm-origami-drifter,
+  .rizm-origami {
+    animation: none;
   }
 }

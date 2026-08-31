@@ -17,20 +17,29 @@ export const TexturedDisplayWord: React.FC<TexturedDisplayWordProps> = ({
   showHighlight = true,
   blurPx = 1.6,
 }) => {
+  const isArabicText = /[\u0600-\u06FF]/.test(text);
+
   return (
     <div
       className={`relative w-fit overflow-visible select-none ${className}`}
+      dir={isArabicText ? 'rtl' : 'ltr'}
     >
       {/* Base Neutral Grey/Silver Metallic Text Layer (Exact Section 2 RIZM rendering) */}
       <span
-        className={`block font-black tracking-[-0.06em] leading-none select-none uppercase ${
-          align === 'right' ? 'text-right' : 'text-left'
+        className={`block font-black leading-none select-none ${
+          isArabicText
+            ? 'text-right tracking-normal'
+            : align === 'right'
+            ? 'text-right uppercase tracking-[-0.06em]'
+            : 'text-left uppercase tracking-[-0.06em]'
         }`}
         style={{
-          fontFamily: "'Geist', 'Plus Jakarta Sans', -apple-system, sans-serif",
+          fontFamily: isArabicText
+            ? "'IBM Plex Sans Arabic', 'Geist', 'Plus Jakarta Sans', sans-serif"
+            : "'Geist', 'Plus Jakarta Sans', -apple-system, sans-serif",
           color: 'transparent',
           WebkitTextFillColor: 'transparent',
-          WebkitTextStroke: '0.75px rgba(210, 215, 230, 0.12)',
+          WebkitTextStroke: isArabicText ? '0.5px rgba(210, 215, 230, 0.15)' : '0.75px rgba(210, 215, 230, 0.12)',
           backgroundImage:
             'linear-gradient(180deg, rgba(185, 192, 208, 0.62) 0%, rgba(125, 132, 150, 0.38) 48%, rgba(55, 60, 78, 0.16) 100%)',
           WebkitBackgroundClip: 'text',
@@ -46,11 +55,17 @@ export const TexturedDisplayWord: React.FC<TexturedDisplayWordProps> = ({
       {showHighlight && (
         <span
           aria-hidden="true"
-          className={`absolute inset-0 block font-black tracking-[-0.06em] leading-none select-none uppercase pointer-events-none ${
-            align === 'right' ? 'text-right' : 'text-left'
+          className={`absolute inset-0 block font-black leading-none select-none pointer-events-none ${
+            isArabicText
+              ? 'text-right tracking-normal'
+              : align === 'right'
+              ? 'text-right uppercase tracking-[-0.06em]'
+              : 'text-left uppercase tracking-[-0.06em]'
           }`}
           style={{
-            fontFamily: "'Geist', 'Plus Jakarta Sans', -apple-system, sans-serif",
+            fontFamily: isArabicText
+              ? "'IBM Plex Sans Arabic', 'Geist', 'Plus Jakarta Sans', sans-serif"
+              : "'Geist', 'Plus Jakarta Sans', -apple-system, sans-serif",
             color: 'transparent',
             WebkitTextFillColor: 'transparent',
             backgroundImage:

@@ -71,8 +71,8 @@ export const LogoMarquee: React.FC<LogoMarqueeProps> = ({ lang = 'en' }) => {
         </div>
 
         {/* Right side: Infinite Scrolling Seamless Logo Marquee */}
-        <div className="relative overflow-hidden w-full flex-1 [mask-image:linear-gradient(to_right,transparent_0%,black_10%,black_90%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_right,transparent_0%,black_10%,black_90%,transparent_100%)]">
-          <div className="animate-marquee flex items-center w-max">
+        <div className="relative overflow-hidden w-full flex-1 brand-lock-ltr [mask-image:linear-gradient(to_right,transparent_0%,black_10%,black_90%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_right,transparent_0%,black_10%,black_90%,transparent_100%)]">
+          <div className="animate-marquee flex items-center w-max brand-lock-ltr">
             {/* Primary accessible sequence */}
             {renderLogoSequence(false)}
             {/* Exactly identical duplicate sequence for 100% seamless infinite loop */}
