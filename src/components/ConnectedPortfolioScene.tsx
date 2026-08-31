@@ -1,7 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Star } from 'lucide-react';
 import { LanguageType } from './Navbar';
+import { CLIENT_DATA, ClientItem } from '../data/clients';
+import { TexturedDisplayWord } from './TexturedDisplayWord';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -23,6 +26,40 @@ const RizmMark = ({ isLight = false, className = 'w-5 h-5' }: { isLight?: boolea
     />
   </svg>
 );
+
+// Resilient, pristine client logo image component with automatic fallback
+const ClientLogoDisplay: React.FC<{ client: ClientItem }> = ({ client }) => {
+  const [hasError, setHasError] = useState(false);
+  const [currentSrc, setCurrentSrc] = useState(client.logoSrc);
+
+  return (
+    <div className="h-6 sm:h-7 md:h-8 flex items-center justify-end">
+      {!hasError ? (
+        <img
+          src={currentSrc}
+          alt={client.name}
+          onError={() => {
+            if (client.fallbackLogoSrc && currentSrc !== client.fallbackLogoSrc) {
+              setCurrentSrc(client.fallbackLogoSrc);
+            } else {
+              setHasError(true);
+            }
+          }}
+          className="max-h-6 sm:max-h-7 md:max-h-8 w-auto max-w-[105px] sm:max-w-[130px] object-contain select-none pointer-events-none opacity-90 transition-opacity duration-200"
+          loading="eager"
+          decoding="async"
+          draggable={false}
+        />
+      ) : (
+        <span
+          className="text-[10px] sm:text-[11px] font-bold text-[#0B1026]/75 uppercase tracking-wider font-mono select-none"
+        >
+          {client.name}
+        </span>
+      )}
+    </div>
+  );
+};
 
 interface ConnectedPortfolioSceneProps {
   lang?: LanguageType;
@@ -171,7 +208,7 @@ const PROCESS_STAGES: HowWeWorkStage[] = [
     titleAr: 'الاستكشاف',
     subtitle: 'We listen closely, map the real problem, and turn uncertainty into a focused plan.',
     subtitleAr: 'نستمع بعناية، ونحدد جوهر التحدي، ونحول الغموض إلى خطة عمل واضحة.',
-    cardMetadata: 'PROCESS 01',
+    cardMetadata: 'STEP 1',
     cardTitle: 'Start with the facts.',
     cardTitleAr: 'البداية من الحقائق.',
     cardExplanation:
@@ -190,7 +227,7 @@ const PROCESS_STAGES: HowWeWorkStage[] = [
     titleAr: 'التوجيه',
     subtitle: 'We shape the product, workflows, and technical decisions around what the business actually needs.',
     subtitleAr: 'نشكل المنتج وتدفقات العمل والقرارات التقنية وفق الاحتياجات الفعلية للأعمال.',
-    cardMetadata: 'PROCESS 02',
+    cardMetadata: 'STEP 2',
     cardTitle: 'Turn intent into direction.',
     cardTitleAr: 'تحويل الغاية إلى اتجاه.',
     cardExplanation:
@@ -209,7 +246,7 @@ const PROCESS_STAGES: HowWeWorkStage[] = [
     titleAr: 'التنفيذ',
     subtitle: 'We build, connect, and test in focused iterations—keeping progress visible from first sprint to release.',
     subtitleAr: 'نبني ونربط ونختبر في دورات عمل مركزة — لنحافظ على وضوح التقدم من أول مرحلة حتى الإطلاق.',
-    cardMetadata: 'PROCESS 03',
+    cardMetadata: 'STEP 3',
     cardTitle: 'Make the system real.',
     cardTitleAr: 'تجسيد النظام على أرض الواقع.',
     cardExplanation:
@@ -228,7 +265,7 @@ const PROCESS_STAGES: HowWeWorkStage[] = [
     titleAr: 'الزخم',
     subtitle: 'We launch with confidence, learn from real use, and keep the system moving as the business grows.',
     subtitleAr: 'نطلق بثقة، ونتعلم من الاستخدام الواقعي، ونواصل تطوير النظام مع نمو الأعمال.',
-    cardMetadata: 'PROCESS 04',
+    cardMetadata: 'STEP 4',
     cardTitle: 'Keep the value moving.',
     cardTitleAr: 'استدامة تدفق القيمة.',
     cardExplanation:
@@ -239,46 +276,6 @@ const PROCESS_STAGES: HowWeWorkStage[] = [
     cardLowerLabelAr: 'الزخم',
     isLight: false,
     accentColor: '#8B5CF6',
-  },
-];
-
-// Client Collaboration Card Definitions (reusing the exact 6 client assets from LogoMarquee)
-interface ClientCollaborationCard {
-  id: string;
-  clientName: string;
-  logoSrc: string;
-}
-
-const CLIENT_COLLABORATION_CARDS: ClientCollaborationCard[] = [
-  {
-    id: 'collab-court-hub',
-    clientName: 'COURT HUB',
-    logoSrc: '/ChatGPT Image Aug 30, 2026, 08_41_26 PM.png',
-  },
-  {
-    id: 'collab-partner-2',
-    clientName: 'PARTNER LOGO 2',
-    logoSrc: '/ChatGPT Image Aug 30, 2026, 08_41_39 PM.png',
-  },
-  {
-    id: 'collab-partner-3',
-    clientName: 'PARTNER LOGO 3',
-    logoSrc: '/ChatGPT Image Aug 30, 2026, 08_41_43 PM.png',
-  },
-  {
-    id: 'collab-partner-4',
-    clientName: 'PARTNER LOGO 4',
-    logoSrc: '/ChatGPT Image Aug 30, 2026, 08_41_48 PM.png',
-  },
-  {
-    id: 'collab-partner-5',
-    clientName: 'PARTNER LOGO 5',
-    logoSrc: '/ChatGPT Image Aug 30, 2026, 08_41_51 PM.png',
-  },
-  {
-    id: 'collab-brain-tech',
-    clientName: 'BRAIN TECH LOGO',
-    logoSrc: '/ChatGPT Image Aug 30, 2026, 08_49_47 PM.png',
   },
 ];
 
@@ -335,178 +332,212 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
   }, []);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      const container = containerRef.current;
-      if (!container) return;
+    const container = containerRef.current;
+    if (!container) return;
 
-      const FOCAL_INDEX = 0;
-      const TRANSITION_CARD_COUNT = 4;
-      const totalCardCount = BOTTOM_ROW_CARDS.length;
+    const FOCAL_INDEX = 0;
+    const TRANSITION_CARD_COUNT = 4;
+    const totalCardCount = BOTTOM_ROW_CARDS.length;
 
-      // Responsive dimensions & Grid Alignment for right-side vertical card column
-      const getMetrics = () => {
-        const isMobile = window.innerWidth < 768;
-        const isTablet = window.innerWidth < 1024;
-        const isWide = window.innerWidth >= 1440;
-        const cardWidth = isMobile ? 300 : isTablet ? 360 : 420;
-        const cardH = isMobile ? 190 : isTablet ? 230 : 260;
-        const cardGap = isMobile ? 12 : 16;
-        const cardPitch = cardWidth + cardGap;
-
-        // Desktop right-side grid column alignment
-        const vCenterX = isMobile
-          ? 0
-          : isTablet
-          ? isArabic ? -230 : 230
-          : isWide
-          ? isArabic ? -390 : 390
-          : isArabic ? -340 : 340;
-
-        return { isMobile, isTablet, isWide, cardWidth, cardH, cardGap, cardPitch, vCenterX };
-      };
-
-      // Pure frame render function for seamless positioning at any progress (0 to 1)
-      const renderScene = (progress: number) => {
-        progressRef.current = progress;
-
-        // 1. Top row movement & clean exit (Phase 1 -> Phase 2: complete fade by progress 0.30)
-        if (topRowRef.current) {
-          const topProgress = Math.max(0, Math.min(1, (progress - 0.06) / 0.22));
-          const topOpacity = Math.max(0, 1 - Math.pow(topProgress, 1.4));
-          const topX = progress * 800; // moves right
-          const topY = -progress * 60;
-          topRowRef.current.style.transform = `translate3d(${topX}px, ${topY}px, 0)`;
-          topRowRef.current.style.opacity = `${topOpacity}`;
-          topRowRef.current.style.pointerEvents = topOpacity < 0.05 ? 'none' : 'auto';
+    // Helper to clear any stale inline styles when switching breakpoints
+    const clearStaleInlineStyles = () => {
+      cardRefs.current.forEach((card) => {
+        if (card) {
+          card.style.transform = '';
+          card.style.opacity = '';
+          card.style.visibility = '';
+          card.style.zIndex = '';
         }
+      });
+      if (leftOuterCardRef.current) {
+        leftOuterCardRef.current.style.transform = '';
+        leftOuterCardRef.current.style.opacity = '';
+        leftOuterCardRef.current.style.visibility = '';
+        leftOuterCardRef.current.style.zIndex = '';
+      }
+      if (topRowRef.current) {
+        topRowRef.current.style.transform = '';
+        topRowRef.current.style.opacity = '';
+        topRowRef.current.style.pointerEvents = '';
+      }
+      if (pastWorkHeaderRef.current) {
+        pastWorkHeaderRef.current.style.transform = '';
+        pastWorkHeaderRef.current.style.opacity = '';
+        pastWorkHeaderRef.current.style.pointerEvents = '';
+      }
+      if (whatWeDoContentRef.current) {
+        whatWeDoContentRef.current.style.transform = '';
+        whatWeDoContentRef.current.style.opacity = '';
+        whatWeDoContentRef.current.style.pointerEvents = '';
+      }
+    };
 
-        // 2. Past work header fade out (starts at 0.14, gone by 0.32)
-        if (pastWorkHeaderRef.current) {
-          const headerProgress = Math.max(0, Math.min(1, (progress - 0.12) / 0.18));
-          const headerOpacity = Math.max(0, 1 - Math.pow(headerProgress, 1.4));
-          const headerY = -progress * 70;
-          pastWorkHeaderRef.current.style.transform = `translate3d(0, ${headerY}px, 0)`;
-          pastWorkHeaderRef.current.style.opacity = `${headerOpacity}`;
-          pastWorkHeaderRef.current.style.pointerEvents = headerOpacity < 0.1 ? 'none' : 'auto';
-        }
+    const mm = gsap.matchMedia();
 
-        // 3. What We Do content reveal (Smooth entry between 0.34 -> 0.46, remains active until end)
-        if (whatWeDoContentRef.current) {
-          const whatWeDoProgress = Math.max(0, Math.min(1, (progress - 0.34) / 0.14));
-          const easeW = Math.pow(whatWeDoProgress, 1.2);
-          const contentX = (1 - easeW) * (isArabic ? 60 : -60);
-          whatWeDoContentRef.current.style.transform = `translate3d(${contentX}px, 0, 0)`;
-          whatWeDoContentRef.current.style.opacity = `${easeW}`;
-          whatWeDoContentRef.current.style.pointerEvents = easeW > 0.4 ? 'auto' : 'none';
-        }
+    mm.add(
+      {
+        isMobile: '(max-width: 767px)',
+        isTablet: '(min-width: 768px) and (max-width: 1023px)',
+        isDesktop: '(min-width: 1024px)',
+      },
+      (context) => {
+        const { isMobile, isTablet } = context.conditions as {
+          isMobile: boolean;
+          isTablet: boolean;
+          isDesktop: boolean;
+        };
 
-        const { isMobile, isTablet, cardH, cardPitch, vCenterX } = getMetrics();
+        clearStaleInlineStyles();
 
-        // Morph Weight w (0: pure horizontal, 1: pure vertical 3D cylinder carousel)
-        // Transitions from horizontal to vertical between progress 0.20 and 0.44
-        const morphStart = 0.20;
-        const morphEnd = 0.44;
-        const rawMorph = Math.max(0, Math.min(1, (progress - morphStart) / (morphEnd - morphStart)));
-        // Smooth Hermite cubic ease for seamless arc
-        const morphW = rawMorph * rawMorph * (3 - 2 * rawMorph);
+        // Responsive metrics dynamically computed per breakpoint mode
+        const getMetrics = () => {
+          const isWide = window.innerWidth >= 1440;
+          const cardWidth = isMobile ? 300 : isTablet ? 360 : 420;
+          const cardH = isMobile ? 190 : isTablet ? 230 : 260;
+          const cardGap = isMobile ? 12 : 16;
+          const cardPitch = cardWidth + cardGap;
+          const startOffsetX = isMobile ? -220 : isTablet ? -340 : -480;
+          const hY = isMobile ? 115 : 135;
 
-        // Horizontal scroll offset during Phase 1
-        const horizTravel = progress * 650;
+          // Safe non-overlapping offset for desktop/tablet vertical carousel
+          const vCenterX = isMobile
+            ? 0
+            : isTablet
+            ? isArabic ? -230 : 230
+            : isWide
+            ? isArabic ? -390 : 390
+            : isArabic ? -340 : 340;
 
-        // Shift starting horizontal composition left so cards span the viewport naturally
-        const startOffsetX = isMobile ? -220 : isTablet ? -340 : -480;
+          return {
+            isMobile,
+            isTablet,
+            isWide,
+            cardWidth,
+            cardH,
+            cardGap,
+            cardPitch,
+            startOffsetX,
+            hY,
+            vCenterX,
+          };
+        };
 
-        // Vertical carousel continuous progress derived directly from ScrollTrigger phase (0.44 -> 1.00)
-        // Strictly for the 4 designated transition cards
-        const verticalProgress = Math.max(0, Math.min(1, (progress - morphEnd) / (1.0 - morphEnd)));
-        const continuousProgress = verticalProgress * (TRANSITION_CARD_COUNT - 1);
+        // Pure frame render function for current breakpoint mode
+        const renderScene = (progress: number) => {
+          progressRef.current = progress;
 
-        // Compute vertical carousel transform parameters
-        const cards = cardRefs.current;
-        const h = window.innerHeight;
+          // 1. Top row movement & clean exit (Phase 1 -> Phase 2: complete fade by progress 0.30)
+          if (topRowRef.current) {
+            const topProgress = Math.max(0, Math.min(1, (progress - 0.06) / 0.22));
+            const topOpacity = Math.max(0, 1 - Math.pow(topProgress, 1.4));
+            const topX = progress * 800; // moves right
+            const topY = -progress * 60;
+            topRowRef.current.style.transform = `translate3d(${topX.toFixed(2)}px, ${topY.toFixed(2)}px, 0)`;
+            topRowRef.current.style.opacity = `${topOpacity.toFixed(3)}`;
+            topRowRef.current.style.pointerEvents = topOpacity < 0.05 ? 'none' : 'auto';
+          }
 
-        // Magnetic-center logic from original implementation
-        const roundedIndex = Math.round(continuousProgress);
-        const diffFromRound = continuousProgress - roundedIndex;
+          // 2. Past work header fade out (starts at 0.12, gone by 0.30)
+          if (pastWorkHeaderRef.current) {
+            const headerProgress = Math.max(0, Math.min(1, (progress - 0.12) / 0.18));
+            const headerOpacity = Math.max(0, 1 - Math.pow(headerProgress, 1.4));
+            const headerY = -progress * 70;
+            pastWorkHeaderRef.current.style.transform = `translate3d(0, ${headerY.toFixed(2)}px, 0)`;
+            pastWorkHeaderRef.current.style.opacity = `${headerOpacity.toFixed(3)}`;
+            pastWorkHeaderRef.current.style.pointerEvents = headerOpacity < 0.1 ? 'none' : 'auto';
+          }
 
-        const easedDiff =
-          Math.sign(diffFromRound) *
-          Math.pow(Math.abs(diffFromRound) * 2, 4.2) /
-          2;
+          // 3. What We Do content reveal (Smooth entry between 0.34 -> 0.48, remains active until end)
+          if (whatWeDoContentRef.current) {
+            const whatWeDoProgress = Math.max(0, Math.min(1, (progress - 0.34) / 0.14));
+            const easeW = Math.pow(whatWeDoProgress, 1.2);
+            const contentX = (1 - easeW) * (isArabic ? 60 : -60);
+            whatWeDoContentRef.current.style.transform = `translate3d(${contentX.toFixed(2)}px, 0, 0)`;
+            whatWeDoContentRef.current.style.opacity = `${easeW.toFixed(3)}`;
+            whatWeDoContentRef.current.style.pointerEvents = easeW > 0.4 ? 'auto' : 'none';
+          }
 
-        const virtualActiveIndex = roundedIndex + easedDiff;
+          const { cardH, cardPitch, startOffsetX, hY, vCenterX } = getMetrics();
 
-        // Synchronize active capability indicator with magnetic active index
-        const activeNavIndex = Math.min(
-          TRANSITION_CARD_COUNT - 1,
-          Math.max(0, roundedIndex)
-        );
-        setActiveVerticalIndex(activeNavIndex);
+          // Morph Weight w (0: pure horizontal, 1: pure vertical 3D cylinder carousel)
+          const morphStart = 0.20;
+          const morphEnd = 0.44;
+          const rawMorph = Math.max(0, Math.min(1, (progress - morphStart) / (morphEnd - morphStart)));
+          const morphW = rawMorph * rawMorph * (3 - 2 * rawMorph);
 
-        // Render the 4 transition cards along the exact untouched 3D vertical wheel
-        const renderVerticalCarousel = () => {
+          // Horizontal scroll offset during Phase 1
+          const horizTravel = progress * 650;
+
+          // Vertical carousel continuous progress derived directly from ScrollTrigger phase (0.44 -> 1.00)
+          const verticalProgress = Math.max(0, Math.min(1, (progress - morphEnd) / (1.0 - morphEnd)));
+          const continuousProgress = verticalProgress * (TRANSITION_CARD_COUNT - 1);
+
+          const cards = cardRefs.current;
+          const h = window.innerHeight;
+
+          const roundedIndex = Math.round(continuousProgress);
+          const diffFromRound = continuousProgress - roundedIndex;
+
+          const easedDiff =
+            Math.sign(diffFromRound) *
+            Math.pow(Math.abs(diffFromRound) * 2, 4.2) /
+            2;
+
+          const virtualActiveIndex = roundedIndex + easedDiff;
+
+          const activeNavIndex = Math.min(
+            TRANSITION_CARD_COUNT - 1,
+            Math.max(0, roundedIndex)
+          );
+          setActiveVerticalIndex(activeNavIndex);
+
+          // Render the 4 transition cards
           for (let i = 0; i < TRANSITION_CARD_COUNT; i++) {
             const card = cards[i];
             if (!card) continue;
 
-            // --- HORIZONTAL STATE (Overlapping lowered top row with 100% solid opacity) ---
             const deltaH = i - FOCAL_INDEX;
             const hX = deltaH * cardPitch - horizTravel + startOffsetX;
-            const hY = isMobile ? 115 : 135;
             const hZ = 0;
             const hRotX = 0;
             const hRotY = 0;
             const hRotZ = 0;
 
-            // --- EXACT UNIFIED CONTINUOUS VERTICAL 3D TRACK ---
-            // Concept: cardY = positionOnTrack(offset) for ALL 4 cards along ONE continuous invisible rail
-            // SLOT 1 (offset = 0): Current main/front card position
-            // SLOT 2 (offset = 1): Current second card position
-            // SLOT 3 (offset = 2): Guaranteed physically BELOW the bottom edge of the viewport
-            // SLOT 4 (offset = 3): Even farther below the bottom edge of the viewport
             const offset = i - virtualActiveIndex;
             const absOffset = Math.abs(offset);
             const sign = Math.sign(offset);
 
             const gap = 36;
-            const yStep1 = cardH + gap; // SLOT 2 Y (e.g. 296)
-            const z0 = 400; // SLOT 1 Z
-            const z1 = 220; // SLOT 2 Z
-            const rot1 = 132; // SLOT 2 Rot
+            const yStep1 = cardH + gap;
+            const z0 = 400;
+            const z1 = 220;
+            const rot1 = 132;
 
-            // SLOT 3 (offset = 2): Guaranteed physically below viewport: card3Y > h/2 + cardH
             const yStep2 = Math.max(yStep1 + (cardH + gap) * 1.5, h / 2 + cardH + 80);
-            const z2 = 40; // SLOT 3 Z
-            const rot2 = 168; // SLOT 3 Rot
+            const z2 = 40;
+            const rot2 = 168;
 
             const stepY = yStep2 - yStep1;
-            const stepZ = z2 - z1; // -180
+            const stepZ = z2 - z1;
 
             let y = 0;
             let z = 0;
             let rot = 0;
 
-            // SLOT 1 -> SLOT 2
             if (absOffset <= 1) {
               const t = absOffset;
               const easedT = t * t * (3 - 2 * t);
-
               y = sign * (easedT * yStep1);
               z = z0 + easedT * (z1 - z0);
               rot = easedT * rot1;
-            }
-            // SLOT 2 -> SLOT 3 (crosses viewport bottom boundary to below viewport)
-            else if (absOffset <= 2) {
+            } else if (absOffset <= 2) {
               const t = absOffset - 1;
               const easedT = t * t * (3 - 2 * t);
-
               const currentY = yStep1 + easedT * (yStep2 - yStep1);
               y = sign * currentY;
               z = z1 + easedT * (z2 - z1);
               rot = rot1 + easedT * (rot2 - rot1);
-            }
-            // SLOT 3 -> SLOT 4 (even farther below viewport)
-            else {
+            } else {
               const extraOffset = absOffset - 2;
               const currentY = yStep2 + extraOffset * stepY;
               y = sign * currentY;
@@ -516,7 +547,6 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
 
             const localCardRotation = sign * rot;
 
-            // Mouse tilt ONLY on the active/front card when in the vertical phase (What We Do layout)
             const isVerticalPhase = morphW >= 0.999;
             const centerFactor = isVerticalPhase ? Math.max(0, 1 - absOffset) : 0;
 
@@ -534,16 +564,13 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
             const totalRotX = localCardRotation + activeTiltX;
             const targetRotY = 180 + activeTiltY;
 
-            // All cards physically stay on the rail with 100% solid opacity without premature hiding/fading
             card.style.visibility = 'visible';
             card.style.opacity = '1';
 
-            // Exact depth ordering
             const zIndexVal = Math.round(z + 600);
             card.style.zIndex = zIndexVal.toString();
 
             if (morphW >= 0.999) {
-              // Pure vertical carousel phase
               card.style.transform = `
                 translateX(${vCenterX.toFixed(2)}px)
                 translateY(${y.toFixed(2)}px)
@@ -553,13 +580,11 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
                 rotateZ(-3deg)
               `;
             } else {
-              // Smooth unified curved handoff + 180° 3D Flip from horizontal showcase to vertical capability cylinder
               const arcLift = Math.sin(morphW * Math.PI) * -30;
               const curX = (1 - morphW) * hX + morphW * vCenterX;
               const curY = (1 - morphW) * hY + morphW * y + arcLift;
               const curZ = (1 - morphW) * hZ + morphW * z;
               const curRotX = (1 - morphW) * hRotX + morphW * totalRotX;
-              // 3D Flip: 0° -> 180° along the arc
               const curRotY = (1 - morphW) * hRotY + morphW * 180;
               const curRotZ = (1 - morphW) * hRotZ + morphW * (-3);
 
@@ -574,17 +599,14 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
             }
           }
 
-          // Handle extra cards to the right (indices >= 4):
-          // Maintain uninterrupted horizontal trajectory toward the RIGHT until naturally outside viewport
+          // Handle extra cards to the right (indices >= 4)
           for (let i = TRANSITION_CARD_COUNT; i < totalCardCount; i++) {
             const card = cards[i];
             if (!card) continue;
 
             const deltaH = i - FOCAL_INDEX;
             const hX = deltaH * cardPitch - horizTravel + startOffsetX;
-            const hY = isMobile ? 115 : 135;
 
-            // Extra cards continue their horizontal velocity to the right seamlessly when morph begins
             const extraRightTravel = Math.max(0, progress - morphStart) * 1600;
             const curX = hX + extraRightTravel;
 
@@ -594,12 +616,10 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
             card.style.zIndex = (100 - i).toString();
           }
 
-          // Handle non-transforming card at the far left (deltaH = -1):
-          // Leaves the scene by sliding smoothly to the left using the exact same timing, easing, and distance logic
+          // Handle non-transforming card at the far left (deltaH = -1)
           if (leftOuterCardRef.current) {
             const deltaH = -1;
             const hX = deltaH * cardPitch - horizTravel + startOffsetX;
-            const hY = isMobile ? 115 : 135;
 
             const extraLeftTravel = Math.max(0, progress - morphStart) * 1600;
             const curX = hX - extraLeftTravel;
@@ -611,61 +631,73 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
           }
         };
 
-        // Render all transition cards along unified curve
-        renderVerticalCarousel();
-      };
+        renderSceneRef.current = renderScene;
 
-      renderSceneRef.current = renderScene;
+        // Render current progress immediately
+        renderScene(progressRef.current || 0);
 
-      // IMMEDIATELY render frame 0 so the cards are distributed horizontally from the first moment
-      renderScene(0);
+        // Component-scoped ScrollTrigger with invalidateOnRefresh
+        const st = ScrollTrigger.create({
+          trigger: container,
+          start: 'top top',
+          end: '+=5200',
+          pin: true,
+          pinSpacing: true,
+          scrub: 1,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            renderScene(self.progress);
+          },
+          onRefresh: (self) => {
+            renderScene(self.progress);
+          },
+        });
 
-      // Master scroll timeline pinned for scrub (Generous distance so user views ALL 6 cards before release)
-      const st = ScrollTrigger.create({
-        trigger: container,
-        start: 'top top',
-        end: '+=5200',
-        pin: true,
-        pinSpacing: true,
-        scrub: 1,
-        anticipatePin: 1,
-        onUpdate: (self) => {
-          renderScene(self.progress);
-        },
-        onRefresh: (self) => {
-          renderScene(self.progress);
-        },
-      });
+        return () => {
+          st.kill();
+          clearStaleInlineStyles();
+          renderSceneRef.current = null;
+        };
+      }
+    );
 
-      const handleResize = () => {
-        try {
-          renderScene(st?.progress ?? 0);
-        } catch {
-          // safe
-        }
-      };
-
-      window.addEventListener('resize', handleResize);
-
-      // Trigger an initial refresh
-      const timer = setTimeout(() => {
+    // Debounced ResizeObserver to refresh ScrollTrigger cleanly on dimension shifts
+    let resizeTimer: number | null = null;
+    const ro = new ResizeObserver(() => {
+      if (resizeTimer) cancelAnimationFrame(resizeTimer);
+      resizeTimer = requestAnimationFrame(() => {
         try {
           ScrollTrigger.refresh();
-          renderScene(st?.progress ?? 0);
+          if (renderSceneRef.current) {
+            renderSceneRef.current(progressRef.current);
+          }
         } catch {
           // safe
         }
-      }, 80);
+      });
+    });
 
-      return () => {
-        clearTimeout(timer);
-        window.removeEventListener('resize', handleResize);
-        st.kill();
-        renderSceneRef.current = null;
-      };
-    }, containerRef);
+    ro.observe(container);
 
-    return () => ctx.revert();
+    // Initial deferred refresh to ensure perfect initial positioning
+    const initTimer = setTimeout(() => {
+      try {
+        ScrollTrigger.refresh();
+        if (renderSceneRef.current) {
+          renderSceneRef.current(progressRef.current);
+        }
+      } catch {
+        // safe
+      }
+    }, 60);
+
+    return () => {
+      clearTimeout(initTimer);
+      if (resizeTimer) cancelAnimationFrame(resizeTimer);
+      ro.disconnect();
+      mm.revert();
+    };
   }, [isArabic]);
 
   return (
@@ -718,62 +750,74 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
         </p>
       </div>
 
-      {/* TOP ROW: Horizontal Marquee Row - Six Client Collaboration Cards */}
+      {/* TOP ROW: Horizontal Marquee Row - Six Refined Light Client Note Cards */}
       <div
         ref={topRowRef}
         className="absolute top-[34%] sm:top-[31%] md:top-[28%] left-0 w-full flex items-center gap-3 sm:gap-4 pointer-events-none select-none z-10 will-change-transform"
         style={{ transformStyle: 'preserve-3d' }}
       >
         <div className="flex gap-3 sm:gap-4 shrink-0 -translate-x-12 sm:-translate-x-24">
-          {CLIENT_COLLABORATION_CARDS.concat(CLIENT_COLLABORATION_CARDS).map((card, i) => (
+          {CLIENT_DATA.concat(CLIENT_DATA).map((card, i) => (
             <div
               key={`${card.id}-${i}`}
-              className="w-[300px] sm:w-[360px] md:w-[420px] h-[190px] sm:h-[230px] md:h-[260px] rounded-2xl p-5 sm:p-6 flex flex-col justify-between border border-[#0B1026]/10 shrink-0 relative overflow-hidden bg-[#F5F3EE] text-[#0B1026]"
+              className="w-[300px] sm:w-[360px] md:w-[420px] h-[190px] sm:h-[230px] md:h-[260px] rounded-2xl p-4 sm:p-5 md:p-6 flex flex-col justify-between border border-[#0B1026]/10 shrink-0 relative overflow-hidden bg-[#F5F3EE] text-[#0B1026]"
               style={{
                 backgroundColor: '#F5F3EE',
-                boxShadow: '0 20px 50px rgba(0,0,0,0.5), inset 0 1px 2px rgba(255,255,255,0.8)',
+                boxShadow: '0 16px 40px -8px rgba(0,0,0,0.45), 0 2px 6px rgba(0,0,0,0.06), inset 0 1px 1px rgba(255,255,255,0.9)',
                 opacity: 1,
               }}
             >
-              {/* Top-Left: Small RIZM mark & Top-Right: Actual Client Logo */}
+              {/* Top Row: RIZM Mark + "CLIENT NOTE" tag (Left) & Verified Client Logo (Right) */}
               <div className="flex items-center justify-between z-10">
-                <div className="flex items-center gap-2">
-                  <RizmMark isLight={true} className="w-4 h-4 sm:w-5 sm:h-5" />
+                <div className="flex items-center gap-2 sm:gap-2.5">
+                  <RizmMark isLight={true} className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
                   <span
                     className="text-xs sm:text-sm font-bold tracking-tight lowercase text-[#0B1026]"
                     style={{ fontFamily: "'Geist', 'Plus Jakarta Sans', sans-serif" }}
                   >
                     rizm
                   </span>
+                  <span
+                    className="text-[9px] sm:text-[10px] font-mono uppercase tracking-widest px-1.5 py-0.5 rounded bg-[#0B1026]/6 text-[#0B1026]/60 border border-[#0B1026]/8"
+                  >
+                    CLIENT NOTE
+                  </span>
                 </div>
 
-                <div className="h-6 sm:h-7 md:h-8 flex items-center justify-end">
-                  <img
-                    src={card.logoSrc}
-                    alt={card.clientName}
-                    className="max-h-6 sm:max-h-7 md:max-h-8 w-auto max-w-[100px] sm:max-w-[125px] object-contain select-none pointer-events-none brightness-0 opacity-80"
-                    loading="eager"
-                    draggable={false}
-                  />
-                </div>
+                <ClientLogoDisplay client={card} />
               </div>
 
-              {/* Center: Concise two-to-three-line collaboration note placeholder */}
-              <div className="z-10 my-auto py-2">
+              {/* Center: Editorial Client Note & Warm Gold Stars */}
+              <div className="z-10 my-auto py-1">
                 <p
-                  className="text-sm sm:text-base md:text-[15px] italic text-[#0B1026]/70 leading-relaxed font-normal"
-                  style={{ fontFamily: "'Geist', 'Plus Jakarta Sans', Georgia, serif" }}
+                  className="text-xs sm:text-[13px] md:text-[14px] italic text-[#0B1026]/85 leading-relaxed font-normal antialiased line-clamp-3 select-none"
+                  style={{
+                    fontFamily: "'Geist', 'Plus Jakarta Sans', Georgia, serif",
+                    WebkitFontSmoothing: 'antialiased',
+                  }}
                 >
-                  “Approved client note to be added.”
+                  {card.note}
                 </p>
+
+                {/* Exactly Five Subtle Warm Copper/Gold Stars (#A87C2E) */}
+                <div className="flex items-center gap-1 mt-2 sm:mt-2.5" aria-label="5 stars rating">
+                  {[...Array(5)].map((_, sIdx) => (
+                    <Star
+                      key={sIdx}
+                      className="w-3.5 h-3.5 sm:w-[14px] sm:h-[14px] fill-[#A87C2E] text-[#A87C2E]"
+                      strokeWidth={0}
+                      aria-hidden="true"
+                    />
+                  ))}
+                </div>
               </div>
 
               {/* Bottom: Small RIZM × [CLIENT NAME] identifier in Geist Mono */}
               <div
-                className="flex items-center justify-between text-[10px] sm:text-[11px] font-mono pt-2.5 border-t border-[#0B1026]/10 z-10 text-[#0B1026]/70 tracking-wider uppercase"
+                className="flex items-center justify-between text-[10px] sm:text-[11px] font-mono pt-2 border-t border-[#0B1026]/10 z-10 text-[#0B1026]/60 tracking-wider uppercase"
                 style={{ fontFamily: "'Geist Mono', monospace, -apple-system, sans-serif" }}
               >
-                <span className="font-semibold text-[#0B1026]/85">{`RIZM × ${card.clientName}`}</span>
+                <span className="font-semibold text-[#0B1026]/85">{`RIZM × ${card.name}`}</span>
               </div>
             </div>
           ))}
@@ -785,63 +829,33 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
         ref={whatWeDoContentRef}
         className={`absolute inset-y-0 ${
           isArabic
-            ? 'right-6 sm:right-12 md:right-16 lg:right-24 xl:right-32 text-right'
-            : 'left-6 sm:left-12 md:left-16 lg:left-24 xl:left-32 text-left'
-        } max-w-lg lg:max-w-xl xl:max-w-2xl 2xl:max-w-3xl flex flex-col justify-center z-40 opacity-0 pointer-events-none select-auto will-change-transform`}
+            ? 'right-6 sm:right-12 md:right-16 lg:right-24 xl:right-32 text-right items-end'
+            : 'left-6 sm:left-12 md:left-16 lg:left-24 xl:left-32 text-left items-start'
+        } max-w-lg lg:max-w-xl xl:max-w-2xl flex flex-col justify-center z-40 opacity-0 pointer-events-none select-auto will-change-transform`}
       >
-        {/* Stage technical identifier */}
-        <div className="font-mono text-xs sm:text-sm font-semibold tracking-widest text-[#8B5CF6] uppercase mb-1 sm:mb-2">
-          [ 0{activeVerticalIndex + 1} ]
-        </div>
-
-        {/* Huge editorial all-caps stage title using exact RIZM metallic texture treatment */}
-        <div className="relative w-fit my-1 sm:my-2">
-          <h2
-            className="block font-black tracking-[-0.06em] leading-[0.88] select-none uppercase transition-all duration-300"
+        <div className={`w-full flex flex-col ${isArabic ? 'items-end text-right' : 'items-start text-left'}`}>
+          {/* Huge editorial all-caps stage title using exact Section 2 RIZM metallic texture treatment */}
+          <TexturedDisplayWord
+            text={
+              isArabic
+                ? PROCESS_STAGES[activeVerticalIndex]?.titleAr
+                : PROCESS_STAGES[activeVerticalIndex]?.title
+            }
+            align={isArabic ? 'right' : 'left'}
+            className="mb-3 sm:mb-4 transition-all duration-300"
             style={{
-              fontSize: 'clamp(5.5rem, 8.2vw, 10rem)',
-              fontFamily: "'Geist', 'Plus Jakarta Sans', -apple-system, sans-serif",
-              color: 'transparent',
-              WebkitTextStroke: '0.75px rgba(210, 215, 230, 0.18)',
-              backgroundImage:
-                'linear-gradient(180deg, rgba(220, 226, 240, 0.85) 0%, rgba(140, 148, 170, 0.52) 48%, rgba(50, 56, 75, 0.22) 100%)',
-              WebkitBackgroundClip: 'text',
-              backgroundClip: 'text',
-              filter: 'drop-shadow(0px 4px 20px rgba(0, 0, 0, 0.8))',
+              fontSize: 'clamp(3.5rem, 6.5vw, 7.5rem)',
+              lineHeight: 0.9,
             }}
-          >
-            {isArabic
-              ? PROCESS_STAGES[activeVerticalIndex]?.titleAr
-              : PROCESS_STAGES[activeVerticalIndex]?.title}
-          </h2>
+          />
 
-          {/* Metallic Ambient Highlight Overlay */}
-          <span
-            aria-hidden="true"
-            className="absolute inset-0 block font-black tracking-[-0.06em] leading-[0.88] select-none uppercase pointer-events-none transition-all duration-300"
-            style={{
-              fontSize: 'clamp(5.5rem, 8.2vw, 10rem)',
-              fontFamily: "'Geist', 'Plus Jakarta Sans', -apple-system, sans-serif",
-              color: 'transparent',
-              backgroundImage:
-                'radial-gradient(ellipse 70% 60% at 30% 25%, rgba(255, 255, 255, 0.45) 0%, rgba(180, 185, 205, 0.16) 45%, transparent 75%)',
-              WebkitBackgroundClip: 'text',
-              backgroundClip: 'text',
-              mixBlendMode: 'screen',
-            }}
-          >
+          {/* Concise explanatory subtitle sharing the exact same left alignment */}
+          <p className="text-sm sm:text-base md:text-lg text-[#F5F3EE]/80 leading-relaxed max-w-md font-normal transition-all duration-300">
             {isArabic
-              ? PROCESS_STAGES[activeVerticalIndex]?.titleAr
-              : PROCESS_STAGES[activeVerticalIndex]?.title}
-          </span>
+              ? PROCESS_STAGES[activeVerticalIndex]?.subtitleAr
+              : PROCESS_STAGES[activeVerticalIndex]?.subtitle}
+          </p>
         </div>
-
-        {/* Concise explanatory subtitle */}
-        <p className="text-sm sm:text-base md:text-lg text-[#F5F3EE]/80 leading-relaxed max-w-md font-normal transition-all duration-300 mt-2">
-          {isArabic
-            ? PROCESS_STAGES[activeVerticalIndex]?.subtitleAr
-            : PROCESS_STAGES[activeVerticalIndex]?.subtitle}
-        </p>
       </div>
 
       {/* TRANSFORMING BOTTOM ROW CARDS (Foreground Layer: z-20, sits ABOVE top row with 100% solid opacity) */}
@@ -855,7 +869,7 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
         {/* NON-TRANSFORMING LEFT OUTER CARD (Exits Left on Morph, does not flip into process card) */}
         <div
           ref={leftOuterCardRef}
-          className="absolute w-[300px] sm:w-[360px] md:w-[420px] h-[190px] sm:h-[230px] md:h-[260px] rounded-2xl shrink-0 pointer-events-auto will-change-transform bg-[#0B1026] text-[#F5F3EE] border border-white/15 overflow-hidden flex items-center justify-center select-none"
+          className="absolute w-[300px] sm:w-[360px] md:w-[420px] h-[190px] sm:h-[230px] md:h-[260px] rounded-2xl shrink-0 pointer-events-auto will-change-transform bg-[#0B1026] text-[#F5F3EE] border border-white/15 flex items-center justify-center select-none"
           style={{
             transform: `translate3d(${-1 * 436 - 480}px, 135px, 0px)`,
             boxShadow: '0 24px 60px rgba(0,0,0,0.95), inset 0 1px 1px rgba(255,255,255,0.15)',
@@ -863,7 +877,14 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
             zIndex: 95,
           }}
         >
-          <div className="flex items-center gap-3 sm:gap-3.5">
+          <div
+            className="card-content relative z-2 flex items-center gap-3 sm:gap-3.5"
+            style={{
+              opacity: 1,
+              WebkitFontSmoothing: 'antialiased',
+              MozOsxFontSmoothing: 'grayscale',
+            }}
+          >
             <RizmMark isLight={false} className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8" />
             <span
               className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight lowercase text-[#F5F3EE]"
@@ -882,14 +903,11 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
             <div
               key={card.id}
               ref={(el) => (cardRefs.current[idx] = el)}
-              className={`absolute w-[300px] sm:w-[360px] md:w-[420px] h-[190px] sm:h-[230px] md:h-[260px] rounded-2xl shrink-0 pointer-events-auto will-change-transform ${
-                stage.isLight ? 'bg-[#F5F3EE]' : 'bg-[#0B1026]'
-              }`}
+              className="absolute w-[300px] sm:w-[360px] md:w-[420px] h-[190px] sm:h-[230px] md:h-[260px] rounded-2xl shrink-0 pointer-events-auto will-change-transform"
               style={{
                 transform: `translate3d(${idx * 436 - 480}px, 135px, 0px)`,
                 transformStyle: 'preserve-3d',
                 opacity: 1,
-                backgroundColor: stage.isLight ? '#F5F3EE' : '#0B1026',
               }}
             >
               {/* FACE 1 (BACK): Minimal RIZM Business Card Back (Centered Logo Only) */}
@@ -903,13 +921,21 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
                   backfaceVisibility: 'hidden',
                   WebkitBackfaceVisibility: 'hidden',
                   transform: 'rotateY(0deg)',
+                  transformStyle: 'preserve-3d',
                   boxShadow: stage.isLight
                     ? '0 24px 60px rgba(0,0,0,0.6), inset 0 1px 2px rgba(255,255,255,0.8)'
                     : '0 24px 60px rgba(0,0,0,0.95), inset 0 1px 1px rgba(255,255,255,0.15)',
                   opacity: 1,
                 }}
               >
-                <div className="flex items-center gap-3 sm:gap-3.5">
+                <div
+                  className="card-content relative z-2 flex items-center gap-3 sm:gap-3.5"
+                  style={{
+                    opacity: 1,
+                    WebkitFontSmoothing: 'antialiased',
+                    MozOsxFontSmoothing: 'grayscale',
+                  }}
+                >
                   <RizmMark isLight={stage.isLight} className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8" />
                   <span
                     className={`text-xl sm:text-2xl md:text-3xl font-bold tracking-tight lowercase ${
@@ -924,7 +950,7 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
 
               {/* FACE 2 (FRONT): RIZM Business Card Process Design (Revealed via 180° Flip during Morph) */}
               <div
-                className={`absolute inset-0 rounded-2xl p-5 sm:p-6 flex flex-col justify-between overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.9)] select-none ${
+                className={`absolute inset-0 rounded-2xl p-5 sm:p-6 select-none ${
                   stage.isLight
                     ? 'bg-[#F5F3EE] text-[#0B1026] border border-[#0B1026]/10'
                     : 'bg-[#0B1026] text-[#F5F3EE] border border-white/15'
@@ -933,86 +959,97 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
                   backfaceVisibility: 'hidden',
                   WebkitBackfaceVisibility: 'hidden',
                   transform: 'rotateY(180deg)',
+                  transformStyle: 'preserve-3d',
                   boxShadow: stage.isLight
                     ? '0 24px 60px rgba(0,0,0,0.6), inset 0 1px 2px rgba(255,255,255,0.8)'
                     : '0 24px 60px rgba(0,0,0,0.95), inset 0 1px 1px rgba(255,255,255,0.15)',
                   opacity: 1,
                 }}
               >
-                {/* Top Row: RIZM Mark + Metadata */}
-                <div className="flex items-start justify-between z-10">
-                  <div className="flex items-center gap-2">
-                    <RizmMark isLight={stage.isLight} className="w-5 h-5 sm:w-6 sm:h-6" />
-                    <span
-                      className={`text-sm sm:text-base font-black tracking-tighter lowercase ${
+                {/* Crisp Inner Content Plane */}
+                <div
+                  className="card-content relative z-2 w-full h-full flex flex-col justify-between"
+                  style={{
+                    opacity: 1,
+                    WebkitFontSmoothing: 'antialiased',
+                    MozOsxFontSmoothing: 'grayscale',
+                  }}
+                >
+                  {/* Top Row: RIZM Mark + Metadata */}
+                  <div className="flex items-start justify-between">
+                    <div className="flex items-center gap-2">
+                      <RizmMark isLight={stage.isLight} className="w-5 h-5 sm:w-6 sm:h-6" />
+                      <span
+                        className={`text-[15px] sm:text-[16px] font-black tracking-tighter lowercase ${
+                          stage.isLight ? 'text-[#0B1026]' : 'text-[#F5F3EE]'
+                        }`}
+                        style={{ fontFamily: "'Geist', 'Plus Jakarta Sans', sans-serif" }}
+                      >
+                        rizm
+                      </span>
+                    </div>
+
+                    <div
+                      className={`text-right font-mono text-[10px] uppercase tracking-widest leading-tight ${
+                        stage.isLight ? 'text-[#0B1026]/70' : 'text-[#F5F3EE]/70'
+                      }`}
+                    >
+                      <div>RIZM</div>
+                      <div>SAUDI ARABIA</div>
+                      <div className="text-[#8B5CF6] font-bold mt-0.5">{stage.cardMetadata}</div>
+                    </div>
+                  </div>
+
+                  {/* Center Content: Title + Word-by-Word Text Reveal Explanation */}
+                  <div className="my-auto py-1">
+                    <h3
+                      className={`text-[19px] sm:text-[21px] md:text-[23px] font-bold mb-1.5 tracking-tight leading-snug ${
                         stage.isLight ? 'text-[#0B1026]' : 'text-[#F5F3EE]'
                       }`}
                       style={{ fontFamily: "'Geist', 'Plus Jakarta Sans', sans-serif" }}
                     >
-                      rizm
-                    </span>
+                      {isArabic ? stage.cardTitleAr : stage.cardTitle}
+                    </h3>
+
+                    {/* Progressive Word-by-Word Explanation Reveal */}
+                    <p
+                      className={`text-[13px] sm:text-[14px] leading-relaxed font-normal ${
+                        stage.isLight ? 'text-[#0B1026]/85' : 'text-[#F5F3EE]/85'
+                      }`}
+                    >
+                      {(isArabic ? stage.cardExplanationAr : stage.cardExplanation)
+                        .split(' ')
+                        .map((word, wIdx) => (
+                          <span
+                            key={wIdx}
+                            className="inline-block transition-all duration-300 ease-out mr-[0.26em] will-change-transform"
+                            style={{
+                              opacity: isCardActive ? 1 : 0.28,
+                              transform: isCardActive ? 'translateY(0px)' : 'translateY(4px)',
+                              transitionDelay: isCardActive ? `${wIdx * 25}ms` : '0ms',
+                              color: stage.isLight ? '#0B1026' : '#F5F3EE',
+                            }}
+                          >
+                            {word}
+                          </span>
+                        ))}
+                    </p>
                   </div>
 
+                  {/* Bottom Bar: Stage Name + Index/URL */}
                   <div
-                    className={`text-right font-mono text-[9px] sm:text-[10px] uppercase tracking-widest leading-tight ${
-                      stage.isLight ? 'text-[#0B1026]/60' : 'text-[#F5F3EE]/60'
+                    className={`flex items-center justify-between text-[11px] font-mono font-semibold pt-2 border-t uppercase tracking-widest ${
+                      stage.isLight
+                        ? 'border-[#0B1026]/12 text-[#0B1026]/75'
+                        : 'border-white/12 text-[#F5F3EE]/75'
                     }`}
                   >
-                    <div>RIZM</div>
-                    <div>SAUDI ARABIA</div>
-                    <div className="text-[#8B5CF6] font-bold">{stage.cardMetadata}</div>
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#8B5CF6]" />
+                      <span>{isArabic ? stage.cardLowerLabelAr : stage.cardLowerLabel}</span>
+                    </div>
+                    <span>rizm.sa</span>
                   </div>
-                </div>
-
-                {/* Center Content: Title + Word-by-Word Text Reveal Explanation */}
-                <div className="z-10 my-auto py-2">
-                  <h3
-                    className={`text-lg sm:text-xl md:text-2xl font-bold mb-2 tracking-tight leading-snug ${
-                      stage.isLight ? 'text-[#0B1026]' : 'text-[#F5F3EE]'
-                    }`}
-                    style={{ fontFamily: "'Geist', 'Plus Jakarta Sans', sans-serif" }}
-                  >
-                    {isArabic ? stage.cardTitleAr : stage.cardTitle}
-                  </h3>
-
-                  {/* Progressive Word-by-Word Explanation Reveal */}
-                  <p
-                    className={`text-xs sm:text-sm md:text-[13.5px] leading-relaxed font-normal ${
-                      stage.isLight ? 'text-[#0B1026]' : 'text-[#F5F3EE]'
-                    }`}
-                  >
-                    {(isArabic ? stage.cardExplanationAr : stage.cardExplanation)
-                      .split(' ')
-                      .map((word, wIdx) => (
-                        <span
-                          key={wIdx}
-                          className="inline-block transition-all duration-300 ease-out mr-[0.26em] will-change-transform"
-                          style={{
-                            opacity: isCardActive ? 1 : 0.28,
-                            transform: isCardActive ? 'translateY(0px)' : 'translateY(5px)',
-                            transitionDelay: isCardActive ? `${wIdx * 25}ms` : '0ms',
-                            color: stage.isLight ? '#0B1026' : '#F5F3EE',
-                          }}
-                        >
-                          {word}
-                        </span>
-                      ))}
-                  </p>
-                </div>
-
-                {/* Bottom Bar: Stage Name + Index/URL */}
-                <div
-                  className={`flex items-center justify-between text-[10px] sm:text-[11px] font-mono font-semibold pt-2.5 border-t z-10 uppercase tracking-widest ${
-                    stage.isLight
-                      ? 'border-[#0B1026]/10 text-[#0B1026]/70'
-                      : 'border-white/10 text-[#F5F3EE]/70'
-                  }`}
-                >
-                  <div className="flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#8B5CF6]" />
-                    <span>{isArabic ? stage.cardLowerLabelAr : stage.cardLowerLabel}</span>
-                  </div>
-                  <span>rizm.sa</span>
                 </div>
               </div>
             </div>
