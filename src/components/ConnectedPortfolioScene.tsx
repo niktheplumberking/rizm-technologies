@@ -291,6 +291,7 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
   const pastWorkHeaderRef = useRef<HTMLDivElement | null>(null);
   const whatWeDoContentRef = useRef<HTMLDivElement | null>(null);
   const [activeVerticalIndex, setActiveVerticalIndex] = useState(0);
+  const activeVerticalIndexRef = useRef(0);
 
   // Mouse tilt tracked via ref for smooth 60fps interaction without React re-renders
   const mouse = useRef({ x: 0, y: 0, targetX: 0, targetY: 0 });
@@ -489,7 +490,10 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
             TRANSITION_CARD_COUNT - 1,
             Math.max(0, roundedIndex)
           );
-          setActiveVerticalIndex(activeNavIndex);
+          if (activeNavIndex !== activeVerticalIndexRef.current) {
+            activeVerticalIndexRef.current = activeNavIndex;
+            setActiveVerticalIndex(activeNavIndex);
+          }
 
           // Render the 4 transition cards
           for (let i = 0; i < TRANSITION_CARD_COUNT; i++) {
@@ -638,6 +642,7 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
 
         // Component-scoped ScrollTrigger with invalidateOnRefresh
         const st = ScrollTrigger.create({
+          id: 'connected-portfolio-scene',
           trigger: container,
           start: 'top top',
           end: '+=5200',
@@ -654,6 +659,11 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
           },
         });
 
+        requestAnimationFrame(() => {
+          ScrollTrigger.refresh();
+          renderScene(st.progress);
+        });
+
         return () => {
           st.kill();
           clearStaleInlineStyles();
@@ -662,40 +672,37 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
       }
     );
 
-    // Debounced ResizeObserver to refresh ScrollTrigger cleanly on dimension shifts
-    let resizeTimer: number | null = null;
-    const ro = new ResizeObserver(() => {
-      if (resizeTimer) cancelAnimationFrame(resizeTimer);
-      resizeTimer = requestAnimationFrame(() => {
-        try {
-          ScrollTrigger.refresh();
-          if (renderSceneRef.current) {
-            renderSceneRef.current(progressRef.current);
-          }
-        } catch {
-          // safe
-        }
-      });
-    });
+    let resizeTimer: number | ReturnType<typeof setTimeout> | undefined;
 
-    ro.observe(container);
+    const handleViewportResize = () => {
+      if (resizeTimer) window.clearTimeout(resizeTimer as number);
 
-    // Initial deferred refresh to ensure perfect initial positioning
-    const initTimer = setTimeout(() => {
-      try {
+      resizeTimer = window.setTimeout(() => {
+        const sceneTrigger = ScrollTrigger.getById(
+          'connected-portfolio-scene'
+        );
+
+        if (!sceneTrigger) return;
+
         ScrollTrigger.refresh();
-        if (renderSceneRef.current) {
-          renderSceneRef.current(progressRef.current);
-        }
-      } catch {
-        // safe
-      }
-    }, 60);
+
+        requestAnimationFrame(() => {
+          const refreshedTrigger = ScrollTrigger.getById(
+            'connected-portfolio-scene'
+          );
+
+          if (refreshedTrigger && renderSceneRef.current) {
+            renderSceneRef.current(refreshedTrigger.progress);
+          }
+        });
+      }, 180);
+    };
+
+    window.addEventListener('resize', handleViewportResize);
 
     return () => {
-      clearTimeout(initTimer);
-      if (resizeTimer) cancelAnimationFrame(resizeTimer);
-      ro.disconnect();
+      window.removeEventListener('resize', handleViewportResize);
+      if (resizeTimer) window.clearTimeout(resizeTimer as number);
       mm.revert();
     };
   }, [isArabic]);

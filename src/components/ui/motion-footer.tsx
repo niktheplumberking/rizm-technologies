@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { cn } from "@/lib/utils";
+import { FooterSplineBackground } from "./FooterSplineBackground";
 
 // Register ScrollTrigger safely for React
 if (typeof window !== "undefined") {
@@ -291,14 +292,21 @@ export function CinematicFooter({ onNavigate, lang = 'en' }: CinematicFooterProp
           id="cinematic-footer"
           className="fixed bottom-0 left-0 h-screen w-full flex flex-col justify-between overflow-hidden bg-[#07080f] text-[#F5F3EE] cinematic-footer-wrapper z-0"
         >
+          {/* Interactive Spline 3D Cubicles Background (Filtered to Violet RIZM theme) */}
+          <FooterSplineBackground />
+
+          {/* RIZM Deep-Indigo and Violet Radial Atmosphere Overlays */}
+          <div className="absolute inset-0 z-[1] bg-[#0B1026]/35 pointer-events-none" />
+          <div className="absolute inset-0 z-[1] bg-[radial-gradient(circle_at_50%_45%,rgba(139,92,246,0.16),transparent_58%)] pointer-events-none" />
+
           {/* Ambient Light & Grid Background */}
-          <div className="footer-aurora absolute left-1/2 top-1/2 h-[60vh] w-[80vw] -translate-x-1/2 -translate-y-1/2 animate-footer-breathe rounded-[50%] blur-[100px] pointer-events-none z-0" />
-          <div className="footer-bg-grid absolute inset-0 z-0 pointer-events-none" />
+          <div className="footer-aurora absolute left-1/2 top-1/2 h-[60vh] w-[80vw] -translate-x-1/2 -translate-y-1/2 animate-footer-breathe rounded-[50%] blur-[100px] pointer-events-none z-[1]" />
+          <div className="footer-bg-grid absolute inset-0 z-[1] pointer-events-none" />
 
           {/* Giant background text */}
           <div
             ref={giantTextRef}
-            className="footer-giant-bg-text absolute -bottom-[4vh] left-1/2 -translate-x-1/2 whitespace-nowrap z-0 pointer-events-none select-none tracking-tighter"
+            className="footer-giant-bg-text absolute -bottom-[4vh] left-1/2 -translate-x-1/2 whitespace-nowrap z-[2] pointer-events-none select-none tracking-tighter"
           >
             RIZM
           </div>
