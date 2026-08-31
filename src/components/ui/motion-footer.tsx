@@ -283,12 +283,14 @@ export function CinematicFooter({ onNavigate, lang = 'en' }: CinematicFooterProp
       
       <div
         ref={wrapperRef}
-        id="cinematic-footer"
+        id="cinematic-footer-wrapper"
         className="relative h-screen w-full"
-        style={{ clipPath: "polygon(0% 0, 100% 0%, 100% 100%, 0 100%)" }}
+        style={{ clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)" }}
       >
-        <footer className="fixed bottom-0 left-0 flex h-screen w-full flex-col justify-between overflow-hidden bg-[#07080f] text-[#F5F3EE] cinematic-footer-wrapper">
-          
+        <footer
+          id="cinematic-footer"
+          className="fixed bottom-0 left-0 h-screen w-full flex flex-col justify-between overflow-hidden bg-[#07080f] text-[#F5F3EE] cinematic-footer-wrapper z-0"
+        >
           {/* Ambient Light & Grid Background */}
           <div className="footer-aurora absolute left-1/2 top-1/2 h-[60vh] w-[80vw] -translate-x-1/2 -translate-y-1/2 animate-footer-breathe rounded-[50%] blur-[100px] pointer-events-none z-0" />
           <div className="footer-bg-grid absolute inset-0 z-0 pointer-events-none" />
@@ -367,7 +369,6 @@ export function CinematicFooter({ onNavigate, lang = 'en' }: CinematicFooterProp
 
           {/* 3. Bottom Bar / Credits */}
           <div className="relative z-20 w-full pb-8 px-6 md:px-12 flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6">
-            
             {/* Copyright */}
             <div className="text-white/50 text-[11px] md:text-xs font-semibold tracking-widest uppercase order-2 md:order-1">
               © {new Date().getFullYear()} Rizm Technologies. All rights reserved.
@@ -391,7 +392,6 @@ export function CinematicFooter({ onNavigate, lang = 'en' }: CinematicFooterProp
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
               </svg>
             </MagneticButton>
-
           </div>
         </footer>
       </div>

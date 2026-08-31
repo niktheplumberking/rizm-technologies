@@ -1,6 +1,6 @@
 import React from 'react';
 import { RizmLogotype } from './RizmLogo';
-import { LiquidButton } from '@/components/ui/liquid-glass-button';
+import { LiquidButton } from './ui/liquid-glass-button';
 
 export type PageType = 'home' | 'rizm-studio' | 'contact';
 export type LanguageType = 'en' | 'ar';

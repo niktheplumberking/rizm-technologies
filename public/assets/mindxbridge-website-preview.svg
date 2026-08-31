@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <!-- Background Gradient -->
+    <radialGradient id="bg-glow" cx="10%" cy="20%" r="60%">
+      <stop offset="0%" stop-color="#082046" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#020B1A" stop-opacity="1" />
+    </radialGradient>
+    <radialGradient id="brain-glow" cx="75%" cy="42%" r="45%">
+      <stop offset="0%" stop-color="#0A3875" stop-opacity="0.7" />
+      <stop offset="60%" stop-color="#03142E" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#020B1A" stop-opacity="0" />
+    </radialGradient>
+    <!-- Grid Pattern -->
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M 64 0 L 0 0 0 64" fill="none" stroke="rgba(56, 189, 248, 0.07)" stroke-width="1" />
+    </pattern>
+    <!-- Brain Shading Gradients -->
+    <linearGradient id="brainGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#BAE6FD" />
+      <stop offset="35%" stop-color="#7DD3FC" />
+      <stop offset="70%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+    <linearGradient id="brainShadow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#0369A1" />
+    </linearGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Dark Grid Background -->
+  <rect width="1600" height="900" fill="#020B1A" />
+  <rect width="1600" height="900" fill="url(#bg-glow)" />
+  <rect width="1600" height="900" fill="url(#brain-glow)" />
+  <rect width="1600" height="900" fill="url(#grid)" />
+
+  <!-- ================= TOP NAVIGATION ================= -->
+  <g transform="translate(100, 36)">
+    <!-- MindXBridge Logo -->
+    <g transform="translate(0, 0)">
+      <!-- Brain Icon Mark -->
+      <g fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 8 C11 8 7 12 7 17 C7 19 8 21 9 22 C7 24 6 27 7 30 C8 34 11 36 15 36 C16 38 18 40 21 40 C24 40 26 38 27 36 C28 36 29 36 30 35" />
+        <path d="M24 8 C29 8 33 12 33 17 C33 19 32 21 31 22 C33 24 34 27 33 30 C32 34 29 36 25 36 C24 38 22 40 19 40 C16 40 14 38 13 36" />
+        <circle cx="20" cy="24" r="3" fill="#38BDF8" />
+        <path d="M15 17 L20 24 L25 17" />
+        <path d="M13 28 L20 24 L27 28" />
+      </g>
+      <text x="48" y="28" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="700" fill="#38BDF8">Mind<tspan fill="#7DD3FC" font-weight="400">×</tspan><tspan fill="#FFFFFF">Bridge</tspan></text>
+    </g>
+
+    <!-- Nav Links Center -->
+    <g transform="translate(440, 26)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="400" fill="#E2E8F0">
+      <text x="0" y="0" fill="#FFFFFF" font-weight="500">Academy</text>
+      <text x="95" y="0">Editing Services</text>
+      <text x="240" y="0">CV &amp; Career Services</text>
+      <text x="425" y="0">Research</text>
+      <text x="520" y="0">FAQ</text>
+      <text x="575" y="0">Contact</text>
+    </g>
+
+    <!-- Profile & Cart Icons Right -->
+    <g transform="translate(1330, 14)">
+      <!-- Profile -->
+      <g fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="8" r="5" />
+        <path d="M3 21 C3 16 7 14 12 14 C17 14 21 16 21 21" />
+      </g>
+      <!-- Cart -->
+      <g transform="translate(38, 0)" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="9" cy="21" r="1.5" />
+        <circle cx="19" cy="21" r="1.5" />
+        <path d="M1 1 H5 L7.68 14.39 C7.77 14.85 8.18 15.18 8.65 15.18 H19.4 C19.86 15.18 20.26 14.86 20.36 14.41 L22 6 H6" />
+      </g>
+    </g>
+  </g>
+
+  <!-- ================= HERO CONTENT LEFT ================= -->
+  <g transform="translate(130, 200)">
+    <!-- Sky-Blue Pre-title -->
+    <text x="0" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="56" font-weight="800" fill="#38BDF8" letter-spacing="-0.02em">Mind×Bridge:</text>
+
+    <!-- White Bold Main Title -->
+    <text x="0" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="56" font-weight="800" fill="#FFFFFF" letter-spacing="-0.02em">Your Complete</text>
+    <text x="0" y="136" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="56" font-weight="800" fill="#FFFFFF" letter-spacing="-0.02em">Research Incubator &amp;</text>
+    <text x="0" y="204" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="56" font-weight="800" fill="#FFFFFF" letter-spacing="-0.02em">Publication Pipeline</text>
+
+    <!-- Subtitle Description (Multi-line) -->
+    <g transform="translate(0, 250)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16.5" font-weight="400" fill="#94A3B8" letter-spacing="0.01em">
+      <text x="0" y="0">A research incubator designed to take ideas from concept to publication</text>
+      <text x="0" y="28">with precision, structure, and expert mentorship. Built for students,</text>
+      <text x="0" y="56">clinicians, and early-career researchers who want clarity, direction, and</text>
+      <text x="0" y="84">results without confusion or overwhelm.</text>
+    </g>
+
+    <!-- Action Buttons -->
+    <g transform="translate(0, 395)">
+      <!-- Primary Sky Blue Button -->
+      <rect x="0" y="0" width="182" height="52" rx="8" fill="#38BDF8" />
+      <text x="24" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="600" fill="#031024">Start Your Research</text>
+
+      <!-- Secondary Dark Button -->
+      <rect x="202" y="0" width="126" height="52" rx="8" fill="#041530" stroke="#1E3A8A" stroke-width="1.5" />
+      <text x="234" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="600" fill="#FFFFFF">Contact Us</text>
+    </g>
+  </g>
+
+  <!-- ================= 3D BLUE BRAIN VISUAL RIGHT ================= -->
+  <g transform="translate(980, 220)">
+    <!-- Ambient Brain Back Glow -->
+    <ellipse cx="190" cy="150" rx="220" ry="180" fill="#0284C7" opacity="0.22" filter="url(#softGlow)" />
+
+    <!-- 3D Realistic Brain Silhouette & Gyri Lobes -->
+    <!-- Cerebrum Silhouette -->
+    <path d="M 60 160 
+             C 40 120, 50 60, 110 30 
+             C 170 0, 250 -10, 310 30 
+             C 360 65, 390 120, 380 180 
+             C 375 220, 340 260, 300 270 
+             C 270 280, 250 330, 210 330 
+             C 180 330, 170 280, 130 260 
+             C 80 240, 50 200, 60 160 Z" 
+          fill="url(#brainGrad)" />
+
+    <!-- Brain Surface Gyri & Sulci (Curved 3D Gyri Lines & Folds) -->
+    <g fill="none" stroke="#0369A1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
+      <!-- Frontal Lobe Folds -->
+      <path d="M 100 65 C 130 85, 170 65, 200 90 C 220 105, 240 85, 270 100" />
+      <path d="M 80 110 C 120 130, 150 115, 190 145 C 220 165, 260 145, 290 160" />
+      <path d="M 70 160 C 100 180, 140 170, 180 200 C 210 220, 250 205, 290 225" />
+      
+      <!-- Parietal & Occipital Folds -->
+      <path d="M 200 45 C 240 25, 290 40, 320 75 C 340 100, 370 130, 355 170" />
+      <path d="M 260 70 C 290 90, 330 100, 340 140 C 350 170, 330 210, 310 235" />
+      <path d="M 210 120 C 250 105, 280 135, 310 165 C 330 185, 315 225, 290 250" />
+
+      <!-- Temporal Lobe & Cerebellum Folds -->
+      <path d="M 90 205 C 120 225, 160 220, 190 250 C 220 270, 250 260, 270 280" />
+      <path d="M 140 240 C 165 260, 195 255, 220 285" />
+      <path d="M 180 295 C 195 315, 225 315, 240 290" />
+    </g>
+
+    <!-- Brain Highlights for 3D Volume -->
+    <g fill="none" stroke="#E0F2FE" stroke-width="4.5" stroke-linecap="round" opacity="0.75">
+      <path d="M 115 50 C 145 70, 185 50, 215 75" />
+      <path d="M 95 95 C 135 115, 165 100, 205 130" />
+      <path d="M 215 35 C 255 15, 305 30, 335 65" />
+      <path d="M 275 60 C 305 80, 345 90, 355 130" />
+      <path d="M 85 145 C 115 165, 155 155, 195 185" />
+    </g>
+
+    <!-- Deep Shadow Recesses -->
+    <g fill="none" stroke="#075985" stroke-width="5" stroke-linecap="round" opacity="0.9">
+      <path d="M 110 80 C 140 100, 180 80, 210 105" />
+      <path d="M 90 125 C 130 145, 160 130, 200 160" />
+      <path d="M 220 60 C 260 40, 300 60, 330 90" />
+      <path d="M 270 95 C 300 115, 335 125, 345 160" />
+      <path d="M 80 175 C 110 195, 150 185, 190 215" />
+      <path d="M 100 220 C 130 240, 170 235, 200 265" />
+      <!-- Brainstem base shadow -->
+      <path d="M 195 285 C 205 315, 215 325, 225 295" />
+    </g>
+  </g>
+
+  <!-- ================= BOTTOM "WHAT WE OFFER" SECTION ================= -->
+  <g transform="translate(800, 810)" text-anchor="middle">
+    <text x="0" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="36" font-weight="800" fill="#38BDF8" letter-spacing="-0.01em">What We Offer</text>
+    <text x="0" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="400" fill="#CBD5E1">Comprehensive research support services tailored to your needs</text>
+  </g>
+
+  <!-- WhatsApp Floating Widget Bottom Right -->
+  <g transform="translate(1520, 820)">
+    <circle cx="24" cy="24" r="24" fill="#25D366" />
+    <path d="M24 10 C16.27 10 10 16.27 10 24 C10 26.68 10.76 29.18 12.08 31.33 L10.8 36 L15.63 34.74 C17.67 35.85 20.02 36.48 22.5 36.48 C30.23 36.48 36.5 30.21 36.5 22.48 C36.5 14.75 30.23 10 24 10 Z" fill="#FFFFFF" />
+    <path d="M20.5 17.5 C20.2 16.8 19.8 16.8 19.4 16.8 C19.1 16.8 18.7 16.8 18.4 17.1 C18 17.5 17 18.4 17 20.3 C17 22.2 18.4 24 18.6 24.3 C18.8 24.6 21.3 28.5 25.2 30.2 C28.4 31.6 29.1 31.3 29.8 31.2 C30.5 31.1 32 30.3 32.3 29.4 C32.6 28.5 32.6 27.7 32.5 27.5 C32.4 27.3 32.1 27.2 31.6 27 C31.1 26.8 28.8 25.6 28.4 25.4 C28 25.2 27.7 25.1 27.4 25.5 C27.1 25.9 26.3 26.9 26 27.2 C25.7 27.5 25.4 27.6 24.9 27.3 C24.4 27.1 22.8 26.6 20.9 24.9 C19.4 23.6 18.4 22 18.1 21.5 C17.8 21 18.1 20.7 18.3 20.5 C18.5 20.3 18.8 19.9 19.1 19.6 C19.4 19.3 19.5 19.1 19.7 18.7 C19.9 18.3 19.8 18 19.7 17.8 C19.6 17.5 20.8 18.2 20.5 17.5 Z" fill="#25D366" />
+  </g>
+</svg>

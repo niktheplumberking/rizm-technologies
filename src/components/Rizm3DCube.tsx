@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import gsap from 'gsap';
 
 export const Rizm3DCube: React.FC = () => {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -140,9 +141,9 @@ export const Rizm3DCube: React.FC = () => {
       targetCorner.z * spacing
     );
     const pushedVioletLocalPos = new THREE.Vector3(
-      targetCorner.x * spacing - 0.18,
-      targetCorner.y * spacing - 0.18,
-      targetCorner.z * spacing - 0.18
+      targetCorner.x * spacing - 0.22,
+      targetCorner.y * spacing - 0.22,
+      targetCorner.z * spacing - 0.22
     );
 
     let currentVioletTarget = defaultVioletLocalPos.clone();
@@ -219,20 +220,15 @@ export const Rizm3DCube: React.FC = () => {
       }
     }
 
-    // Base ambient slow rotation rates
-    const baseVelY = 0.0009;
-    const baseVelX = 0.0006;
-    const baseVelZ = 0.00035;
+    // Ambient slow rotation axis in SO(3) quaternion space
+    const ambientAxis = new THREE.Vector3(0.5, 0.9, 0.3).normalize();
 
     // Linear push recoil physics state
     const cubeLinearVelocity = new THREE.Vector3(0, 0, 0);
     const cubeOffsetPos = new THREE.Vector3(0, 0, 0);
 
-    // FULL 4-QUADRANT 3D TORQUE PHYSICS (720-DEGREE SPIN):
-    const spinAngularVelocity = new THREE.Vector3(0, 0, 0);
-    const damping = 0.9955;
-    const targetTotalAngle = 4 * Math.PI; // 720 degrees
-    const initialSpeed = targetTotalAngle * (1 - damping);
+    // Active continuous GSAP spin tween tracking
+    let activeSpinTween: gsap.core.Tween | null = null;
 
     // Raycast strictly for solid cubie meshes
     const isVioletCubieHit = (clientX: number, clientY: number): boolean => {
@@ -251,7 +247,7 @@ export const Rizm3DCube: React.FC = () => {
       return false;
     };
 
-    // Trigger physical 4-quadrant 720-degree push spin
+    // Trigger physical gentle push spin with smooth angular deceleration
     const triggerVioletPush = () => {
       if (!violetCubieMesh) return;
 
@@ -259,13 +255,13 @@ export const Rizm3DCube: React.FC = () => {
       currentVioletTarget = pushedVioletLocalPos.clone();
       setTimeout(() => {
         currentVioletTarget = defaultVioletLocalPos.clone();
-      }, 180);
+      }, 240);
 
-      // 2. Linear displacement: gentle push backward
+      // 2. Linear displacement: deliberate physical impulse
       const pushDirection = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
-      cubeLinearVelocity.add(pushDirection.multiplyScalar(0.07));
+      cubeLinearVelocity.add(pushDirection.multiplyScalar(0.062));
 
-      // 3. 4-Quadrant Physical 3D Torque Dynamics in Camera Space:
+      // 3. Physical 3D Torque Dynamics in Camera Space:
       const cubeCenterScreen = new THREE.Vector3();
       cubeGroup.getWorldPosition(cubeCenterScreen);
       cubeCenterScreen.project(camera);
@@ -287,13 +283,41 @@ export const Rizm3DCube: React.FC = () => {
         torqueWorld = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion).normalize();
       }
 
-      spinAngularVelocity.copy(torqueWorld.multiplyScalar(initialSpeed));
+      // Kill any previous active spin tween to ensure a fresh, uninterrupted smooth trajectory
+      if (activeSpinTween) {
+        activeSpinTween.kill();
+        activeSpinTween = null;
+      }
+
+      // Gentle, natural spin deceleration with slightly extended duration (~3.75s) and 20% increased rotation
+      const spinState = { progress: 0 };
+      let lastAngle = 0;
+      const totalSpinAngle = 2.4 * Math.PI; // ~432 degrees smooth rotation response
+
+      activeSpinTween = gsap.to(spinState, {
+        progress: 1,
+        duration: 3.75,
+        ease: 'power2.out',
+        overwrite: 'auto',
+        onUpdate: () => {
+          const currentAngle = spinState.progress * totalSpinAngle;
+          const deltaAngle = currentAngle - lastAngle;
+          lastAngle = currentAngle;
+          if (deltaAngle > 0) {
+            const qDelta = new THREE.Quaternion().setFromAxisAngle(torqueWorld, deltaAngle);
+            cubeGroup.quaternion.premultiply(qDelta);
+          }
+        },
+        onComplete: () => {
+          activeSpinTween = null;
+        },
+      });
 
       // Violet bloom pulse
-      violetGlassMaterial.emissiveIntensity = 1.6;
+      violetGlassMaterial.emissiveIntensity = 1.45;
       setTimeout(() => {
         violetGlassMaterial.emissiveIntensity = 0.75;
-      }, 500);
+      }, 550);
     };
 
     // Event listeners
@@ -357,32 +381,23 @@ export const Rizm3DCube: React.FC = () => {
     domEl.addEventListener('touchmove', handleTouchMove, { passive: true });
     domEl.addEventListener('touchend', handleTouchEnd);
 
-    // Initial isometric-style orientation
-    cubeGroup.rotation.x = 0.45;
-    cubeGroup.rotation.y = -0.65;
-    cubeGroup.rotation.z = 0.15;
+    // Initial isometric-style orientation set via Quaternion
+    cubeGroup.quaternion.setFromEuler(new THREE.Euler(0.45, -0.65, 0.15));
 
     let animationFrameId: number;
     const clock = new THREE.Clock();
     const tempProjPos = new THREE.Vector3();
 
     const animate = () => {
+      const delta = Math.min(clock.getDelta(), 0.05);
       const elapsedTime = clock.getElapsedTime();
 
-      // 1. Ambient slow background rotation
-      cubeGroup.rotation.y += baseVelY;
-      cubeGroup.rotation.x += baseVelX;
-      cubeGroup.rotation.z += baseVelZ;
+      // 1. Ambient slow background rotation in SO(3) quaternion space (frame-rate independent to eliminate slowdown glitches)
+      const ambientStepAngle = 0.068 * delta; // Increased by ~25% for a refined, calm idle rotation
+      const qAmbientStep = new THREE.Quaternion().setFromAxisAngle(ambientAxis, ambientStepAngle);
+      cubeGroup.quaternion.premultiply(qAmbientStep);
 
-      // 2. 4-Quadrant 720-Degree Spin Integration
-      const currentSpeed = spinAngularVelocity.length();
-      if (currentSpeed > 0.00005) {
-        const rotationAxis = spinAngularVelocity.clone().normalize();
-        cubeGroup.rotateOnWorldAxis(rotationAxis, currentSpeed);
-        spinAngularVelocity.multiplyScalar(damping);
-      }
-
-      // 3. Spring-damper system for linear recoil
+      // 2. Spring-damper system for linear recoil
       const springStiffness = 0.04;
       const linearDamping = 0.92;
       cubeLinearVelocity.x += -cubeOffsetPos.x * springStiffness;
@@ -402,36 +417,44 @@ export const Rizm3DCube: React.FC = () => {
       }
 
       // 4. MOUSE CIRCLE HOVER EFFECT (Glassmorphic transformation):
-      const circleRadius = Math.min(width, height) * 0.26;
+      if (isHovering || blackCubies.some((c) => c.hoverFactor > 0.001)) {
+        const circleRadius = Math.min(width, height) * 0.26;
 
-      for (let i = 0; i < blackCubies.length; i++) {
-        const item = blackCubies[i];
-        item.mesh.getWorldPosition(tempProjPos);
-        tempProjPos.project(camera);
+        for (let i = 0; i < blackCubies.length; i++) {
+          const item = blackCubies[i];
+          let targetFactor = 0;
 
-        const screenPxX = ((tempProjPos.x + 1) / 2) * width;
-        const screenPxY = ((-tempProjPos.y + 1) / 2) * height;
+          if (isHovering) {
+            item.mesh.getWorldPosition(tempProjPos);
+            tempProjPos.project(camera);
 
-        let targetFactor = 0;
-        if (isHovering && tempProjPos.z < 1.0) {
-          const dist = Math.hypot(screenPxX - mousePos.x, screenPxY - mousePos.y);
-          if (dist < circleRadius) {
-            const t = dist / circleRadius;
-            targetFactor = Math.pow(1 - t, 0.8);
+            if (tempProjPos.z < 1.0) {
+              const screenPxX = ((tempProjPos.x + 1) / 2) * width;
+              const screenPxY = ((-tempProjPos.y + 1) / 2) * height;
+              const dist = Math.hypot(screenPxX - mousePos.x, screenPxY - mousePos.y);
+              if (dist < circleRadius) {
+                const t = dist / circleRadius;
+                targetFactor = Math.pow(1 - t, 0.8);
+              }
+            }
+          }
+
+          if (Math.abs(item.hoverFactor - targetFactor) > 0.001 || targetFactor > 0) {
+            item.hoverFactor = THREE.MathUtils.lerp(item.hoverFactor, targetFactor, 0.18);
+            const f = item.hoverFactor;
+
+            // Transform dark 35% glass to luminous white frosted glass on hover
+            item.material.color.lerpColors(darkSmokyGlassColor, whiteFrostGlassColor, f);
+            item.material.opacity = THREE.MathUtils.lerp(0.35, 0.78, f);
+            item.material.roughness = THREE.MathUtils.lerp(0.08, 0.18, f);
+
+            // Edge highlights
+            item.edgeMaterial.color.lerpColors(darkEdgeColor, whiteEdgeColor, f);
+            item.edgeMaterial.opacity = THREE.MathUtils.lerp(0.35, 0.9, f);
+          } else {
+            item.hoverFactor = 0;
           }
         }
-
-        item.hoverFactor = THREE.MathUtils.lerp(item.hoverFactor, targetFactor, 0.18);
-        const f = item.hoverFactor;
-
-        // Transform dark 35% glass to luminous white frosted glass on hover
-        item.material.color.lerpColors(darkSmokyGlassColor, whiteFrostGlassColor, f);
-        item.material.opacity = THREE.MathUtils.lerp(0.35, 0.78, f);
-        item.material.roughness = THREE.MathUtils.lerp(0.08, 0.18, f);
-
-        // Edge highlights
-        item.edgeMaterial.color.lerpColors(darkEdgeColor, whiteEdgeColor, f);
-        item.edgeMaterial.opacity = THREE.MathUtils.lerp(0.35, 0.9, f);
       }
 
       renderer.render(scene, camera);
@@ -458,6 +481,9 @@ export const Rizm3DCube: React.FC = () => {
     resizeObserver.observe(container);
 
     return () => {
+      if (activeSpinTween) {
+        activeSpinTween.kill();
+      }
       cancelAnimationFrame(animationFrameId);
       domEl.removeEventListener('click', handlePointerClick);
       domEl.removeEventListener('mousemove', handlePointerMove);

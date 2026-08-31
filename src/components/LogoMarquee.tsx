@@ -4,7 +4,7 @@ import { LanguageType } from './Navbar';
 
 const LOGO_IMAGES = [
   {
-    name: 'Partner Logo 1',
+    name: 'Court Hub',
     src: '/ChatGPT Image Aug 30, 2026, 08_41_26 PM.png',
   },
   {
@@ -24,7 +24,7 @@ const LOGO_IMAGES = [
     src: '/ChatGPT Image Aug 30, 2026, 08_41_51 PM.png',
   },
   {
-    name: 'Partner Logo 6',
+    name: 'Brain Tech Logo',
     src: '/ChatGPT Image Aug 30, 2026, 08_49_47 PM.png',
   },
 ];
@@ -39,8 +39,28 @@ export const LogoMarquee: React.FC<LogoMarqueeProps> = ({ lang = 'en' }) => {
   const rawY = useTransform(scrollY, [0, 400], [0, 20]);
   const smoothY = useSpring(rawY, { damping: 25, stiffness: 120 });
 
-  // Duplicated list for seamless infinite loop (0% to -50%)
-  const marqueeItems = [...LOGO_IMAGES, ...LOGO_IMAGES];
+  const renderLogoSequence = (isAriaHidden = false) => (
+    <div
+      className="flex items-center gap-12 sm:gap-16 md:gap-20 shrink-0 pr-12 sm:pr-16 md:pr-20 py-1"
+      aria-hidden={isAriaHidden ? 'true' : undefined}
+    >
+      {LOGO_IMAGES.map((logo, index) => (
+        <div
+          key={`${logo.name}-${index}-${isAriaHidden ? 'dup' : 'orig'}`}
+          className="flex items-center justify-center h-12 sm:h-14 md:h-16 shrink-0 select-none"
+        >
+          <img
+            src={logo.src}
+            alt={isAriaHidden ? '' : logo.name}
+            className="max-h-11 sm:max-h-13 md:max-h-14 w-auto max-w-[170px] sm:max-w-[205px] md:max-w-[240px] object-contain opacity-80 hover:opacity-100 transition-opacity duration-200 pointer-events-none select-none brightness-100"
+            loading="eager"
+            decoding="async"
+            draggable={false}
+          />
+        </div>
+      ))}
+    </div>
+  );
 
   return (
     <motion.div
@@ -71,22 +91,12 @@ export const LogoMarquee: React.FC<LogoMarqueeProps> = ({ lang = 'en' }) => {
         </div>
 
         {/* Right side: Infinite Scrolling Seamless Logo Marquee */}
-        <div className="relative overflow-hidden w-full flex-1 [mask-image:linear-gradient(to_right,transparent_0%,black_8%,black_92%,transparent_100%)]">
-          <div className="animate-marquee flex items-center gap-12 sm:gap-16 pr-12 sm:pr-16 py-1">
-            {marqueeItems.map((logo, index) => (
-              <div
-                key={`${logo.name}-${index}`}
-                className="flex items-center justify-center h-10 sm:h-12 md:h-14 shrink-0 select-none"
-              >
-                <img
-                  src={logo.src}
-                  alt={logo.name}
-                  className="max-h-9 sm:max-h-11 md:max-h-12 w-auto max-w-[150px] sm:max-w-[180px] md:max-w-[210px] object-contain transition-transform duration-300 hover:scale-105 pointer-events-none select-none"
-                  loading="lazy"
-                  draggable={false}
-                />
-              </div>
-            ))}
+        <div className="relative overflow-hidden w-full flex-1 [mask-image:linear-gradient(to_right,transparent_0%,black_10%,black_90%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_right,transparent_0%,black_10%,black_90%,transparent_100%)]">
+          <div className="animate-marquee flex items-center w-max">
+            {/* Primary accessible sequence */}
+            {renderLogoSequence(false)}
+            {/* Exactly identical duplicate sequence for 100% seamless infinite loop */}
+            {renderLogoSequence(true)}
           </div>
         </div>
       </div>

@@ -145,7 +145,8 @@ html.lenis, html.lenis body {
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee 22s linear infinite;
+  animation: marquee 24s linear infinite;
+  will-change: transform;
 }
 
 .animate-marquee:hover {
@@ -261,5 +262,213 @@ html.lenis, html.lenis body {
   text-overflow: ellipsis;
 }
 
+/* ==========================================================================
+   RIZM First-Visit Entry Loader Keyframes & Styles (Namespaced: rizm-loader-)
+   ========================================================================== */
 
+.rizm-loader-bg-grid {
+  background-image: 
+    linear-gradient(to right, rgba(139, 92, 246, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 92, 246, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
 
+.rizm-loader-glow-breathe {
+  animation: rizm-loader-glow-anim 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes rizm-loader-glow-anim {
+  0% {
+    opacity: 0.12;
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+  50% {
+    opacity: 0.22;
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+  100% {
+    opacity: 0.15;
+    transform: translate(-50%, -50%) scale(0.98);
+  }
+}
+
+.rizm-loader-scene-float {
+  animation: rizm-loader-levitate 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes rizm-loader-levitate {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+  100% {
+    transform: translateY(-2px);
+  }
+}
+
+/* Floor Aperture Pulse */
+.rizm-loader-aperture-group {
+  animation: rizm-loader-aperture-reveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes rizm-loader-aperture-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(15px) scale(0.85);
+    transform-origin: 200px 305px;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+    transform-origin: 200px 305px;
+  }
+}
+
+/* Voxel Assembly Stagger */
+.rizm-loader-voxel {
+  animation-duration: 1.4s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: both;
+}
+
+.rizm-loader-voxel-br {
+  animation-name: rizm-voxel-anim-br;
+  animation-delay: 0.1s;
+}
+
+@keyframes rizm-voxel-anim-br {
+  0% {
+    opacity: 0;
+    transform: translate(25px, -30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+.rizm-loader-voxel-back {
+  animation-name: rizm-voxel-anim-back;
+  animation-delay: 0.2s;
+}
+
+@keyframes rizm-voxel-anim-back {
+  0% {
+    opacity: 0;
+    transform: translate(0, -40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+/* Signature Lower-Left Violet Cubicle */
+.rizm-loader-voxel-bl {
+  animation-name: rizm-voxel-anim-bl;
+  animation-delay: 0.35s;
+}
+
+@keyframes rizm-voxel-anim-bl {
+  0% {
+    opacity: 0;
+    transform: translate(-35px, -25px) scale(0.8);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+.rizm-loader-voxel-tl {
+  animation-name: rizm-voxel-anim-tl;
+  animation-delay: 0.45s;
+}
+
+@keyframes rizm-voxel-anim-tl {
+  0% {
+    opacity: 0;
+    transform: translate(-25px, -35px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+.rizm-loader-voxel-tr {
+  animation-name: rizm-voxel-anim-tr;
+  animation-delay: 0.55s;
+}
+
+@keyframes rizm-voxel-anim-tr {
+  0% {
+    opacity: 0;
+    transform: translate(25px, -35px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+.rizm-loader-voxel-top {
+  animation-name: rizm-voxel-anim-top;
+  animation-delay: 0.7s;
+}
+
+@keyframes rizm-voxel-anim-top {
+  0% {
+    opacity: 0;
+    transform: translate(0, -50px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+/* Refined Progress Bar Loading Line */
+.rizm-loader-progress-bar {
+  animation: rizm-loader-progress-anim 3.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes rizm-loader-progress-anim {
+  0% {
+    width: 0%;
+  }
+  25% {
+    width: 32%;
+  }
+  60% {
+    width: 76%;
+  }
+  90% {
+    width: 95%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+/* Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  .rizm-loader-glow-breathe,
+  .rizm-loader-scene-float,
+  .rizm-loader-aperture-group,
+  .rizm-loader-voxel,
+  .rizm-loader-progress-bar {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .rizm-loader-progress-bar {
+    width: 100% !important;
+  }
+}

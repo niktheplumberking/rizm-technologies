@@ -97,12 +97,19 @@ export const BackgroundVideo: React.FC = () => {
     video.addEventListener('timeupdate', handleTimeUpdate);
     animationFrameId = requestAnimationFrame(updateFade);
 
+    let onUserInteract: (() => void) | null = null;
+
     // Ensure video plays
     video.play().catch(() => {
-      const onUserInteract = () => {
-        video.play().catch(() => {});
-        window.removeEventListener('click', onUserInteract);
-        window.removeEventListener('touchstart', onUserInteract);
+      onUserInteract = () => {
+        if (video) {
+          video.play().catch(() => {});
+        }
+        if (onUserInteract) {
+          window.removeEventListener('click', onUserInteract);
+          window.removeEventListener('touchstart', onUserInteract);
+          onUserInteract = null;
+        }
       };
       window.addEventListener('click', onUserInteract);
       window.addEventListener('touchstart', onUserInteract);
@@ -113,6 +120,10 @@ export const BackgroundVideo: React.FC = () => {
       if (video) {
         video.removeEventListener('ended', handleEnded);
         video.removeEventListener('timeupdate', handleTimeUpdate);
+      }
+      if (onUserInteract) {
+        window.removeEventListener('click', onUserInteract);
+        window.removeEventListener('touchstart', onUserInteract);
       }
     };
   }, []);

@@ -294,8 +294,12 @@ export const TechnicalShowcaseSection: React.FC<TechnicalShowcaseSectionProps> =
 
   const handleCopyCode = () => {
     const file = fileContentsMap[selectedFileKey];
-    if (file && navigator.clipboard) {
-      navigator.clipboard.writeText(file.lines.join('\n'));
+    if (file && navigator?.clipboard?.writeText) {
+      try {
+        navigator.clipboard.writeText(file.lines.join('\n')).catch(() => {});
+      } catch {
+        // Safe fallback for restricted iframe contexts
+      }
       setCopiedCode(true);
       setTimeout(() => setCopiedCode(false), 1500);
     }

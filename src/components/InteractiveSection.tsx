@@ -130,8 +130,8 @@ export const InteractiveSection: React.FC<InteractiveSectionProps> = ({
             <FlowerDecoration className="w-full h-full" />
           </div>
 
-          {/* Left-side Scroll-Driven 3D Cube + Emerging RIZM Animation (Vertically centered exactly between StatsTicker and Window Title) */}
-          <div className="absolute left-0 -top-12 sm:-top-16 md:-top-20 lg:-top-24 xl:-top-28 w-full h-[280px] sm:h-[360px] md:h-[440px] lg:h-[520px] xl:h-[560px] max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pointer-events-none z-20 flex items-center overflow-visible">
+          {/* Left-side Scroll-Driven 3D Cube + Emerging RIZM Animation (Vertically centered between dots above and title below, right edge touching 50vw center line) */}
+          <div className="absolute left-0 top-8 sm:top-8 md:top-12 lg:top-16 xl:top-24 -translate-y-1/2 w-[50vw] pointer-events-none z-20 flex items-center justify-end overflow-visible">
             <ScrollCubeReveal lang={lang} />
           </div>
 

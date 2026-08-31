@@ -18,6 +18,12 @@ export const ScrollCubeReveal: React.FC<ScrollCubeRevealProps> = ({
   const canvasWrapperRef = useRef<HTMLDivElement | null>(null);
   const cubeCanvasContainerRef = useRef<HTMLDivElement | null>(null);
   const textRef = useRef<HTMLDivElement | null>(null);
+  const mouseRef = useRef({
+    targetX: 200,
+    targetY: 80,
+    currentX: 200,
+    currentY: 80,
+  });
 
   useEffect(() => {
     const container = containerRef.current;
@@ -27,18 +33,18 @@ export const ScrollCubeReveal: React.FC<ScrollCubeRevealProps> = ({
 
     if (!container || !canvasContainer || !canvasWrapper || !textEl) return;
 
-    // --- THREE.JS CUBE SETUP (Matching Hero Rizm3DCube exactly) ---
-    const getWidth = () => canvasContainer.clientWidth || 240;
-    const getHeight = () => canvasContainer.clientHeight || 240;
+    // --- THREE.JS CUBE SETUP (Ample canvas sizing to prevent any 3D rotation clipping) ---
+    const getWidth = () => canvasContainer.clientWidth || 440;
+    const getHeight = () => canvasContainer.clientHeight || 440;
 
     let width = getWidth();
     let height = getHeight();
 
     const scene = new THREE.Scene();
 
-    // Camera: Straight perspective aiming directly down the Z-axis
+    // Camera: Ample frustum distance so full 3D rotated diagonal bounding sphere is contained
     const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 1000);
-    camera.position.set(0, 0, 5.6);
+    camera.position.set(0, 0, 7.8);
     camera.lookAt(0, 0, 0);
 
     const renderer = new THREE.WebGLRenderer({
@@ -181,9 +187,29 @@ export const ScrollCubeReveal: React.FC<ScrollCubeRevealProps> = ({
       }
     }
 
-    // Animation Render Loop
+    // Mouse Movement Tracking with Smooth Inertia / Damping on RIZM highlight
+    const handleMouseMove = (e: MouseEvent) => {
+      if (!textEl) return;
+      const rect = textEl.getBoundingClientRect();
+      mouseRef.current.targetX = e.clientX - rect.left;
+      mouseRef.current.targetY = e.clientY - rect.top;
+    };
+
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+
+    // Animation Render Loop with Inertia / Damping update for radial highlight
     let animationFrameId: number;
     const render = () => {
+      // Smooth lerp mouse position with slight damping
+      const m = mouseRef.current;
+      m.currentX += (m.targetX - m.currentX) * 0.08;
+      m.currentY += (m.targetY - m.currentY) * 0.08;
+
+      if (textEl) {
+        textEl.style.setProperty('--mouse-x', `${m.currentX.toFixed(1)}px`);
+        textEl.style.setProperty('--mouse-y', `${m.currentY.toFixed(1)}px`);
+      }
+
       renderer.render(scene, camera);
       animationFrameId = requestAnimationFrame(render);
     };
@@ -200,35 +226,31 @@ export const ScrollCubeReveal: React.FC<ScrollCubeRevealProps> = ({
     cubeGroup.rotation.set(rotProxy.x, rotProxy.y, rotProxy.z);
 
     const ctxGsap = gsap.context(() => {
-      // Find the parent interactive section as trigger if available
-      const sectionTrigger =
-        document.getElementById('interactive-stats-window-section') || container;
-
-      // Create master scroll-driven timeline scrubbed to user's scroll
+      // Trigger when the cube container itself enters into viewport view from the stats ticker
       const tl = gsap.timeline({
         scrollTrigger: {
-          trigger: sectionTrigger,
-          start: 'top 30%', // Starts smoothly as user scrolls down from stats ticker into the flower area
-          end: 'center 35%', // Completes when the flower and upper area is centered
-          scrub: 1, // Smooth momentum tracking with pure scroll control (no autoplay, no snapping)
+          trigger: container,
+          start: 'top 95%', // Starts entering as container rises into lower viewport
+          end: 'top 20%', // Fully arrives in final position at viewport upper third
+          scrub: 1, // Smooth pure scroll scrubbed control (reverses on scroll up)
         },
       });
 
       // 1. CUBE ENTRANCE & 3D ROTATION:
-      // Cube moves from off-screen left into its final position on the left
+      // Cube starts fully off-screen to the left (-55vw) and moves left -> right into place
       tl.fromTo(
         canvasWrapper,
         {
-          xPercent: -130,
+          x: '-55vw',
           opacity: 0,
-          scale: 0.8,
+          scale: 0.82,
         },
         {
-          xPercent: 0,
+          x: 0,
           opacity: 1,
           scale: 1,
           ease: 'power2.out',
-          duration: 0.7,
+          duration: 0.55,
         },
         0
       );
@@ -241,7 +263,7 @@ export const ScrollCubeReveal: React.FC<ScrollCubeRevealProps> = ({
           y: 0,
           z: 0,
           ease: 'power2.out',
-          duration: 0.7,
+          duration: 0.55,
           onUpdate: () => {
             cubeGroup.rotation.set(rotProxy.x, rotProxy.y, rotProxy.z);
           },
@@ -249,24 +271,22 @@ export const ScrollCubeReveal: React.FC<ScrollCubeRevealProps> = ({
         0
       );
 
-      // 2. RIZM WORD REVEAL OUT FROM BEHIND THE CUBE:
-      // Once cube approaches rest position, RIZM slides out from behind the cube (left-to-right)
-      // and fades in smoothly, leaving roughly half of 'R' hidden behind the right edge of the cube.
+      // 2. RIZM WORD & SLOGAN REVEAL OUT FROM BEHIND THE CUBE:
+      // Slides out from behind the cube and settles early (starts at 0.28, finishes by 0.50)
+      // Note: No filter blur on textEl itself to ensure the slogan remains 100% crisp and unblurred.
       tl.fromTo(
         textEl,
         {
-          x: -140,
+          x: -120,
           opacity: 0,
-          filter: 'blur(8px)',
         },
         {
           x: 0,
           opacity: 1,
-          filter: 'blur(0px)',
           ease: 'power2.out',
-          duration: 0.45,
+          duration: 0.24,
         },
-        0.55
+        0.28
       );
     }, container);
 
@@ -284,6 +304,7 @@ export const ScrollCubeReveal: React.FC<ScrollCubeRevealProps> = ({
 
     return () => {
       cancelAnimationFrame(animationFrameId);
+      window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('resize', handleResize);
       ctxGsap.revert();
       pmremGenerator.dispose();
@@ -298,45 +319,93 @@ export const ScrollCubeReveal: React.FC<ScrollCubeRevealProps> = ({
     <div
       ref={containerRef}
       id="scroll-cube-reveal-section"
-      className="relative w-full select-none pointer-events-none z-20 flex items-center justify-start overflow-visible py-4"
+      className="relative w-full select-none pointer-events-none z-20 flex items-center justify-end overflow-visible py-4"
     >
       <div className="flex items-center relative overflow-visible">
-        {/* Cube Canvas Wrapper: Sitting in front (z-20) */}
+        {/* Cube Canvas Wrapper: Sitting in front (z-20) with generous bounds to prevent rotation clipping */}
         <div
           ref={canvasWrapperRef}
-          className="relative z-20 shrink-0 w-[145px] h-[145px] sm:w-[195px] sm:h-[195px] md:w-[245px] md:h-[245px] lg:w-[285px] lg:h-[285px] xl:w-[310px] xl:h-[310px] flex items-center justify-center will-change-transform"
+          className="relative z-20 shrink-0 w-[190px] h-[190px] sm:w-[260px] sm:h-[260px] md:w-[330px] md:h-[330px] lg:w-[390px] lg:h-[390px] xl:w-[430px] xl:h-[430px] flex items-center justify-center overflow-visible will-change-transform"
         >
           {/* Subtle violet ambient core glow */}
-          <div className="absolute w-[160px] h-[160px] sm:w-[210px] sm:h-[210px] md:w-[260px] md:h-[260px] rounded-full bg-[#8B5CF6]/20 blur-2xl pointer-events-none -z-10" />
+          <div className="absolute w-[180px] h-[180px] sm:w-[240px] sm:h-[240px] md:w-[300px] md:h-[300px] rounded-full bg-[#8B5CF6]/25 blur-3xl pointer-events-none -z-10" />
 
           {/* ThreeJS Container */}
           <div
             ref={cubeCanvasContainerRef}
-            className="w-full h-full flex items-center justify-center"
+            className="w-full h-full flex items-center justify-center overflow-visible pointer-events-none"
           />
         </div>
 
-        {/* Giant RIZM Typography Treatment (Exact Footer Texture & Gradient): Sitting behind the cube (z-10) */}
-        <div
-          ref={textRef}
-          className="relative z-10 shrink-0 -ml-10 sm:-ml-16 md:-ml-20 lg:-ml-26 xl:-ml-32 will-change-transform"
-        >
+      {/* Text Container: RIZM (with its soft background blur) + Slogan (crisp, right-aligned, below cube's bounds) */}
+      <div
+        ref={textRef}
+        className="relative z-20 shrink-0 w-fit -ml-12 sm:-ml-18 md:-ml-26 lg:-ml-34 xl:-ml-40 will-change-transform pointer-events-auto cursor-default flex flex-col justify-center items-end"
+      >
+        {/* Main RIZM Typography Treatment (Soft blurred background metallic branding) */}
+        <div className="relative w-fit">
+          {/* Base Neutral Grey/Silver Metallic Text Layer */}
           <span
-            className="block text-[56px] sm:text-[76px] md:text-[100px] lg:text-[124px] xl:text-[145px] font-black tracking-[-0.06em] leading-none select-none uppercase"
+            className="block text-[96px] sm:text-[132px] md:text-[172px] lg:text-[216px] xl:text-[252px] font-black tracking-[-0.06em] leading-none select-none uppercase"
             style={{
               fontFamily: "'Geist', 'Plus Jakarta Sans', -apple-system, sans-serif",
               color: 'transparent',
-              WebkitTextStroke: '1.5px rgba(255, 255, 255, 0.22)',
+              WebkitTextStroke: '0.75px rgba(210, 215, 230, 0.12)',
               backgroundImage:
-                'linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.22) 55%, rgba(255, 255, 255, 0.03) 100%)',
+                'linear-gradient(180deg, rgba(185, 192, 208, 0.62) 0%, rgba(125, 132, 150, 0.38) 48%, rgba(55, 60, 78, 0.16) 100%)',
               WebkitBackgroundClip: 'text',
               backgroundClip: 'text',
-              filter: 'drop-shadow(0px 0px 30px rgba(139, 92, 246, 0.4))',
+              filter: 'blur(1.6px) drop-shadow(0px 4px 18px rgba(0, 0, 0, 0.5))',
+            }}
+          >
+            RIZM
+          </span>
+
+          {/* Mouse-Follow Radial Metallic Highlight Overlay (Clipped to letterforms with inertia) */}
+          <span
+            aria-hidden="true"
+            className="absolute inset-0 block text-[96px] sm:text-[132px] md:text-[172px] lg:text-[216px] xl:text-[252px] font-black tracking-[-0.06em] leading-none select-none uppercase pointer-events-none"
+            style={{
+              fontFamily: "'Geist', 'Plus Jakarta Sans', -apple-system, sans-serif",
+              color: 'transparent',
+              backgroundImage:
+                'radial-gradient(circle 220px at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.45) 0%, rgba(180, 180, 190, 0.18) 20%, transparent 45%)',
+              WebkitBackgroundClip: 'text',
+              backgroundClip: 'text',
+              filter: 'blur(1.6px)',
+              mixBlendMode: 'screen',
             }}
           >
             RIZM
           </span>
         </div>
+
+        {/* Slogan Layer: Crisp, 100% unblurred, off-white, positioned tightly below RIZM, anchored to right edge and spanning the clear space past the cube */}
+        <div 
+          className="relative z-30 mt-1 sm:mt-1.5 md:mt-2 lg:mt-2.5 w-full pl-12 sm:pl-18 md:pl-26 lg:pl-34 xl:pl-40 flex justify-end"
+          style={{
+            filter: 'none',
+            backdropFilter: 'none',
+            opacity: 1,
+          }}
+        >
+          <span
+            className="block text-[11px] sm:text-[13.5px] md:text-[16px] lg:text-[19px] xl:text-[21px] font-semibold tracking-[0.14em] sm:tracking-[0.18em] md:tracking-[0.22em] lg:tracking-[0.24em] xl:tracking-[0.25em] uppercase select-none whitespace-nowrap text-[#F5F3EE]"
+            style={{
+              fontFamily: "'Geist Mono', 'JetBrains Mono', ui-monospace, monospace",
+              color: '#F5F3EE',
+              filter: 'none',
+              backdropFilter: 'none',
+              opacity: 1,
+              textShadow: 'none',
+              WebkitFontSmoothing: 'antialiased',
+              MozOsxFontSmoothing: 'grayscale',
+            }}
+          >
+            {isArabic ? 'شريككم التقني السعودي' : 'YOUR SAUDI TECHNOLOGY PARTNER'}
+          </span>
+        </div>
+      </div>
       </div>
     </div>
   );
