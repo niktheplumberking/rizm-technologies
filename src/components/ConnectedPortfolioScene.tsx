@@ -824,33 +824,49 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
         </div>
       </div>
 
-      {/* PHASE 3: "How We Work" Left-Side Minimal Typography */}
+      {/* PHASE 3: How We Work — large shared RIZM-texture stage title */}
       <div
         ref={whatWeDoContentRef}
         className={`absolute inset-y-0 ${
           isArabic
             ? 'right-6 sm:right-12 md:right-16 lg:right-24 xl:right-32 text-right items-end'
             : 'left-6 sm:left-12 md:left-16 lg:left-24 xl:left-32 text-left items-start'
-        } max-w-lg lg:max-w-xl xl:max-w-2xl flex flex-col justify-center z-40 opacity-0 pointer-events-none select-auto will-change-transform`}
+        } z-40 flex flex-col justify-center opacity-0 pointer-events-none select-auto will-change-transform
+        w-[calc(100vw-3rem)] sm:w-[calc(100vw-6rem)] lg:w-[calc(50vw-6rem)] xl:w-[calc(50vw-3rem)]`}
       >
-        <div className={`w-full flex flex-col ${isArabic ? 'items-end text-right' : 'items-start text-left'}`}>
-          {/* Huge editorial all-caps stage title using exact Section 2 RIZM metallic texture treatment */}
-          <TexturedDisplayWord
-            text={
-              isArabic
-                ? PROCESS_STAGES[activeVerticalIndex]?.titleAr
-                : PROCESS_STAGES[activeVerticalIndex]?.title
-            }
-            align={isArabic ? 'right' : 'left'}
-            className="mb-3 sm:mb-4 transition-all duration-300"
-            style={{
-              fontSize: 'clamp(3.5rem, 6.5vw, 7.5rem)',
-              lineHeight: 0.9,
-            }}
-          />
+        <div
+          className={`w-full flex flex-col ${
+            isArabic ? 'items-end text-right' : 'items-start text-left'
+          }`}
+        >
+          {/* Stage Title: Single Real Metallic TexturedDisplayWord layer animated on stage change */}
+          <div
+            key={`stage-title-${activeVerticalIndex}`}
+            className="stage-title-motion"
+          >
+            <TexturedDisplayWord
+              text={
+                isArabic
+                  ? PROCESS_STAGES[activeVerticalIndex]?.titleAr
+                  : PROCESS_STAGES[activeVerticalIndex]?.title
+              }
+              align={isArabic ? 'right' : 'left'}
+              blurPx={1.15}
+              className={`mb-4 w-fit overflow-visible ${isArabic ? '-mr-[8px]' : '-ml-[8px]'}`}
+              style={{
+                fontSize: 'clamp(7rem, 8.35vw, 10rem)',
+                lineHeight: 0.9,
+              }}
+            />
+          </div>
 
-          {/* Concise explanatory subtitle sharing the exact same left alignment */}
-          <p className="text-sm sm:text-base md:text-lg text-[#F5F3EE]/80 leading-relaxed max-w-md font-normal transition-all duration-300">
+          <p
+            key={`stage-sub-${activeVerticalIndex}`}
+            className="max-w-md text-sm sm:text-base md:text-lg text-[#F5F3EE]/80 leading-relaxed font-normal"
+            style={{
+              animation: 'stage-subtitle-in 360ms cubic-bezier(0.22, 1, 0.36, 1) 160ms both',
+            }}
+          >
             {isArabic
               ? PROCESS_STAGES[activeVerticalIndex]?.subtitleAr
               : PROCESS_STAGES[activeVerticalIndex]?.subtitle}

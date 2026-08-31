@@ -313,6 +313,46 @@ html.lenis, html.lenis body {
   animation: rizm-loader-aperture-reveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+.stage-title-motion {
+  width: fit-content;
+  perspective: 800px;
+  transform-style: preserve-3d;
+  transform-origin: bottom center;
+  overflow: visible;
+  animation: stage-title-single-layer-reveal
+    0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+@keyframes stage-title-single-layer-reveal {
+  from {
+    opacity: 0;
+    transform: rotateX(-68deg) translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: rotateX(0deg) translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-title-motion {
+    animation: none;
+  }
+}
+
+@keyframes stage-subtitle-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes rizm-loader-aperture-reveal {
   0% {
     opacity: 0;
