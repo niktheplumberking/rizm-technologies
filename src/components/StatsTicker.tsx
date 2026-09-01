@@ -140,8 +140,9 @@ export const StatsTicker: React.FC<StatsTickerProps> = ({ lang = 'en' }) => {
     cardRefs.current.forEach((cardEl, i) => {
       if (!cardEl) return;
 
-      // Symmetrically map all 4 cards to 4 on-screen panoramic slots [-1.5, -0.5, +0.5, +1.5]
-      const rawOffset = i - prog - 0.5;
+      // On mobile: strictly 1 card centered at offset 0 [0, 1, 2, 3]
+      // On desktop: symmetrically map all 4 cards to panoramic slots [-1.5, -0.5, +0.5, +1.5]
+      const rawOffset = isMobile ? (i - prog) : (i - prog - 0.5);
       const offset = (((rawOffset + 2) % totalCards) + totalCards) % totalCards - 2;
       const absOffset = Math.abs(offset);
 
@@ -157,8 +158,8 @@ export const StatsTicker: React.FC<StatsTickerProps> = ({ lang = 'en' }) => {
       // On desktop, all cards remain visible across panoramic view.
       let opacity = 1;
       if (isMobile) {
-        if (absOffset > 0.45) {
-          opacity = Math.max(0, 1 - (absOffset - 0.45) / 0.35);
+        if (absOffset > 0.35) {
+          opacity = Math.max(0, 1 - (absOffset - 0.35) / 0.25);
         }
       } else {
         if (absOffset > 1.8) {
@@ -174,7 +175,7 @@ export const StatsTicker: React.FC<StatsTickerProps> = ({ lang = 'en' }) => {
       cardEl.style.visibility = opacity <= 0.01 ? 'hidden' : 'visible';
       cardEl.style.pointerEvents = opacity <= 0.2 ? 'none' : 'auto';
 
-      if (absOffset < 0.9) {
+      if (absOffset < 0.5) {
         cardEl.classList.add('is-active-card');
       } else {
         cardEl.classList.remove('is-active-card');
@@ -307,6 +308,12 @@ export const StatsTicker: React.FC<StatsTickerProps> = ({ lang = 'en' }) => {
   // Direct card click navigation
   const handleCardClick = (index: number) => {
     if (isDraggingRef.current) return;
+    const stage = stageRef.current;
+    const isMobile = (stage?.clientWidth || window.innerWidth) < 640;
+    if (isMobile) {
+      animateToProgress(index, 0.65);
+      return;
+    }
     const currentProg = progressRef.current;
     const rawOffset = index - currentProg - 0.5;
     const offset = (((rawOffset + 2) % 4) + 4) % 4 - 2;
@@ -315,6 +322,12 @@ export const StatsTicker: React.FC<StatsTickerProps> = ({ lang = 'en' }) => {
   };
 
   const handlePaginationClick = (index: number) => {
+    const stage = stageRef.current;
+    const isMobile = (stage?.clientWidth || window.innerWidth) < 640;
+    if (isMobile) {
+      animateToProgress(index, 0.65);
+      return;
+    }
     const currentProg = progressRef.current;
     const currentActive = (Math.round(currentProg) % 4 + 4) % 4;
     let diff = index - currentActive;

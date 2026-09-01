@@ -150,38 +150,6 @@ const BOTTOM_ROW_CARDS: PortfolioCardData[] = [
     stats: '99.999% Uptime',
     statsAr: '٩٩.٩٩٩٪ استقرار تشغيلي',
   },
-  {
-    id: 'spatial-webgl',
-    tag: '3D GRAPHICS',
-    tagAr: 'رسوميات ثلاثية الأبعاد',
-    title: 'Real-Time Spatial Web Engine',
-    titleAr: 'محرك الويب التفاعلي ثلاثي الأبعاد',
-    subtitle: 'Hardware-Accelerated WebGPU & Physics Shaders at 60fps',
-    subtitleAr: 'معالجة رسومية فورية ومحاكاة فيزيائية بسرعة ٦٠ إطاراً',
-    category: 'Spatial Web & Immersive 3D',
-    categoryAr: 'الويب التفاعلي والبيئات الغامرة',
-    accentColor: '#3B82F6',
-    bgGradient: 'from-[#0f1e3d] via-[#091124] to-[#040812]',
-    imageTheme: 'spatial',
-    stats: '60 FPS on Mobile',
-    statsAr: '٦٠ إطاراً على الهواتف',
-  },
-  {
-    id: 'sovereign-cloud',
-    tag: 'SOVEREIGN INFRA',
-    tagAr: 'البنية السحابية السيادية',
-    title: 'Saudi Sovereign Cloud Grid',
-    titleAr: 'الشبكة السحابية السيادية السعودية',
-    subtitle: 'Riyadh & Jeddah In-Kingdom GPU Clusters (<10ms latency)',
-    subtitleAr: 'عناقيد حوسبة ومعالجات داخل الرياض وجدة (<١٠ مللي ثانية)',
-    category: 'Edge Infrastructure & Sovereignty',
-    categoryAr: 'البنية التحتية الطرفية والسيادية',
-    accentColor: '#EC4899',
-    bgGradient: 'from-[#2e0e22] via-[#1a0813] to-[#0a0307]',
-    imageTheme: 'cloud',
-    stats: '< 10ms Latency',
-    statsAr: 'استجابة < ١٠ مللي ثانية',
-  },
 ];
 
 interface HowWeWorkStage {
@@ -439,12 +407,12 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
         // Responsive metrics dynamically computed per breakpoint mode
         const getMetrics = () => {
           const isWide = window.innerWidth >= 1440;
-          const cardWidth = isMobile ? 300 : isTablet ? 360 : 420;
-          const cardH = isMobile ? 190 : isTablet ? 230 : 260;
+          const cardWidth = isMobile ? 260 : isTablet ? 360 : 420;
+          const cardH = isMobile ? 165 : isTablet ? 230 : 260;
           const cardGap = isMobile ? 12 : 16;
           const cardPitch = cardWidth + cardGap;
-          const startOffsetX = isMobile ? -220 : isTablet ? -340 : -480;
-          const hY = isMobile ? 115 : 135;
+          const startOffsetX = isMobile ? -160 : isTablet ? -340 : -480;
+          const hY = isMobile ? 100 : 135;
 
           // Safe non-overlapping offset for desktop/tablet vertical carousel
           const vCenterX = isMobile
@@ -557,15 +525,17 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
             const absOffset = Math.abs(offset);
             const sign = Math.sign(offset);
 
-            const gap = 36;
-            const yStep1 = cardH + gap;
-            const z0 = 400;
-            const z1 = 220;
-            const rot1 = 132;
+            const gap = isMobile ? 16 : 36;
+            const yStep1 = isMobile ? (cardH + 16) : (cardH + gap);
+            const z0 = isMobile ? 120 : 400;
+            const z1 = isMobile ? 60 : 220;
+            const rot1 = isMobile ? 120 : 132;
 
-            const yStep2 = Math.max(yStep1 + (cardH + gap) * 1.5, h / 2 + cardH + 80);
-            const z2 = 40;
-            const rot2 = 168;
+            const yStep2 = isMobile
+              ? (yStep1 + cardH + 30)
+              : Math.max(yStep1 + (cardH + gap) * 1.5, h / 2 + cardH + 80);
+            const z2 = isMobile ? 0 : 40;
+            const rot2 = isMobile ? 155 : 168;
 
             const stepY = yStep2 - yStep1;
             const stepZ = z2 - z1;
@@ -649,23 +619,6 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
             }
           }
 
-          // Handle extra cards to the right (indices >= 4)
-          for (let i = TRANSITION_CARD_COUNT; i < totalCardCount; i++) {
-            const card = cards[i];
-            if (!card) continue;
-
-            const deltaH = i - FOCAL_INDEX;
-            const hX = deltaH * cardPitch - horizTravel + startOffsetX;
-
-            const extraRightTravel = Math.max(0, progress - morphStart) * 1600;
-            const curX = hX + extraRightTravel;
-
-            card.style.transform = `translate3d(${curX.toFixed(2)}px, ${hY}px, 0px)`;
-            card.style.opacity = '1';
-            card.style.visibility = 'visible';
-            card.style.zIndex = (100 - i).toString();
-          }
-
           // Handle non-transforming card at the far left (deltaH = -1)
           if (leftOuterCardRef.current) {
             const deltaH = -1;
@@ -691,7 +644,7 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
           id: 'connected-portfolio-scene',
           trigger: container,
           start: 'top top',
-          end: '+=5200',
+          end: isMobile ? '+=2400' : '+=4800',
           pin: true,
           pinSpacing: true,
           scrub: 1,
@@ -841,7 +794,7 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
             <div
               key={`${card.id}-${i}`}
               dir={isArabic ? 'rtl' : 'ltr'}
-              className="w-[300px] sm:w-[360px] md:w-[420px] h-[190px] sm:h-[230px] md:h-[260px] rounded-2xl p-4 sm:p-5 md:p-6 flex flex-col justify-between border border-[#0B1026]/10 shrink-0 relative overflow-hidden bg-[#F5F3EE] text-[#0B1026]"
+              className="w-[260px] sm:w-[360px] md:w-[420px] h-[165px] sm:h-[230px] md:h-[260px] rounded-2xl p-3.5 sm:p-5 md:p-6 flex flex-col justify-between border border-[#0B1026]/10 shrink-0 relative overflow-hidden bg-[#F5F3EE] text-[#0B1026]"
               style={{
                 backgroundColor: '#F5F3EE',
                 boxShadow: '0 16px 40px -8px rgba(0,0,0,0.45), 0 2px 6px rgba(0,0,0,0.06), inset 0 1px 1px rgba(255,255,255,0.9)',
@@ -852,7 +805,7 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
               <div className="flex items-center justify-between z-10">
                 <div className="flex items-center gap-2 sm:gap-2.5">
                   <div className="brand-lock-ltr flex items-center gap-1.5 sm:gap-2">
-                    <RizmMark isLight={true} className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
+                    <RizmMark isLight={true} className="w-3.5 h-3.5 sm:w-4.5 sm:h-4.5" />
                     <span
                       className="text-xs sm:text-sm font-bold tracking-tight lowercase text-[#0B1026]"
                       style={{ fontFamily: "'Geist', 'Plus Jakarta Sans', sans-serif" }}
@@ -861,7 +814,7 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
                     </span>
                   </div>
                   <span
-                    className="text-[9px] sm:text-[10px] font-mono uppercase tracking-widest px-1.5 py-0.5 rounded bg-[#0B1026]/6 text-[#0B1026]/60 border border-[#0B1026]/8"
+                    className="text-[8.5px] sm:text-[10px] font-mono uppercase tracking-widest px-1.5 py-0.5 rounded bg-[#0B1026]/6 text-[#0B1026]/60 border border-[#0B1026]/8"
                   >
                     {isArabic ? 'ملاحظة العميل' : 'CLIENT NOTE'}
                   </span>
@@ -871,9 +824,9 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
               </div>
 
               {/* Center: Editorial Client Note & Warm Gold Stars */}
-              <div className="z-10 my-auto py-1">
+              <div className="z-10 my-auto py-0.5">
                 <p
-                  className={`text-xs sm:text-[13px] md:text-[14px] ${isArabic ? 'font-normal not-italic text-right font-arabic-brand' : 'italic text-left'} text-[#0B1026]/85 leading-relaxed antialiased line-clamp-3 select-none`}
+                  className={`text-[11px] sm:text-[13px] md:text-[14px] ${isArabic ? 'font-normal not-italic text-right font-arabic-brand' : 'italic text-left'} text-[#0B1026]/85 leading-relaxed antialiased line-clamp-3 select-none`}
                   style={{
                     fontFamily: isArabic ? "'IBM Plex Sans Arabic', 'Geist', sans-serif" : "'Geist', 'Plus Jakarta Sans', Georgia, serif",
                     WebkitFontSmoothing: 'antialiased',
@@ -883,11 +836,11 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
                 </p>
 
                 {/* Exactly Five Subtle Warm Copper/Gold Stars (#A87C2E) */}
-                <div className={`flex items-center gap-1 mt-2 sm:mt-2.5 ${isArabic ? 'justify-start' : 'justify-start'}`} aria-label="5 stars rating">
+                <div className={`flex items-center gap-1 mt-1.5 sm:mt-2.5 ${isArabic ? 'justify-start' : 'justify-start'}`} aria-label="5 stars rating">
                   {[...Array(5)].map((_, sIdx) => (
                     <Star
                       key={sIdx}
-                      className="w-3.5 h-3.5 sm:w-[14px] sm:h-[14px] fill-[#A87C2E] text-[#A87C2E]"
+                      className="w-3 h-3 sm:w-[14px] sm:h-[14px] fill-[#A87C2E] text-[#A87C2E]"
                       strokeWidth={0}
                       aria-hidden="true"
                     />
@@ -897,7 +850,7 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
 
               {/* Bottom: Small RIZM × [CLIENT NAME] identifier in Geist Mono */}
               <div
-                className="flex items-center justify-between text-[10px] sm:text-[11px] font-mono pt-2 border-t border-[#0B1026]/10 z-10 text-[#0B1026]/60 tracking-wider uppercase"
+                className="flex items-center justify-between text-[9.5px] sm:text-[11px] font-mono pt-1.5 border-t border-[#0B1026]/10 z-10 text-[#0B1026]/60 tracking-wider uppercase"
                 style={{ fontFamily: "'Geist Mono', monospace, -apple-system, sans-serif" }}
               >
                 <span className="font-semibold text-[#0B1026]/85 brand-lock-ltr">
@@ -974,7 +927,7 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
         {/* NON-TRANSFORMING LEFT OUTER CARD (Exits Left on Morph, does not flip into process card) */}
         <div
           ref={leftOuterCardRef}
-          className="absolute w-[300px] sm:w-[360px] md:w-[420px] h-[190px] sm:h-[230px] md:h-[260px] rounded-2xl shrink-0 pointer-events-auto will-change-transform bg-[#0B1026] text-[#F5F3EE] border border-white/15 flex items-center justify-center select-none"
+          className="absolute w-[260px] sm:w-[360px] md:w-[420px] h-[165px] sm:h-[230px] md:h-[260px] rounded-2xl shrink-0 pointer-events-auto will-change-transform bg-[#0B1026] text-[#F5F3EE] border border-white/15 flex items-center justify-center select-none"
           style={{
             transform: `translate3d(${-1 * 436 - 480}px, 135px, 0px)`,
             boxShadow: '0 24px 60px rgba(0,0,0,0.95), inset 0 1px 1px rgba(255,255,255,0.15)',
@@ -983,16 +936,16 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
           }}
         >
           <div
-            className="card-content relative z-2 flex items-center gap-3 sm:gap-3.5 brand-lock-ltr"
+            className="card-content relative z-2 flex items-center gap-2.5 sm:gap-3.5 brand-lock-ltr"
             style={{
               opacity: 1,
               WebkitFontSmoothing: 'antialiased',
               MozOsxFontSmoothing: 'grayscale',
             }}
           >
-            <RizmMark isLight={false} className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8" />
+            <RizmMark isLight={false} className="w-5 h-5 sm:w-7 sm:h-7 md:w-8 md:h-8" />
             <span
-              className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight lowercase text-[#F5F3EE]"
+              className="text-lg sm:text-2xl md:text-3xl font-bold tracking-tight lowercase text-[#F5F3EE]"
               style={{ fontFamily: "'Geist', 'Plus Jakarta Sans', sans-serif" }}
             >
               rizm
@@ -1008,7 +961,7 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
             <div
               key={card.id}
               ref={(el) => (cardRefs.current[idx] = el)}
-              className="absolute w-[300px] sm:w-[360px] md:w-[420px] h-[190px] sm:h-[230px] md:h-[260px] rounded-2xl shrink-0 pointer-events-auto will-change-transform"
+              className="absolute w-[260px] sm:w-[360px] md:w-[420px] h-[165px] sm:h-[230px] md:h-[260px] rounded-2xl shrink-0 pointer-events-auto will-change-transform"
               style={{
                 transform: `translate3d(${idx * 436 - 480}px, 135px, 0px)`,
                 transformStyle: 'preserve-3d',
@@ -1034,16 +987,16 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
                 }}
               >
                 <div
-                  className="card-content relative z-2 flex items-center gap-3 sm:gap-3.5 brand-lock-ltr"
+                  className="card-content relative z-2 flex items-center gap-2.5 sm:gap-3.5 brand-lock-ltr"
                   style={{
                     opacity: 1,
                     WebkitFontSmoothing: 'antialiased',
                     MozOsxFontSmoothing: 'grayscale',
                   }}
                 >
-                  <RizmMark isLight={stage.isLight} className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8" />
+                  <RizmMark isLight={stage.isLight} className="w-5 h-5 sm:w-7 sm:h-7 md:w-8 md:h-8" />
                   <span
-                    className={`text-xl sm:text-2xl md:text-3xl font-bold tracking-tight lowercase ${
+                    className={`text-lg sm:text-2xl md:text-3xl font-bold tracking-tight lowercase ${
                       stage.isLight ? 'text-[#0B1026]' : 'text-[#F5F3EE]'
                     }`}
                     style={{ fontFamily: "'Geist', 'Plus Jakarta Sans', sans-serif" }}
@@ -1056,7 +1009,7 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
               {/* FACE 2 (FRONT): RIZM Business Card Process Design (Revealed via 180° Flip during Morph) */}
               <div
                 dir={isArabic ? 'rtl' : 'ltr'}
-                className={`absolute inset-0 rounded-2xl p-5 sm:p-6 select-none ${
+                className={`absolute inset-0 rounded-2xl p-4 sm:p-5 md:p-6 select-none ${
                   stage.isLight
                     ? 'bg-[#F5F3EE] text-[#0B1026] border border-[#0B1026]/10'
                     : 'bg-[#0B1026] text-[#F5F3EE] border border-white/15'
@@ -1083,10 +1036,10 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
                 >
                   {/* Top Row: RIZM Mark + Metadata */}
                   <div className="flex items-start justify-between">
-                    <div className="brand-lock-ltr flex items-center gap-2">
-                      <RizmMark isLight={stage.isLight} className="w-5 h-5 sm:w-6 sm:h-6" />
+                    <div className="brand-lock-ltr flex items-center gap-1.5 sm:gap-2">
+                      <RizmMark isLight={stage.isLight} className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" />
                       <span
-                        className={`text-[15px] sm:text-[16px] font-black tracking-tighter lowercase ${
+                        className={`text-[13px] sm:text-[15px] md:text-[16px] font-black tracking-tighter lowercase ${
                           stage.isLight ? 'text-[#0B1026]' : 'text-[#F5F3EE]'
                         }`}
                         style={{ fontFamily: "'Geist', 'Plus Jakarta Sans', sans-serif" }}
@@ -1096,7 +1049,7 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
                     </div>
 
                     <div
-                      className={`text-right font-mono text-[10px] uppercase tracking-widest leading-tight brand-lock-ltr ${
+                      className={`text-right font-mono text-[9px] sm:text-[10px] uppercase tracking-widest leading-tight brand-lock-ltr ${
                         stage.isLight ? 'text-[#0B1026]/70' : 'text-[#F5F3EE]/70'
                       }`}
                     >
@@ -1109,9 +1062,9 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
                   </div>
 
                   {/* Center Content: Title + Word-by-Word Text Reveal Explanation */}
-                  <div className="my-auto py-1">
+                  <div className="my-auto py-0.5">
                     <h3
-                      className={`text-[19px] sm:text-[21px] md:text-[23px] font-bold mb-1.5 tracking-tight leading-snug ${isArabic ? 'text-right' : 'text-left'} ${
+                      className={`text-[15px] min-[360px]:text-[16px] sm:text-[21px] md:text-[23px] font-bold mb-1 sm:mb-1.5 tracking-tight leading-snug ${isArabic ? 'text-right' : 'text-left'} ${
                         stage.isLight ? 'text-[#0B1026]' : 'text-[#F5F3EE]'
                       }`}
                       style={{
@@ -1123,7 +1076,7 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
 
                     {/* Progressive Word-by-Word Explanation Reveal */}
                     <p
-                      className={`text-[13px] sm:text-[14px] leading-relaxed font-normal ${isArabic ? 'text-right' : 'text-left'} ${
+                      className={`text-[10.5px] min-[360px]:text-[11.5px] sm:text-[13.5px] md:text-[14px] leading-relaxed font-normal ${isArabic ? 'text-right' : 'text-left'} ${
                         stage.isLight ? 'text-[#0B1026]/85' : 'text-[#F5F3EE]/85'
                       }`}
                       style={{
@@ -1138,7 +1091,7 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
                             className={`inline-block transition-all duration-300 ease-out ${isArabic ? 'ml-[0.26em]' : 'mr-[0.26em]'} will-change-transform`}
                             style={{
                               opacity: isCardActive ? 1 : 0.28,
-                              transform: isCardActive ? 'translateY(0px)' : 'translateY(4px)',
+                              transform: isCardActive ? 'translateY(0px)' : 'translateY(3px)',
                               transitionDelay: isCardActive ? `${wIdx * 25}ms` : '0ms',
                               color: stage.isLight ? '#0B1026' : '#F5F3EE',
                             }}
@@ -1151,7 +1104,7 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
 
                   {/* Bottom Bar: Stage Name + Index/URL */}
                   <div
-                    className={`flex items-center justify-between text-[11px] font-mono font-semibold pt-2 border-t uppercase tracking-widest ${
+                    className={`flex items-center justify-between text-[9.5px] sm:text-[11px] font-mono font-semibold pt-1.5 sm:pt-2 border-t uppercase tracking-widest ${
                       stage.isLight
                         ? 'border-[#0B1026]/12 text-[#0B1026]/75'
                         : 'border-white/12 text-[#F5F3EE]/75'

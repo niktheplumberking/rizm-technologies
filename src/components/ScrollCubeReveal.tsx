@@ -379,21 +379,21 @@ export const ScrollCubeReveal: React.FC<ScrollCubeRevealProps> = ({
           />
         </div>
 
-        {/* Text Container: RIZM (with its soft background blur) + Slogan (crisp, right-aligned, below cube's bounds) */}
+        {/* Text Container: RIZM (overlapping behind cube so left half of R is covered) + Slogan (spanning from half of R to end of M) */}
         <div
           ref={textRef}
-          className="relative z-20 shrink-0 w-fit -ml-8 sm:-ml-14 md:-ml-20 lg:-ml-28 xl:-ml-34 will-change-transform pointer-events-auto cursor-default flex flex-col justify-center items-end"
+          className="relative z-20 shrink-0 w-fit -ml-16 min-[380px]:-ml-20 sm:-ml-24 md:-ml-28 lg:-ml-32 xl:-ml-36 will-change-transform pointer-events-auto cursor-default flex flex-col justify-center items-end"
         >
           {/* Main RIZM Typography Treatment (Soft blurred background metallic branding) */}
           <TexturedDisplayWord
             text="RIZM"
             align="right"
-            className="text-[64px] min-[360px]:text-[76px] sm:text-[110px] md:text-[150px] lg:text-[190px] xl:text-[230px]"
+            className="text-[54px] min-[360px]:text-[64px] min-[400px]:text-[72px] sm:text-[110px] md:text-[150px] lg:text-[190px] xl:text-[230px]"
           />
 
-          {/* Slogan Layer: Crisp, 100% unblurred, off-white, positioned tightly below RIZM */}
+          {/* Slogan Layer: Crisp, 100% unblurred, off-white, positioned from half of R until end of M */}
           <div 
-            className="relative z-30 mt-0.5 sm:mt-1.5 md:mt-2 lg:mt-2.5 w-full pl-8 sm:pl-14 md:pl-20 lg:pl-28 xl:pl-34 flex justify-end"
+            className="relative z-30 mt-0.5 sm:mt-1.5 md:mt-2 lg:mt-2.5 w-full pl-6 min-[360px]:pl-8 min-[400px]:pl-9 sm:pl-14 md:pl-20 lg:pl-28 xl:pl-34 flex justify-end"
             style={{
               filter: 'none',
               backdropFilter: 'none',
@@ -401,7 +401,7 @@ export const ScrollCubeReveal: React.FC<ScrollCubeRevealProps> = ({
             }}
           >
             <span
-              className="block text-[8.5px] min-[360px]:text-[9.5px] sm:text-[12px] md:text-[15px] lg:text-[18px] xl:text-[20px] font-semibold tracking-[0.12em] sm:tracking-[0.16em] md:tracking-[0.20em] lg:tracking-[0.24em] xl:tracking-[0.25em] uppercase select-none whitespace-nowrap text-[#F5F3EE]"
+              className="block text-[7px] min-[360px]:text-[8px] min-[400px]:text-[9px] sm:text-[12px] md:text-[15px] lg:text-[18px] xl:text-[20px] font-semibold tracking-[0.13em] min-[360px]:tracking-[0.15em] sm:tracking-[0.18em] md:tracking-[0.20em] lg:tracking-[0.24em] xl:tracking-[0.25em] uppercase select-none whitespace-nowrap text-[#F5F3EE]"
               style={{
                 fontFamily: isArabic ? "'IBM Plex Sans Arabic', 'Geist Mono', sans-serif" : "'Geist Mono', 'JetBrains Mono', ui-monospace, monospace",
                 color: '#F5F3EE',

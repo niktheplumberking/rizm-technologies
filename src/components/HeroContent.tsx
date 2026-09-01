@@ -78,9 +78,9 @@ export const HeroContent: React.FC<HeroContentProps> = ({
 
       {/* Two-column Hero Layout: Left (Title/Sub/CTA) | Right (3D Black Rubik's Cube with Violet Angle) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center w-full">
-        {/* Left Column: Text & Action Content - Perfectly Centered */}
+        {/* Left Column: Text & Action Content - Balanced spacing on mobile between navbar and cube */}
         <div
-          className="lg:col-span-7 flex flex-col items-center text-center"
+          className="lg:col-span-7 flex flex-col items-center text-center pt-6 pb-2 sm:pt-0 sm:pb-0 my-auto"
         >
           {/* Main Headline & Subtitle */}
           <div data-parallax-layer="text" className="w-full flex flex-col items-center text-center">
