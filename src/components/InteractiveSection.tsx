@@ -71,16 +71,34 @@ export const InteractiveSection: React.FC<InteractiveSectionProps> = ({
   }, []);
 
   useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.play().catch(() => {});
-    }
+    const video = videoRef.current;
+    const section = sectionRef.current;
+    if (!video || !section) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry?.isIntersecting) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { rootMargin: '100px' }
+    );
+
+    observer.observe(section);
+
+    return () => {
+      observer.disconnect();
+    };
   }, []);
 
   return (
     <section
       ref={sectionRef}
       id="interactive-stats-window-section"
-      className="relative w-full overflow-visible bg-transparent pt-20 sm:pt-32 md:pt-40 pb-20 sm:pb-32 z-10"
+      className="performance-section relative w-full overflow-visible bg-transparent pt-20 sm:pt-32 md:pt-40 pb-20 sm:pb-32 z-10"
     >
       {/* Background Video Layer smoothly blending with Hero above and ConnectedPortfolioScene below */}
       <div className="absolute -top-64 inset-x-0 h-[calc(100%+16rem)] overflow-hidden pointer-events-none -z-10">
@@ -88,6 +106,7 @@ export const InteractiveSection: React.FC<InteractiveSectionProps> = ({
           <video
             ref={videoRef}
             src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260507_153345_acffa73b-9016-418d-904c-3906a849c108.mp4"
+            preload="metadata"
             autoPlay
             loop
             muted
@@ -130,8 +149,8 @@ export const InteractiveSection: React.FC<InteractiveSectionProps> = ({
             <FlowerDecoration className="w-full h-full" />
           </div>
 
-          {/* Left-side Scroll-Driven 3D Cube + Emerging RIZM Animation (Vertically centered between dots above and title below, right edge touching 50vw center line) */}
-          <div className="absolute left-0 top-8 sm:top-8 md:top-12 lg:top-16 xl:top-24 -translate-y-1/2 w-[50vw] pointer-events-none z-20 flex items-center justify-end overflow-visible">
+          {/* Left-side Scroll-Driven 3D Cube + Emerging RIZM Animation (Lowered into the free space between flower & Window Selector title) */}
+          <div className="absolute inset-x-0 top-16 sm:top-24 md:top-32 lg:top-40 xl:top-48 w-full max-w-7xl mx-auto px-4 sm:px-8 pointer-events-none z-20 flex items-center justify-start overflow-visible">
             <ScrollCubeReveal lang={lang} />
           </div>
 

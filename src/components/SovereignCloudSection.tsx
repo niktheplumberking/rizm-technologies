@@ -15,31 +15,31 @@ export const SovereignCloudSection: React.FC<SovereignCloudSectionProps> = ({
   return (
     <section
       id="sovereign-cloud-section"
-      className="relative isolate overflow-hidden bg-[#07080F] text-[#F5F3EE] py-16 sm:py-24 min-h-[100dvh]"
+      className="performance-section relative isolate overflow-hidden bg-[#07080F] text-[#F5F3EE] py-16 sm:py-24 min-h-[100dvh]"
       dir={isAr ? "rtl" : "ltr"}
     >
-      {/* Base color and background image */}
-      <div className="absolute inset-0 z-0 bg-[#07080F]">
+      {/* Base color and background image in clipped wrapper */}
+      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+        <div className="absolute inset-0 bg-[#07080F]" />
         <img
           src="/bgplanet.png"
           alt=""
           aria-hidden="true"
           className="w-full h-full object-cover object-center opacity-85 pointer-events-none"
         />
+        {/* Gentle blending only */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-28 bg-gradient-to-b from-[#07080F] via-[#07080F]/50 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-40 bg-gradient-to-t from-[#07080F] via-[#07080F]/60 to-transparent"
+        />
       </div>
 
-      {/* Gentle blending only */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-28 bg-gradient-to-b from-[#07080F] via-[#07080F]/50 to-transparent"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-40 bg-gradient-to-t from-[#07080F] via-[#07080F]/60 to-transparent"
-      />
-
       {/* Terminal and header grid - Aligned with previous section horizontal bounds */}
-      <div className="relative z-10 w-full px-6 sm:px-12 md:px-16 lg:px-24 xl:px-32 pb-48 sm:pb-64 lg:pb-80">
+      <div className="relative z-10 w-full px-4 sm:px-12 md:px-16 lg:px-24 xl:px-32 pb-48 sm:pb-64 lg:pb-80">
         {/* Two column grid: Terminal on Left, Title + Subtitle on Right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center mb-6 sm:mb-8">
           {/* Left Column: Terminal aligned to the left edge */}

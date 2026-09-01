@@ -78,17 +78,15 @@ export const HeroContent: React.FC<HeroContentProps> = ({
 
       {/* Two-column Hero Layout: Left (Title/Sub/CTA) | Right (3D Black Rubik's Cube with Violet Angle) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center w-full">
-        {/* Left Column: Text & Action Content */}
+        {/* Left Column: Text & Action Content - Perfectly Centered */}
         <div
-          className={`lg:col-span-7 flex flex-col items-center ${
-            isArabic ? 'lg:items-start text-right' : 'lg:items-start text-left'
-          }`}
+          className="lg:col-span-7 flex flex-col items-center text-center"
         >
           {/* Main Headline & Subtitle */}
-          <div data-parallax-layer="text" className="w-full flex flex-col items-center lg:items-start">
+          <div data-parallax-layer="text" className="w-full flex flex-col items-center text-center">
             <h1
               id="hero-headline"
-              className="font-bold leading-[1.06] tracking-[-0.035em] text-[#F5F3EE] select-none text-[38px] sm:text-[56px] md:text-[68px] lg:text-[72px] xl:text-[84px] max-w-2xl"
+              className="font-bold leading-[1.06] tracking-[-0.035em] text-[#F5F3EE] select-none text-[30px] min-[380px]:text-[36px] sm:text-[56px] md:text-[68px] lg:text-[72px] xl:text-[84px] max-w-2xl text-center mx-auto"
               style={{ fontFamily: "'Geist', 'Geist Sans', -apple-system, sans-serif" }}
             >
               {isArabic ? (
@@ -112,7 +110,7 @@ export const HeroContent: React.FC<HeroContentProps> = ({
             {/* Subtitle */}
             <p
               id="hero-subtitle"
-              className="text-[#F5F3EE]/80 text-base sm:text-lg md:text-xl leading-relaxed sm:leading-8 max-w-xl mt-5 sm:mt-6 font-normal"
+              className="text-[#F5F3EE]/80 text-base sm:text-lg md:text-xl leading-relaxed sm:leading-8 max-w-xl mt-5 sm:mt-6 font-normal text-center mx-auto"
               style={{ fontFamily: "'Geist', 'Geist Sans', -apple-system, sans-serif" }}
             >
               {isArabic
@@ -122,7 +120,7 @@ export const HeroContent: React.FC<HeroContentProps> = ({
           </div>
 
           {/* CTA Button */}
-          <div data-parallax-layer="cta" className="flex flex-col sm:flex-row items-center gap-4 mt-7 sm:mt-9">
+          <div data-parallax-layer="cta" className="flex items-center justify-center gap-4 mt-7 sm:mt-9 w-full">
             <button
               id="hero-cta-btn"
               type="button"

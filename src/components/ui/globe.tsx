@@ -17,15 +17,12 @@ const RIZM_GLOBE_CONFIG: Omit<COBEOptions, "width" | "height"> = {
   baseColor: [0.035, 0.04, 0.09],
   markerColor: [139 / 255, 92 / 255, 246 / 255],
   glowColor: [0.19, 0.1, 0.38],
-  markers: [
-    { location: [24.7136, 46.6753], size: 0.12 },
-    { location: [21.4858, 39.1925], size: 0.07 },
-    { location: [26.4207, 50.0888], size: 0.06 },
-  ],
+  markers: [],
 };
 
 export const Globe: React.FC<GlobeProps> = ({ className, config = {} }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const pointerInteracting = useRef<number | null>(null);
   const pointerInteractionMovement = useRef(0);
   const phiRef = useRef(2.15);
@@ -33,53 +30,128 @@ export const Globe: React.FC<GlobeProps> = ({ className, config = {} }) => {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    const container = containerRef.current;
+    if (!canvas || !container) return;
+
+    let isMobile = window.matchMedia('(max-width: 767px)').matches;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     let width = canvas.offsetWidth || 400;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    const onResize = () => {
-      if (canvas) {
-        width = canvas.offsetWidth;
-      }
+    const getOptions = (): COBEOptions => {
+      const dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+      const mobileConfig = isMobile
+        ? {
+            devicePixelRatio: 1,
+            mapSamples: 6000,
+            diffuse: 0.8,
+            mapBrightness: 3.5,
+          }
+        : {
+            devicePixelRatio: dpr,
+            mapSamples: 22000,
+            diffuse: 1.1,
+            mapBrightness: 4.5,
+          };
+
+      return {
+        ...RIZM_GLOBE_CONFIG,
+        ...mobileConfig,
+        ...config,
+        width: (width || 400) * (isMobile ? 1 : dpr),
+        height: (width || 400) * (isMobile ? 1 : dpr),
+      };
     };
-    window.addEventListener("resize", onResize);
-    onResize();
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let globe = createGlobe(canvas, getOptions());
 
-    const initialOptions: COBEOptions = {
-      ...RIZM_GLOBE_CONFIG,
-      ...config,
-      width: width * dpr || 800,
-      height: width * dpr || 800,
-      devicePixelRatio: dpr,
-    };
+    let animationFrameId: number | null = null;
+    let isIntersecting = false;
 
-    const globe = createGlobe(canvas, initialOptions);
-
-    let animationFrameId: number;
-
-    const renderLoop = () => {
-      // Rotate slowly if not dragging and not reduced motion
-      if (!pointerInteracting.current && !reducedMotion.matches) {
-        phiRef.current += 0.002;
-      }
-
-      const currentDpr = Math.min(window.devicePixelRatio || 1, 2);
-      const targetWidth = (width || 400) * currentDpr;
-
+    const renderOnce = () => {
+      if (!globe) return;
+      const dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+      const targetWidth = (width || 400) * (isMobile ? 1 : dpr);
       globe.update({
         phi: phiRef.current + pointerInteractionMovement.current,
         theta: thetaRef.current,
         width: targetWidth,
         height: targetWidth,
       });
-
-      animationFrameId = requestAnimationFrame(renderLoop);
     };
 
-    animationFrameId = requestAnimationFrame(renderLoop);
+    const startAnimationLoop = () => {
+      if (animationFrameId !== null) return;
+      if (isMobile || reducedMotion.matches) {
+        renderOnce();
+        return;
+      }
+
+      const loop = () => {
+        if (!isIntersecting) {
+          animationFrameId = null;
+          return;
+        }
+
+        if (!pointerInteracting.current && !reducedMotion.matches) {
+          phiRef.current += 0.002;
+        }
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const targetWidth = (width || 400) * dpr;
+
+        globe.update({
+          phi: phiRef.current + pointerInteractionMovement.current,
+          theta: thetaRef.current,
+          width: targetWidth,
+          height: targetWidth,
+        });
+
+        animationFrameId = requestAnimationFrame(loop);
+      };
+
+      animationFrameId = requestAnimationFrame(loop);
+    };
+
+    const stopAnimationLoop = () => {
+      if (animationFrameId !== null) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+      }
+    };
+
+    // IntersectionObserver to only render/animate when in or near viewport
+    const intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        isIntersecting = entry?.isIntersecting ?? false;
+        if (isIntersecting) {
+          if (isMobile) {
+            renderOnce();
+          } else {
+            startAnimationLoop();
+          }
+        } else {
+          stopAnimationLoop();
+        }
+      },
+      { rootMargin: '150px' }
+    );
+    intersectionObserver.observe(container);
+
+    const onResize = () => {
+      if (!canvas) return;
+      width = canvas.offsetWidth;
+      isMobile = window.matchMedia('(max-width: 767px)').matches;
+      if (isMobile) {
+        stopAnimationLoop();
+        renderOnce();
+      } else if (isIntersecting) {
+        startAnimationLoop();
+      }
+    };
+
+    window.addEventListener('resize', onResize);
 
     const resizeObserver = new ResizeObserver(() => {
       onResize();
@@ -87,15 +159,21 @@ export const Globe: React.FC<GlobeProps> = ({ className, config = {} }) => {
     resizeObserver.observe(canvas);
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
-      window.removeEventListener("resize", onResize);
+      stopAnimationLoop();
+      intersectionObserver.disconnect();
       resizeObserver.disconnect();
+      window.removeEventListener('resize', onResize);
       globe.destroy();
     };
   }, [config]);
 
+  const isMobileInteraction = typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches;
+
   return (
-    <div className={`relative w-full h-full flex items-center justify-center ${className || ""}`}>
+    <div
+      ref={containerRef}
+      className={`absolute inset-0 mx-auto aspect-square h-full w-full max-w-none flex items-center justify-center ${className || ''}`}
+    >
       {/* Soft atmospheric violet halo behind the globe */}
       <div
         className="absolute w-[80%] h-[80%] rounded-full bg-[#8B5CF6]/15 blur-[80px] pointer-events-none -z-10"
@@ -109,41 +187,39 @@ export const Globe: React.FC<GlobeProps> = ({ className, config = {} }) => {
       <canvas
         ref={canvasRef}
         onPointerDown={(e) => {
+          if (isMobileInteraction) return;
           pointerInteracting.current =
             e.clientX - pointerInteractionMovement.current * 300;
           if (canvasRef.current) {
-            canvasRef.current.style.cursor = "grabbing";
+            canvasRef.current.style.cursor = 'grabbing';
           }
         }}
         onPointerUp={() => {
+          if (isMobileInteraction) return;
           pointerInteracting.current = null;
           if (canvasRef.current) {
-            canvasRef.current.style.cursor = "grab";
+            canvasRef.current.style.cursor = 'grab';
           }
         }}
         onPointerOut={() => {
+          if (isMobileInteraction) return;
           pointerInteracting.current = null;
           if (canvasRef.current) {
-            canvasRef.current.style.cursor = "grab";
+            canvasRef.current.style.cursor = 'grab';
           }
         }}
         onMouseMove={(e) => {
+          if (isMobileInteraction) return;
           if (pointerInteracting.current !== null) {
             const delta = e.clientX - pointerInteracting.current;
             pointerInteractionMovement.current = delta / 300;
           }
         }}
-        onTouchMove={(e) => {
-          if (pointerInteracting.current !== null && e.touches[0]) {
-            const delta = e.touches[0].clientX - pointerInteracting.current;
-            pointerInteractionMovement.current = delta / 300;
-          }
-        }}
         className="w-full h-full cursor-grab opacity-95 transition-opacity duration-700 select-none touch-none"
         style={{
-          contain: "layout paint size",
-          maxWidth: "100%",
-          aspectRatio: "1",
+          contain: 'layout paint size',
+          maxWidth: '100%',
+          aspectRatio: '1',
         }}
       />
     </div>

@@ -111,8 +111,8 @@ const STYLES = `
   font-weight: 900;
   letter-spacing: -0.05em;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.06);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, transparent 60%);
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.14);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.08) 55%, transparent 90%);
   -webkit-background-clip: text;
   background-clip: text;
 }
@@ -143,6 +143,9 @@ const MagneticButton = React.forwardRef<HTMLElement, MagneticButtonProps>(
       if (typeof window === "undefined") return;
       const element = localRef.current;
       if (!element) return;
+
+      const isMobile = window.matchMedia("(max-width: 767px)").matches;
+      if (isMobile) return;
 
       const ctx = gsap.context(() => {
         const handleMouseMove = (e: MouseEvent) => {
@@ -290,7 +293,7 @@ export function CinematicFooter({ onNavigate, lang = 'en' }: CinematicFooterProp
       >
         <footer
           id="cinematic-footer"
-          className="fixed bottom-0 left-0 h-screen w-full flex flex-col justify-between overflow-hidden bg-[#07080f] text-[#F5F3EE] cinematic-footer-wrapper z-0"
+          className="performance-section fixed bottom-0 left-0 h-screen w-full flex flex-col justify-between overflow-hidden bg-[#07080f] text-[#F5F3EE] cinematic-footer-wrapper z-0"
         >
           {/* Interactive Spline 3D Cubicles Background (Filtered to Violet RIZM theme) */}
           <FooterSplineBackground />
@@ -303,10 +306,10 @@ export function CinematicFooter({ onNavigate, lang = 'en' }: CinematicFooterProp
           <div className="footer-aurora absolute left-1/2 top-1/2 h-[60vh] w-[80vw] -translate-x-1/2 -translate-y-1/2 animate-footer-breathe rounded-[50%] blur-[100px] pointer-events-none z-[1]" />
           <div className="footer-bg-grid absolute inset-0 z-[1] pointer-events-none" />
 
-          {/* Giant background text */}
+          {/* Giant background text (brought up slightly for enhanced visibility) */}
           <div
             ref={giantTextRef}
-            className="brand-lock-ltr footer-giant-bg-text absolute -bottom-[4vh] left-1/2 -translate-x-1/2 whitespace-nowrap z-[2] pointer-events-none select-none tracking-tighter"
+            className="brand-lock-ltr footer-giant-bg-text absolute bottom-2 sm:bottom-6 md:bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap z-[2] pointer-events-none select-none tracking-tighter"
           >
             RIZM
           </div>
@@ -366,7 +369,7 @@ export function CinematicFooter({ onNavigate, lang = 'en' }: CinematicFooterProp
                   onClick={() => onNavigate && onNavigate('rizm-studio')}
                   className="footer-glass-pill px-5 py-2.5 rounded-full text-white/70 font-medium text-xs md:text-sm hover:text-white"
                 >
-                  {isAr ? 'المشاريع والحلول' : 'Solutions'}
+                  {isAr ? 'استوديو رزم' : 'Studio'}
                 </MagneticButton>
                 <MagneticButton
                   onClick={() => onNavigate && onNavigate('contact')}

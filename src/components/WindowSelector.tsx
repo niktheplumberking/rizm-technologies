@@ -669,11 +669,11 @@ export const WindowSelector: React.FC<WindowSelectorProps> = ({ lang = 'en' }) =
         </div>
 
         {/* Dock Bar Selector with 4 Technical Pages */}
-        <div className="w-full py-4 sm:py-5 flex items-center justify-center relative bg-[#070b16] border-t border-white/10">
+        <div className="w-full py-3 sm:py-5 flex items-center justify-center relative bg-[#070b16] border-t border-white/10 overflow-x-auto px-2">
           {/* Dock Capsule Container */}
           <div
             id="window-dock-capsule"
-            className="rounded-2xl bg-[#0c1224]/95 backdrop-blur-2xl border border-white/20 p-1.5 sm:p-2 flex items-center gap-2 shadow-[0_12px_32px_rgba(0,0,0,0.8)]"
+            className="rounded-2xl bg-[#0c1224]/95 backdrop-blur-2xl border border-white/20 p-1 sm:p-2 flex items-center gap-1 sm:gap-2 shadow-[0_12px_32px_rgba(0,0,0,0.8)] max-w-full"
           >
             {dockTabs.map((tab) => {
               const isActive = activeTab === tab.id;
@@ -683,15 +683,15 @@ export const WindowSelector: React.FC<WindowSelectorProps> = ({ lang = 'en' }) =
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`relative px-4 py-2.5 rounded-xl transition-all duration-200 cursor-pointer flex items-center gap-2 ${
+                  className={`relative px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl transition-all duration-200 cursor-pointer flex items-center gap-1.5 sm:gap-2 min-h-[44px] ${
                     isActive
                       ? 'text-white border-2 border-[#8B5CF6] shadow-[0_0_16px_rgba(139,92,246,0.5),inset_0_0_8px_rgba(139,92,246,0.3)] bg-white/10 scale-105'
                       : 'text-white/60 hover:text-white border-2 border-transparent hover:bg-white/[0.05]'
                   }`}
                   aria-label={tab.label}
                 >
-                  <IconComponent className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
-                  <span className="hidden sm:inline text-xs font-semibold">{tab.label}</span>
+                  <IconComponent className="w-4 h-4 sm:w-4.5 sm:h-4.5 shrink-0" />
+                  <span className="hidden min-[480px]:inline text-xs font-semibold whitespace-nowrap">{tab.label}</span>
                 </button>
               );
             })}

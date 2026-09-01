@@ -301,6 +301,14 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
   const renderSceneRef = useRef<((progress: number) => void) | null>(null);
 
   useEffect(() => {
+    const container = containerRef.current;
+    const isMobile = window.matchMedia('(max-width: 767px)').matches;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (isMobile || reduceMotion) {
+      return;
+    }
+
     const handleMouseMove = (e: MouseEvent) => {
       const rx = (e.clientX - window.innerWidth / 2) / (window.innerWidth / 2);
       const ry = (e.clientY - window.innerHeight / 2) / (window.innerHeight / 2);
@@ -313,11 +321,17 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
       mouse.current.targetY = 0;
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
     document.addEventListener('mouseleave', handleMouseLeave);
 
-    let animationFrameId: number;
+    let animationFrameId: number | null = null;
+    let isIntersecting = false;
+
     const tick = () => {
+      if (!isIntersecting) {
+        animationFrameId = null;
+        return;
+      }
       mouse.current.x += (mouse.current.targetX - mouse.current.x) * 0.08;
       mouse.current.y += (mouse.current.targetY - mouse.current.y) * 0.08;
       if (renderSceneRef.current) {
@@ -325,12 +339,42 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
       }
       animationFrameId = requestAnimationFrame(tick);
     };
-    animationFrameId = requestAnimationFrame(tick);
+
+    const startTick = () => {
+      if (animationFrameId === null && isIntersecting) {
+        animationFrameId = requestAnimationFrame(tick);
+      }
+    };
+
+    const stopTick = () => {
+      if (animationFrameId !== null) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+      }
+    };
+
+    let observer: IntersectionObserver | null = null;
+    if (container) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          isIntersecting = entry?.isIntersecting ?? false;
+          if (isIntersecting) {
+            startTick();
+          } else {
+            stopTick();
+          }
+        },
+        { rootMargin: '100px' }
+      );
+      observer.observe(container);
+    }
 
     return () => {
+      stopTick();
+      if (observer) observer.disconnect();
       window.removeEventListener('mousemove', handleMouseMove);
       document.removeEventListener('mouseleave', handleMouseLeave);
-      cancelAnimationFrame(animationFrameId);
     };
   }, []);
 
@@ -709,10 +753,36 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
     };
   }, [isArabic]);
 
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    const container = containerRef.current;
+    if (!video || !container) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry?.isIntersecting) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { rootMargin: '100px' }
+    );
+
+    observer.observe(container);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
   return (
     <section
       ref={containerRef}
-      className="relative w-full h-screen bg-[#07080f] text-[#F5F3EE] overflow-hidden select-none flex items-center justify-center"
+      className="performance-section relative w-full h-screen bg-[#07080f] text-[#F5F3EE] overflow-hidden select-none flex items-center justify-center"
       style={{
         perspective: '1350px',
         WebkitPerspective: '1350px',
@@ -721,12 +791,13 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
       {/* Video Background - Main & Only Background with Smooth Vertical Crossfade Blend (Point 1) */}
       <div className="absolute inset-0 w-full h-full pointer-events-none -z-30 overflow-hidden bg-black">
         <video
+          ref={videoRef}
           src="/casestudies.mp4"
           autoPlay
           loop
           muted
           playsInline
-          preload="auto"
+          preload="metadata"
           className="w-full h-full object-cover object-center opacity-85 scale-105 rotate-180"
           style={{
             maskImage:
@@ -848,7 +919,7 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
           isArabic
             ? 'right-6 sm:right-10 md:right-14 lg:right-16 xl:right-24 text-right'
             : 'left-6 sm:left-10 md:left-14 lg:left-16 xl:left-24 text-left'
-        } z-40 flex flex-col justify-center opacity-0 pointer-events-none select-auto will-change-transform
+        } z-40 hidden md:flex flex-col justify-center opacity-0 pointer-events-none select-auto will-change-transform
         w-[calc(100vw-3rem)] sm:w-[calc(100vw-5rem)] lg:w-[calc(50vw-4rem)] xl:w-[calc(50vw-3rem)]`}
       >
         <div

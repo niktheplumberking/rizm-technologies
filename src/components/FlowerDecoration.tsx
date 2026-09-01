@@ -9,20 +9,40 @@ export const FlowerDecoration: React.FC<FlowerDecorationProps> = ({
   className = '',
   style,
 }) => {
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
   useEffect(() => {
     const video = videoRef.current;
-    if (video) {
-      video.play().catch(() => {
-        // Handled if browser policies require user interaction
-      });
-    }
+    const container = containerRef.current;
+    if (!video || !container) return;
+
+    let isIntersecting = false;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        isIntersecting = entry?.isIntersecting ?? false;
+        if (isIntersecting) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { rootMargin: '100px' }
+    );
+
+    observer.observe(container);
+
+    return () => {
+      observer.disconnect();
+    };
   }, []);
 
   return (
     <div
-      className={`relative select-none pointer-events-none flex items-center justify-center ${className}`}
+      ref={containerRef}
+      className={`flower-decoration relative select-none pointer-events-none flex items-center justify-center ${className}`}
       style={style}
       aria-hidden="true"
     >
@@ -51,7 +71,7 @@ export const FlowerDecoration: React.FC<FlowerDecorationProps> = ({
         <video
           ref={videoRef}
           src="/flower-pingpong-1080p.mp4"
-          preload="auto"
+          preload="metadata"
           autoPlay
           loop
           muted

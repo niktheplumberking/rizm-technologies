@@ -39,12 +39,17 @@ export const BackgroundVideo: React.FC = () => {
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
+    const container = containerRef.current;
+    if (!video || !container) return;
 
-    let animationFrameId: number;
+    let animationFrameId: number | null = null;
+    let isIntersecting = false;
 
     const updateFade = () => {
-      if (!video) return;
+      if (!video || !isIntersecting) {
+        animationFrameId = null;
+        return;
+      }
 
       if (!isResettingRef.current && video.duration && !isNaN(video.duration)) {
         const currentTime = video.currentTime;
@@ -69,6 +74,19 @@ export const BackgroundVideo: React.FC = () => {
       animationFrameId = requestAnimationFrame(updateFade);
     };
 
+    const startFadeLoop = () => {
+      if (animationFrameId === null && isIntersecting) {
+        animationFrameId = requestAnimationFrame(updateFade);
+      }
+    };
+
+    const stopFadeLoop = () => {
+      if (animationFrameId !== null) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+      }
+    };
+
     const handleEnded = () => {
       if (isResettingRef.current) return;
       isResettingRef.current = true;
@@ -76,9 +94,11 @@ export const BackgroundVideo: React.FC = () => {
         video.style.opacity = '0';
         video.pause();
         setTimeout(() => {
-          if (video) {
+          if (video && isIntersecting) {
             video.currentTime = 0;
             video.play().catch(() => {});
+            isResettingRef.current = false;
+          } else {
             isResettingRef.current = false;
           }
         }, 100);
@@ -95,28 +115,44 @@ export const BackgroundVideo: React.FC = () => {
 
     video.addEventListener('ended', handleEnded);
     video.addEventListener('timeupdate', handleTimeUpdate);
-    animationFrameId = requestAnimationFrame(updateFade);
 
     let onUserInteract: (() => void) | null = null;
 
-    // Ensure video plays
-    video.play().catch(() => {
-      onUserInteract = () => {
-        if (video) {
+    // IntersectionObserver to pause video and RAF loop when scrolled away
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        isIntersecting = entry?.isIntersecting ?? false;
+
+        if (isIntersecting) {
           video.play().catch(() => {});
+          startFadeLoop();
+        } else {
+          video.pause();
+          stopFadeLoop();
         }
-        if (onUserInteract) {
-          window.removeEventListener('click', onUserInteract);
-          window.removeEventListener('touchstart', onUserInteract);
-          onUserInteract = null;
-        }
-      };
-      window.addEventListener('click', onUserInteract);
-      window.addEventListener('touchstart', onUserInteract);
-    });
+      },
+      { rootMargin: '100px' }
+    );
+
+    observer.observe(container);
+
+    onUserInteract = () => {
+      if (video && isIntersecting) {
+        video.play().catch(() => {});
+      }
+      if (onUserInteract) {
+        window.removeEventListener('click', onUserInteract);
+        window.removeEventListener('touchstart', onUserInteract);
+        onUserInteract = null;
+      }
+    };
+    window.addEventListener('click', onUserInteract);
+    window.addEventListener('touchstart', onUserInteract);
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      stopFadeLoop();
+      observer.disconnect();
       if (video) {
         video.removeEventListener('ended', handleEnded);
         video.removeEventListener('timeupdate', handleTimeUpdate);
@@ -149,7 +185,7 @@ export const BackgroundVideo: React.FC = () => {
           autoPlay
           muted
           playsInline
-          preload="auto"
+          preload="metadata"
           className="w-full h-full object-cover transition-none pointer-events-none"
           style={{
             opacity: 0,

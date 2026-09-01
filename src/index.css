@@ -513,6 +513,47 @@ html.lenis, html.lenis body {
   }
 }
 
+/* Payment Orbit Scene & SVG Path Overlay */
+.payment-orbit-scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  isolation: isolate;
+}
+
+.payment-globe-visual {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.payment-globe-visual canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  background: transparent !important;
+}
+
+.payment-orbit-paths {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.payment-orbit-paths path {
+  fill: none;
+  stroke: transparent;
+}
+
+.payment-orbit-logo {
+  overflow: visible;
+}
+
 /* Reduced Motion Override */
 @media (prefers-reduced-motion: reduce) {
   .rizm-loader-glow-breathe,
@@ -608,3 +649,53 @@ html.lenis, html.lenis body {
     animation: none;
   }
 }
+
+/* ========================================================================= */
+/* MOBILE PERFORMANCE PASS (<768px and prefers-reduced-motion: reduce)       */
+/* ========================================================================= */
+
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  .mobile-performance .living-origami-bg,
+  .mobile-performance .footer-origami,
+  .mobile-performance .animated-stars,
+  .mobile-performance .flower-decoration,
+  .mobile-performance .orbit-decoration,
+  .mobile-performance .ambient-particles,
+  .mobile-performance .floating-cube-decoration,
+  .mobile-performance .rizm-origami-drifter,
+  .mobile-performance .rizm-origami,
+  .mobile-performance .payment-orbit-paths animateMotion,
+  .mobile-performance .payment-orbit-paths animate,
+  .mobile-performance .animate-footer-breathe,
+  .mobile-performance .animate-footer-heartbeat,
+  .mobile-performance .animate-footer-scroll-marquee {
+    animation-play-state: paused !important;
+  }
+
+  .mobile-performance .heavy-blur,
+  .mobile-performance .large-backdrop-blur {
+    filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Optimize massive Gaussian blurs on mobile to reduce GPU rasterization load */
+  .mobile-performance .blur-3xl,
+  .mobile-performance .blur-2xl,
+  .mobile-performance [class*="blur-[80px]"],
+  .mobile-performance [class*="blur-[90px]"],
+  .mobile-performance [class*="blur-[100px]"],
+  .mobile-performance [class*="blur-[120px]"] {
+    filter: blur(20px) !important;
+  }
+
+  .mobile-performance * {
+    scroll-behavior: auto !important;
+  }
+
+  .performance-section {
+    content-visibility: auto;
+    contain-intrinsic-size: 900px;
+  }
+}
+

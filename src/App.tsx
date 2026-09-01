@@ -35,6 +35,22 @@ export default function App() {
   const [activePage, setActivePage] = useState<PageType>(getInitialPage);
   const [lang, setLang] = useState<LanguageType>('en');
 
+  // Step 2: Set mobile-performance class on document root below 768px
+  useEffect(() => {
+    const updatePerformanceMode = () => {
+      document.documentElement.classList.toggle(
+        'mobile-performance',
+        window.matchMedia('(max-width: 767px)').matches
+      );
+    };
+
+    updatePerformanceMode();
+    window.addEventListener('resize', updatePerformanceMode);
+    return () => {
+      window.removeEventListener('resize', updatePerformanceMode);
+    };
+  }, []);
+
   // Handle browser back / forward navigation
   useEffect(() => {
     const handlePopState = () => {

@@ -4,21 +4,31 @@ const Spline = lazy(() => import('@splinetool/react-spline'));
 
 export const FooterSplineBackground: React.FC = () => {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
     setIsMounted(true);
     if (typeof window !== 'undefined') {
       const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const mobileQuery = window.matchMedia('(max-width: 767px)');
       setPrefersReducedMotion(mediaQuery.matches);
+      setIsMobile(mobileQuery.matches);
 
       const handler = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
+      const mobileHandler = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+
       mediaQuery.addEventListener('change', handler);
-      return () => mediaQuery.removeEventListener('change', handler);
+      mobileQuery.addEventListener('change', mobileHandler);
+
+      return () => {
+        mediaQuery.removeEventListener('change', handler);
+        mobileQuery.removeEventListener('change', mobileHandler);
+      };
     }
   }, []);
 
-  if (!isMounted || prefersReducedMotion) {
+  if (!isMounted || prefersReducedMotion || isMobile) {
     return <div className="absolute inset-0 bg-[#0B1026]" />;
   }
 

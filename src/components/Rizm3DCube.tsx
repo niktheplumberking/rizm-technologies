@@ -24,16 +24,19 @@ export const Rizm3DCube: React.FC = () => {
     camera.position.set(5.2, 3.8, 6.2);
     camera.lookAt(0, 0, 0);
 
+    const isMobile = window.matchMedia('(max-width: 767px)').matches;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
     // Renderer with transparent canvas
     const renderer = new THREE.WebGLRenderer({
-      antialias: true,
+      antialias: !isMobile,
       alpha: true,
       powerPreference: 'high-performance',
       premultipliedAlpha: false,
     });
     renderer.setClearColor(0x000000, 0); // 100% transparent canvas background
     renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(isMobile ? 1 : Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.35;
     container.appendChild(renderer.domElement);
@@ -384,18 +387,26 @@ export const Rizm3DCube: React.FC = () => {
     // Initial isometric-style orientation set via Quaternion
     cubeGroup.quaternion.setFromEuler(new THREE.Euler(0.45, -0.65, 0.15));
 
-    let animationFrameId: number;
+    let animationFrameId: number | null = null;
+    let isIntersecting = false;
     const clock = new THREE.Clock();
     const tempProjPos = new THREE.Vector3();
 
     const animate = () => {
+      if (!isIntersecting) {
+        animationFrameId = null;
+        return;
+      }
+
       const delta = Math.min(clock.getDelta(), 0.05);
       const elapsedTime = clock.getElapsedTime();
 
       // 1. Ambient slow background rotation in SO(3) quaternion space (frame-rate independent to eliminate slowdown glitches)
-      const ambientStepAngle = 0.068 * delta; // Increased by ~25% for a refined, calm idle rotation
-      const qAmbientStep = new THREE.Quaternion().setFromAxisAngle(ambientAxis, ambientStepAngle);
-      cubeGroup.quaternion.premultiply(qAmbientStep);
+      if (!reducedMotion.matches) {
+        const ambientStepAngle = 0.068 * delta; // Increased by ~25% for a refined, calm idle rotation
+        const qAmbientStep = new THREE.Quaternion().setFromAxisAngle(ambientAxis, ambientStepAngle);
+        cubeGroup.quaternion.premultiply(qAmbientStep);
+      }
 
       // 2. Spring-damper system for linear recoil
       const springStiffness = 0.04;
@@ -417,7 +428,7 @@ export const Rizm3DCube: React.FC = () => {
       }
 
       // 4. MOUSE CIRCLE HOVER EFFECT (Glassmorphic transformation):
-      if (isHovering || blackCubies.some((c) => c.hoverFactor > 0.001)) {
+      if (!isMobile && (isHovering || blackCubies.some((c) => c.hoverFactor > 0.001))) {
         const circleRadius = Math.min(width, height) * 0.26;
 
         for (let i = 0; i < blackCubies.length; i++) {
@@ -461,7 +472,34 @@ export const Rizm3DCube: React.FC = () => {
       animationFrameId = requestAnimationFrame(animate);
     };
 
-    animate();
+    const startAnimateLoop = () => {
+      if (animationFrameId === null && isIntersecting) {
+        animationFrameId = requestAnimationFrame(animate);
+      }
+    };
+
+    const stopAnimateLoop = () => {
+      if (animationFrameId !== null) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+      }
+    };
+
+    // IntersectionObserver to pause rendering when offscreen
+    const intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        isIntersecting = entry?.isIntersecting ?? false;
+        if (isIntersecting) {
+          renderer.render(scene, camera);
+          startAnimateLoop();
+        } else {
+          stopAnimateLoop();
+        }
+      },
+      { rootMargin: '150px' }
+    );
+    intersectionObserver.observe(container);
 
     // Resize handling
     const handleResize = () => {
@@ -475,6 +513,9 @@ export const Rizm3DCube: React.FC = () => {
       camera.aspect = newW / newH;
       camera.updateProjectionMatrix();
       renderer.setSize(newW, newH);
+      if (!isIntersecting) {
+        renderer.render(scene, camera);
+      }
     };
 
     const resizeObserver = new ResizeObserver(handleResize);
@@ -484,7 +525,8 @@ export const Rizm3DCube: React.FC = () => {
       if (activeSpinTween) {
         activeSpinTween.kill();
       }
-      cancelAnimationFrame(animationFrameId);
+      stopAnimateLoop();
+      intersectionObserver.disconnect();
       domEl.removeEventListener('click', handlePointerClick);
       domEl.removeEventListener('mousemove', handlePointerMove);
       domEl.removeEventListener('mouseleave', handlePointerLeave);
