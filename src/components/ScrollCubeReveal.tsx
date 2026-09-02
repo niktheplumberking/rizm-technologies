@@ -367,7 +367,7 @@ export const ScrollCubeReveal: React.FC<ScrollCubeRevealProps> = ({
         {/* Cube Canvas Wrapper: Sitting in front (z-20) with generous bounds */}
         <div
           ref={canvasWrapperRef}
-          className="relative z-20 shrink-0 w-[130px] h-[130px] min-[380px]:w-[145px] min-[380px]:h-[145px] sm:w-[200px] sm:h-[200px] md:w-[270px] md:h-[270px] lg:w-[340px] lg:h-[340px] xl:w-[380px] xl:h-[380px] flex items-center justify-center overflow-visible will-change-transform"
+          className="relative z-30 shrink-0 w-[130px] h-[130px] min-[380px]:w-[145px] min-[380px]:h-[145px] sm:w-[200px] sm:h-[200px] md:w-[270px] md:h-[270px] lg:w-[340px] lg:h-[340px] xl:w-[380px] xl:h-[380px] flex items-center justify-center overflow-visible will-change-transform"
         >
           {/* Subtle violet ambient core glow */}
           <div className="absolute w-[120px] h-[120px] sm:w-[180px] sm:h-[180px] md:w-[250px] md:h-[250px] rounded-full bg-[#8B5CF6]/25 blur-3xl pointer-events-none -z-10" />
@@ -382,7 +382,7 @@ export const ScrollCubeReveal: React.FC<ScrollCubeRevealProps> = ({
         {/* Text Container: RIZM (with soft background blur) + Slogan (crisp, right-aligned ending at M) */}
         <div
           ref={textRef}
-          className="relative z-20 shrink-0 w-fit -ml-5 min-[360px]:-ml-6 min-[400px]:-ml-7 sm:-ml-12 md:-ml-20 lg:-ml-28 xl:-ml-34 will-change-transform pointer-events-auto cursor-default flex flex-col justify-center items-end"
+          className="relative z-20 shrink-0 w-fit -ml-12 min-[360px]:-ml-14 min-[400px]:-ml-16 sm:-ml-18 md:-ml-24 lg:-ml-30 xl:-ml-34 will-change-transform pointer-events-auto cursor-default flex flex-col justify-center items-end"
         >
           {/* Main RIZM Typography Treatment (Soft blurred background metallic branding) */}
           <TexturedDisplayWord

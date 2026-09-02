@@ -1,15 +1,14 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 
 const SESSION_STORAGE_KEY = 'rizm-entry-loader-seen';
-const DISPLAY_DURATION_MS = 3500;
-const FADE_DURATION_MS = 450;
+const PORTAL_PASS_DURATION_MS = 3500;
+const REVEAL_DURATION_MS = 700;
 
 export const RizmEntryLoader: React.FC = () => {
   const [isPreviewOverride] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
     try {
-      const params = new URLSearchParams(window.location.search);
-      return params.get('showLoader') === '1';
+      return new URLSearchParams(window.location.search).get('showLoader') === '1';
     } catch {
       return false;
     }
@@ -19,361 +18,113 @@ export const RizmEntryLoader: React.FC = () => {
     if (typeof window === 'undefined') return false;
     try {
       const params = new URLSearchParams(window.location.search);
-      if (params.get('showLoader') === '1') {
-        return true;
-      }
-      return !sessionStorage.getItem(SESSION_STORAGE_KEY);
+      return params.get('showLoader') === '1' || !sessionStorage.getItem(SESSION_STORAGE_KEY);
     } catch {
       return false;
     }
   });
 
-  const [isFading, setIsFading] = useState<boolean>(false);
+  const [isRevealing, setIsRevealing] = useState(false);
 
   useEffect(() => {
     if (!shouldRender) return;
 
-    // Trigger smooth fade-out at exactly 3.5s
-    const fadeTimer = setTimeout(() => {
-      setIsFading(true);
-    }, DISPLAY_DURATION_MS);
+    const revealTimer = window.setTimeout(() => {
+      setIsRevealing(true);
+    }, PORTAL_PASS_DURATION_MS);
 
-    // Completely unmount after fade duration and mark session seen (unless preview override is active)
-    const unmountTimer = setTimeout(() => {
+    const unmountTimer = window.setTimeout(() => {
       if (!isPreviewOverride) {
         try {
           sessionStorage.setItem(SESSION_STORAGE_KEY, 'true');
         } catch {
-          // Ignore storage exceptions in restricted environments
+          // Storage can be unavailable in restricted browser contexts.
         }
       }
       setShouldRender(false);
-    }, DISPLAY_DURATION_MS + FADE_DURATION_MS);
+    }, PORTAL_PASS_DURATION_MS + REVEAL_DURATION_MS);
 
     return () => {
-      clearTimeout(fadeTimer);
-      clearTimeout(unmountTimer);
+      window.clearTimeout(revealTimer);
+      window.clearTimeout(unmountTimer);
     };
-  }, [shouldRender, isPreviewOverride]);
+  }, [isPreviewOverride, shouldRender]);
 
   if (!shouldRender) return null;
 
   return (
     <div
       id="rizm-entry-loader-overlay"
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#07080f] overflow-hidden select-none transition-opacity duration-450 ease-out ${
-        isFading ? 'opacity-0 pointer-events-none' : 'opacity-100'
+      className={`rizm-entry-loader fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#07080f] select-none will-change-transform ${
+        isRevealing ? 'rizm-entry-loader--revealing pointer-events-none' : ''
       }`}
-      aria-label="Loading Rizm Technologies"
+      aria-label="Loading RIZM"
       role="progressbar"
       aria-valuemin={0}
       aria-valuemax={100}
     >
-      {/* 1. Ambient Background Atmosphere */}
-      <div className="absolute inset-0 bg-[#07080f] pointer-events-none" />
-      
-      {/* Subtle Violet/Indigo Core Glow */}
+      <div className="absolute inset-0 rizm-loader-bg-grid opacity-30 pointer-events-none" aria-hidden="true" />
       <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90vw] max-w-[600px] h-[50vh] rounded-full bg-[#8B5CF6]/15 blur-[100px] rizm-loader-glow-breathe pointer-events-none"
+        className="absolute left-1/2 top-1/2 h-[48vh] w-[90vw] max-w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#8B5CF6]/15 blur-[110px] rizm-loader-glow-breathe pointer-events-none"
         aria-hidden="true"
       />
 
-      {/* Faint Architectural Grid Lines */}
-      <div
-        className="absolute inset-0 rizm-loader-bg-grid opacity-30 pointer-events-none"
-        aria-hidden="true"
-      />
-
-      {/* 2. Main Isometric Cube Assembly Container */}
-      <div className="relative z-10 flex flex-col items-center justify-center px-4">
-        <div className="relative w-[280px] h-[260px] sm:w-[320px] sm:h-[290px] flex items-center justify-center">
-          {/* Isometric SVG Scene */}
-          <svg
-            viewBox="0 0 400 380"
-            className="w-full h-full rizm-loader-scene-float overflow-visible"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <defs>
-              {/* Floor Aperture Gradients */}
-              <radialGradient id="apertureGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#8B5CF6" stopOpacity="0.45" />
-                <stop offset="60%" stopColor="#8B5CF6" stopOpacity="0.12" />
-                <stop offset="100%" stopColor="#8B5CF6" stopOpacity="0" />
-              </radialGradient>
-
-              <linearGradient id="apertureRim" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#A78BFA" stopOpacity="0.8" />
-                <stop offset="50%" stopColor="#8B5CF6" stopOpacity="0.3" />
-                <stop offset="100%" stopColor="#6D28D9" stopOpacity="0.8" />
-              </linearGradient>
-
-              {/* Monolith Off-White Gradients */}
-              <linearGradient id="whiteTop" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#FFFFFF" />
-                <stop offset="100%" stopColor="#F5F3EE" />
-              </linearGradient>
-
-              <linearGradient id="whiteLeft" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#E6E3DB" />
-                <stop offset="100%" stopColor="#D5D1C7" />
-              </linearGradient>
-
-              <linearGradient id="whiteRight" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#C4BFAF" />
-                <stop offset="100%" stopColor="#AEA897" />
-              </linearGradient>
-
-              {/* Signature Violet Cubicle Gradients */}
-              <linearGradient id="violetTop" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#C4B5FD" />
-                <stop offset="100%" stopColor="#A78BFA" />
-              </linearGradient>
-
-              <linearGradient id="violetLeft" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#8B5CF6" />
-                <stop offset="100%" stopColor="#7C3AED" />
-              </linearGradient>
-
-              <linearGradient id="violetRight" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#6D28D9" />
-                <stop offset="100%" stopColor="#5B21B6" />
-              </linearGradient>
-
-              {/* Soft Drop Shadow Filter for Violet Glow */}
-              <filter id="violetNeonGlow" x="-30%" y="-30%" width="160%" height="160%">
-                <feGaussianBlur stdDeviation="6" result="blur" />
-                <feComposite in="SourceGraphic" in2="blur" operator="over" />
-              </filter>
-            </defs>
-
-            {/* --- Isometric Floor Plane & Aperture --- */}
-            <g className="rizm-loader-aperture-group">
-              {/* Outer floor grid diamond */}
-              <polygon
-                points="200,240 330,305 200,370 70,305"
-                fill="none"
-                stroke="#8B5CF6"
-                strokeWidth="1"
-                strokeOpacity="0.2"
-                strokeDasharray="4 4"
-              />
-
-              {/* Radial Energy Bloom in Floor */}
-              <ellipse
-                cx="200"
-                cy="305"
-                rx="100"
-                ry="50"
-                fill="url(#apertureGlow)"
-              />
-
-              {/* Aperture Pit / Hole Opening */}
-              <polygon
-                points="200,265 290,310 200,355 110,310"
-                fill="#0B0E1E"
-                stroke="url(#apertureRim)"
-                strokeWidth="1.5"
-              />
-
-              {/* Inner Depth Hole */}
-              <polygon
-                points="200,280 260,310 200,340 140,310"
-                fill="#07080F"
-                stroke="#8B5CF6"
-                strokeWidth="1"
-                strokeOpacity="0.4"
-              />
+      <div className="relative z-10 -translate-y-5 flex flex-col items-center gap-10 sm:gap-12">
+        <svg
+          className="rizm-loader-portal-scene"
+          viewBox="0 0 360 278"
+          fill="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="rizm-loader-violet-face" x1="0" y1="0" x2="1" y2="1">
+              <stop stopColor="#D8B4FE" />
+              <stop offset="1" stopColor="#8B5CF6" />
+            </linearGradient>
+            <filter id="rizm-loader-violet-glow" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <g id="rizm-loader-wire-cube">
+              <path d="M0 22 34 5l34 17v40L34 79 0 62V22Z" fill="rgba(245,243,238,.035)" />
+              <path d="M0 22 34 39l34-17M34 39v40M0 22v40l34 17 34-17V22L34 5 0 22Z" stroke="rgba(245,243,238,.7)" strokeWidth="1.2" />
+              <path d="M0 62 34 45l34 17M34 5v40" stroke="rgba(245,243,238,.25)" strokeWidth=".8" />
             </g>
+          </defs>
 
-            {/* --- Isometric Cube Assembly (3D Monolith) --- */}
-            {/* Base Center Pivot: (200, 190) */}
-            
-            {/* VOXEL 1: Bottom Right (Off-White) */}
-            <g className="rizm-loader-voxel rizm-loader-voxel-br">
-              {/* Left face */}
-              <polygon
-                points="200,205 200,250 245,272 245,227"
-                fill="url(#whiteLeft)"
-                stroke="#FAF8F5"
-                strokeWidth="0.5"
-                strokeOpacity="0.4"
-              />
-              {/* Right face */}
-              <polygon
-                points="245,227 245,272 290,250 290,205"
-                fill="url(#whiteRight)"
-                stroke="#FAF8F5"
-                strokeWidth="0.5"
-                strokeOpacity="0.4"
-              />
-              {/* Top face */}
-              <polygon
-                points="245,183 290,205 245,227 200,205"
-                fill="url(#whiteTop)"
-                stroke="#FFFFFF"
-                strokeWidth="0.5"
-                strokeOpacity="0.6"
-              />
+          <g className="rizm-loader-cube-assembly">
+            <use href="#rizm-loader-wire-cube" x="70" y="12" />
+            <use href="#rizm-loader-wire-cube" x="138" y="12" />
+            <use href="#rizm-loader-wire-cube" x="206" y="12" />
+            <use href="#rizm-loader-wire-cube" x="70" y="72" />
+            <use href="#rizm-loader-wire-cube" x="138" y="72" />
+            <use href="#rizm-loader-wire-cube" x="206" y="72" />
+            <use href="#rizm-loader-wire-cube" x="70" y="132" />
+            <use href="#rizm-loader-wire-cube" x="138" y="132" />
+            <g filter="url(#rizm-loader-violet-glow)">
+              <path d="m70 154 34-17 34 17v40l-34 17-34-17v-40Z" fill="url(#rizm-loader-violet-face)" fillOpacity=".82" />
+              <path d="m70 154 34 17 34-17M104 171v40m-34-57v40l34 17 34-17v-40l-34-17-34 17Z" stroke="#F5F3EE" strokeOpacity=".88" strokeWidth="1.2" />
             </g>
+          </g>
 
-            {/* VOXEL 2: Bottom Back / Center-Rear (Off-White) */}
-            <g className="rizm-loader-voxel rizm-loader-voxel-back">
-              {/* Left face */}
-              <polygon
-                points="155,183 155,228 200,250 200,205"
-                fill="url(#whiteLeft)"
-                stroke="#FAF8F5"
-                strokeWidth="0.5"
-                strokeOpacity="0.3"
-              />
-              {/* Right face */}
-              <polygon
-                points="200,205 200,250 245,228 245,183"
-                fill="url(#whiteRight)"
-                stroke="#FAF8F5"
-                strokeWidth="0.5"
-                strokeOpacity="0.3"
-              />
-              {/* Top face */}
-              <polygon
-                points="200,160 245,183 200,205 155,183"
-                fill="url(#whiteTop)"
-                stroke="#FFFFFF"
-                strokeWidth="0.5"
-                strokeOpacity="0.5"
-              />
-            </g>
+          <g className="rizm-loader-portal">
+            <ellipse cx="180" cy="245" rx="91" ry="19" fill="#080A16" stroke="rgba(167,139,250,.8)" strokeWidth="1.5" />
+            <ellipse cx="180" cy="245" rx="66" ry="12" fill="#03040A" stroke="rgba(139,92,246,.55)" />
+            <ellipse cx="180" cy="245" rx="103" ry="26" stroke="rgba(139,92,246,.22)" strokeDasharray="4 5" />
+          </g>
+        </svg>
 
-            {/* VOXEL 3: SIGNATURE LOWER-LEFT CUBICLE (RIZM VIOLET #8B5CF6) */}
-            <g className="rizm-loader-voxel rizm-loader-voxel-bl" filter="url(#violetNeonGlow)">
-              {/* Left face */}
-              <polygon
-                points="110,205 110,250 155,272 155,227"
-                fill="url(#violetLeft)"
-                stroke="#C4B5FD"
-                strokeWidth="0.75"
-                strokeOpacity="0.6"
-              />
-              {/* Right face */}
-              <polygon
-                points="155,227 155,272 200,250 200,205"
-                fill="url(#violetRight)"
-                stroke="#A78BFA"
-                strokeWidth="0.75"
-                strokeOpacity="0.6"
-              />
-              {/* Top face */}
-              <polygon
-                points="155,183 200,205 155,227 110,205"
-                fill="url(#violetTop)"
-                stroke="#EDE9FE"
-                strokeWidth="0.75"
-                strokeOpacity="0.9"
-              />
-            </g>
-
-            {/* VOXEL 4: Top Tier - Left (Off-White) */}
-            <g className="rizm-loader-voxel rizm-loader-voxel-tl">
-              {/* Left face */}
-              <polygon
-                points="110,160 110,205 155,227 155,182"
-                fill="url(#whiteLeft)"
-                stroke="#FAF8F5"
-                strokeWidth="0.5"
-                strokeOpacity="0.4"
-              />
-              {/* Right face */}
-              <polygon
-                points="155,182 155,227 200,205 200,160"
-                fill="url(#whiteRight)"
-                stroke="#FAF8F5"
-                strokeWidth="0.5"
-                strokeOpacity="0.4"
-              />
-              {/* Top face */}
-              <polygon
-                points="155,138 200,160 155,182 110,160"
-                fill="url(#whiteTop)"
-                stroke="#FFFFFF"
-                strokeWidth="0.5"
-                strokeOpacity="0.8"
-              />
-            </g>
-
-            {/* VOXEL 5: Top Tier - Right (Off-White) */}
-            <g className="rizm-loader-voxel rizm-loader-voxel-tr">
-              {/* Left face */}
-              <polygon
-                points="200,160 200,205 245,227 245,182"
-                fill="url(#whiteLeft)"
-                stroke="#FAF8F5"
-                strokeWidth="0.5"
-                strokeOpacity="0.4"
-              />
-              {/* Right face */}
-              <polygon
-                points="245,182 245,227 290,205 290,160"
-                fill="url(#whiteRight)"
-                stroke="#FAF8F5"
-                strokeWidth="0.5"
-                strokeOpacity="0.4"
-              />
-              {/* Top face */}
-              <polygon
-                points="245,138 290,160 245,182 200,160"
-                fill="url(#whiteTop)"
-                stroke="#FFFFFF"
-                strokeWidth="0.5"
-                strokeOpacity="0.8"
-              />
-            </g>
-
-            {/* VOXEL 6: Top Tier - Crown/Apex (Off-White) */}
-            <g className="rizm-loader-voxel rizm-loader-voxel-top">
-              {/* Left face */}
-              <polygon
-                points="155,138 155,183 200,205 200,160"
-                fill="url(#whiteLeft)"
-                stroke="#FAF8F5"
-                strokeWidth="0.5"
-                strokeOpacity="0.4"
-              />
-              {/* Right face */}
-              <polygon
-                points="200,160 200,205 245,183 245,138"
-                fill="url(#whiteRight)"
-                stroke="#FAF8F5"
-                strokeWidth="0.5"
-                strokeOpacity="0.4"
-              />
-              {/* Top face */}
-              <polygon
-                points="200,115 245,138 200,160 155,138"
-                fill="url(#whiteTop)"
-                stroke="#FFFFFF"
-                strokeWidth="0.75"
-                strokeOpacity="0.9"
-              />
-            </g>
-
-            {/* Subtle Brand Star Badge in Center Convergence */}
-            <circle cx="200" cy="160" r="1.5" fill="#8B5CF6" opacity="0.8" />
-          </svg>
-        </div>
-
-        {/* 3. Refined Technical Typography & Loading Progress */}
-        <div className="mt-8 flex flex-col items-center gap-3">
-          {/* Brand Mark Text */}
-          <div className="flex items-center gap-2.5 text-[11px] font-mono tracking-[0.3em] text-[#F5F3EE]/80 uppercase font-semibold">
-            <span className="text-[#8B5CF6] text-xs">✦</span>
-            <span>RIZM TECHNOLOGIES</span>
-            <span className="text-[#8B5CF6] text-xs">✦</span>
+        <div className="flex flex-col items-center gap-3">
+          <div className="flex items-center gap-2.5 text-[11px] font-mono font-semibold uppercase tracking-[0.42em] text-[#F5F3EE]/90">
+            <span className="text-xs text-[#8B5CF6]">✦</span>
+            <span>RIZM</span>
+            <span className="text-xs text-[#8B5CF6]">✦</span>
           </div>
-
-          {/* Minimalist Progress Line */}
-          <div className="relative w-40 sm:w-48 h-[2px] bg-white/10 rounded-full overflow-hidden">
-            <div className="rizm-loader-progress-bar absolute left-0 top-0 h-full bg-gradient-to-r from-[#8B5CF6] via-[#A78BFA] to-[#F5F3EE] rounded-full shadow-[0_0_10px_rgba(139,92,246,0.8)]" />
+          <div className="relative h-[2px] w-40 overflow-hidden rounded-full bg-white/10 sm:w-48">
+            <div className="rizm-loader-progress-bar absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-[#8B5CF6] via-[#A78BFA] to-[#F5F3EE] shadow-[0_0_10px_rgba(139,92,246,0.8)]" />
           </div>
         </div>
       </div>

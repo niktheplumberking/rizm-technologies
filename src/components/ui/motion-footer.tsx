@@ -278,12 +278,12 @@ export function CinematicFooter({ onNavigate, lang = 'en' }: CinematicFooterProp
       <div
         ref={wrapperRef}
         id="cinematic-footer-wrapper"
-        className="relative h-screen w-full"
+        className="relative h-[100dvh] w-full"
         style={{ clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)" }}
       >
         <footer
           id="cinematic-footer"
-          className="performance-section fixed bottom-0 left-0 h-screen w-full flex flex-col justify-between overflow-hidden bg-[#07080f] text-[#F5F3EE] cinematic-footer-wrapper z-0"
+          className="performance-section absolute md:fixed bottom-0 left-0 h-[100dvh] w-full flex flex-col justify-between overflow-hidden bg-[#07080f] text-[#F5F3EE] cinematic-footer-wrapper z-0"
         >
           {/* Interactive Spline 3D Cubicles Background (Filtered to Violet RIZM theme) */}
           <FooterSplineBackground />
@@ -292,10 +292,10 @@ export function CinematicFooter({ onNavigate, lang = 'en' }: CinematicFooterProp
           <div className="absolute inset-0 z-[1] bg-[#0B1026]/35 pointer-events-none" />
           <div className="absolute inset-0 z-[1] bg-[radial-gradient(circle_at_50%_45%,rgba(139,92,246,0.16),transparent_58%)] pointer-events-none" />
 
-          {/* Ambient Light Aurora Glow */}
+          {/* Ambient light keeps the live cube scene legible without covering it. */}
           <div className="footer-aurora absolute left-1/2 top-1/2 h-[60vh] w-[80vw] -translate-x-1/2 -translate-y-1/2 animate-footer-breathe rounded-[50%] blur-[100px] pointer-events-none z-[1]" />
 
-          {/* Giant background text (lowered gracefully to original baseline on all devices) */}
+          {/* Giant background text */}
           <div
             ref={giantTextRef}
             className="brand-lock-ltr footer-giant-bg-text absolute -bottom-10 sm:-bottom-16 md:-bottom-20 left-1/2 -translate-x-1/2 whitespace-nowrap z-[2] pointer-events-none select-none tracking-tighter"
@@ -311,7 +311,7 @@ export function CinematicFooter({ onNavigate, lang = 'en' }: CinematicFooterProp
             </div>
           </div>
 
-          {/* 2. Main Center Content (Elevated on Y scale so quick-links clear RIZM baseline) */}
+          {/* 2. Main Center Content */}
           <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 mt-10 sm:mt-12 -translate-y-6 sm:-translate-y-10 md:-translate-y-12 w-full max-w-5xl mx-auto text-center">
             <h2
               ref={headingRef}

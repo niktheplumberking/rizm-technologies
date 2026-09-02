@@ -8,6 +8,12 @@ import { TexturedDisplayWord } from './TexturedDisplayWord';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const TOP_ROW_CLIENTS = [
+  CLIENT_DATA[0],
+  ...CLIENT_DATA,
+  ...CLIENT_DATA,
+];
+
 // Official RIZM Brand Symbol on 6x6 construction grid
 const RizmMark = ({ isLight = false, className = 'w-5 h-5' }: { isLight?: boolean; className?: string }) => (
   <div className="brand-lock-ltr inline-flex shrink-0">
@@ -413,6 +419,11 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
           const cardPitch = cardWidth + cardGap;
           const startOffsetX = isMobile ? -160 : isTablet ? -340 : -480;
           const hY = isMobile ? 100 : 135;
+          const verticalScale = Math.min(
+            1.2,
+            Math.max(1, (window.innerWidth - 32) / cardWidth)
+          );
+          const verticalCardH = cardH * verticalScale;
 
           // Safe non-overlapping offset for desktop/tablet vertical carousel
           const vCenterX = isMobile
@@ -434,6 +445,8 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
             startOffsetX,
             hY,
             vCenterX,
+            verticalScale,
+            verticalCardH,
           };
         };
 
@@ -472,7 +485,15 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
             whatWeDoContentRef.current.style.pointerEvents = easeW > 0.4 ? 'auto' : 'none';
           }
 
-          const { cardH, cardPitch, startOffsetX, hY, vCenterX } = getMetrics();
+          const {
+            cardH,
+            cardPitch,
+            startOffsetX,
+            hY,
+            vCenterX,
+            verticalScale,
+            verticalCardH,
+          } = getMetrics();
 
           // Morph Weight w (0: pure horizontal, 1: pure vertical 3D cylinder carousel)
           const morphStart = 0.20;
@@ -526,14 +547,17 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
             const sign = Math.sign(offset);
 
             const gap = isMobile ? 16 : 36;
-            const yStep1 = isMobile ? (cardH + 16) : (cardH + gap);
+            const yStep1 = isMobile ? verticalCardH + 16 : verticalCardH + gap;
             const z0 = isMobile ? 120 : 400;
             const z1 = isMobile ? 60 : 220;
             const rot1 = isMobile ? 120 : 132;
 
             const yStep2 = isMobile
-              ? (yStep1 + cardH + 30)
-              : Math.max(yStep1 + (cardH + gap) * 1.5, h / 2 + cardH + 80);
+              ? yStep1 + verticalCardH + 30
+              : Math.max(
+                  yStep1 + (verticalCardH + gap) * 1.5,
+                  h / 2 + verticalCardH + 80
+                );
             const z2 = isMobile ? 0 : 40;
             const rot2 = isMobile ? 155 : 168;
 
@@ -583,6 +607,7 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
 
             const totalRotX = localCardRotation + activeTiltX;
             const targetRotY = 180 + activeTiltY;
+            const currentScale = 1 + (verticalScale - 1) * morphW;
 
             card.style.visibility = 'visible';
             card.style.opacity = '1';
@@ -598,6 +623,7 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
                 rotateX(${totalRotX.toFixed(2)}deg)
                 rotateY(${targetRotY.toFixed(2)}deg)
                 rotateZ(-3deg)
+                scale(${verticalScale.toFixed(4)})
               `;
             } else {
               const arcLift = Math.sin(morphW * Math.PI) * -30;
@@ -615,6 +641,7 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
                 rotateX(${curRotX.toFixed(2)}deg)
                 rotateY(${curRotY.toFixed(2)}deg)
                 rotateZ(${curRotZ.toFixed(2)}deg)
+                scale(${currentScale.toFixed(4)})
               `;
             }
           }
@@ -647,7 +674,7 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
           end: isMobile ? '+=2400' : '+=4800',
           pin: true,
           pinSpacing: true,
-          scrub: 1,
+          scrub: isMobile ? 0.25 : 0.6,
           anticipatePin: 1,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
@@ -790,7 +817,7 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
         style={{ transformStyle: 'preserve-3d' }}
       >
         <div className="flex gap-3 sm:gap-4 shrink-0 -translate-x-12 sm:-translate-x-24">
-          {CLIENT_DATA.concat(CLIENT_DATA).map((card, i) => (
+          {TOP_ROW_CLIENTS.map((card, i) => (
             <div
               key={`${card.id}-${i}`}
               dir={isArabic ? 'rtl' : 'ltr'}

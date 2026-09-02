@@ -144,15 +144,15 @@ export const InteractiveSection: React.FC<InteractiveSectionProps> = ({
           {/* Full-viewport-width Flower Overlay Layer spanning left edge to right edge without distortion */}
           <div
             data-parallax-layer="flower"
-            className="absolute inset-x-0 w-full aspect-[16/9] -top-28 sm:-top-36 md:-top-48 lg:-top-60 xl:-top-72 pointer-events-none select-none z-10 overflow-visible"
+            className="absolute inset-x-0 hidden md:block w-full aspect-[16/9] md:-top-48 lg:-top-60 xl:-top-72 pointer-events-none select-none z-10 overflow-visible"
           >
             <FlowerDecoration className="w-full h-full" />
           </div>
 
-          {/* Left-side Scroll-Driven 3D Cube + Emerging RIZM Animation (Strictly locked to left half ending at center vertical line in both EN and AR) */}
+          {/* Shared LTR lockup keeps the cube and wordmark in one predictable position in both languages. */}
           <div
             dir="ltr"
-            className="brand-lock-ltr absolute inset-x-0 top-16 sm:top-20 md:-top-8 lg:-top-16 xl:-top-20 w-full pointer-events-none z-20 flex items-center justify-start overflow-visible"
+            className="brand-lock-ltr absolute inset-x-0 top-16 sm:top-20 md:-top-8 lg:-top-16 xl:-top-20 w-full pointer-events-none z-40 flex items-center justify-start overflow-visible"
           >
             <ScrollCubeReveal lang={lang} />
           </div>
