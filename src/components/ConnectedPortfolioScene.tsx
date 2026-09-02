@@ -870,7 +870,7 @@ export const ConnectedPortfolioScene: React.FC<ConnectedPortfolioSceneProps> = (
         dir={isArabic ? 'rtl' : 'ltr'}
         className={`absolute inset-y-0 ${
           isArabic
-            ? 'right-6 sm:right-10 md:right-14 lg:right-16 xl:right-24 text-right'
+            ? 'right-8 sm:right-14 md:right-28 lg:right-44 xl:right-60 text-right'
             : 'left-6 sm:left-10 md:left-14 lg:left-16 xl:left-24 text-left'
         } z-40 hidden md:flex flex-col justify-center opacity-0 pointer-events-none select-auto will-change-transform
         w-[calc(100vw-3rem)] sm:w-[calc(100vw-5rem)] lg:w-[calc(50vw-4rem)] xl:w-[calc(50vw-3rem)]`}

@@ -149,8 +149,11 @@ export const InteractiveSection: React.FC<InteractiveSectionProps> = ({
             <FlowerDecoration className="w-full h-full" />
           </div>
 
-          {/* Left-side Scroll-Driven 3D Cube + Emerging RIZM Animation (Lowered into the free space between flower & Window Selector title) */}
-          <div className="absolute inset-x-0 top-16 sm:top-24 md:top-32 lg:top-40 xl:top-48 w-full max-w-7xl mx-auto px-4 sm:px-8 pointer-events-none z-20 flex items-center justify-start overflow-visible">
+          {/* Left-side Scroll-Driven 3D Cube + Emerging RIZM Animation (Strictly locked to left half ending at center vertical line in both EN and AR) */}
+          <div
+            dir="ltr"
+            className="brand-lock-ltr absolute inset-x-0 top-16 sm:top-20 md:-top-8 lg:-top-16 xl:-top-20 w-full pointer-events-none z-20 flex items-center justify-start overflow-visible"
+          >
             <ScrollCubeReveal lang={lang} />
           </div>
 

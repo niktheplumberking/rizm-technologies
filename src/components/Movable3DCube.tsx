@@ -272,9 +272,9 @@ export const Movable3DCube: React.FC<Movable3DCubeProps> = ({
         currentVioletTarget = defaultVioletLocalPos.clone();
       }, 200);
 
-      // 2. Linear displacement: gentle push backward
+      // 2. Linear displacement: deliberate physical impulse
       const pushDirection = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
-      cubeLinearVelocity.add(pushDirection.multiplyScalar(0.05));
+      cubeLinearVelocity.add(pushDirection.multiplyScalar(0.071));
 
       // 3. Physical 3D Torque Dynamics in Camera Space:
       const cubeCenterScreen = new THREE.Vector3();
@@ -304,14 +304,14 @@ export const Movable3DCube: React.FC<Movable3DCubeProps> = ({
         activeSpinTween = null;
       }
 
-      // Gentle, natural spin deceleration (reverted from fast spin)
+      // Natural spin deceleration with extended duration and rotation
       const spinState = { progress: 0 };
       let lastAngle = 0;
-      const totalSpinAngle = 2 * Math.PI; // 360 degrees gentle rotation
+      const totalSpinAngle = 2.75 * Math.PI;
 
       activeSpinTween = gsap.to(spinState, {
         progress: 1,
-        duration: 3.4,
+        duration: 4.25,
         ease: 'power2.out',
         overwrite: 'auto',
         onUpdate: () => {
@@ -408,7 +408,7 @@ export const Movable3DCube: React.FC<Movable3DCubeProps> = ({
       const elapsedTime = clock.getElapsedTime();
 
       // 1. Ambient slow background rotation in SO(3) quaternion space (frame-rate independent to eliminate slowdown glitches)
-      const ambientStepAngle = 0.054 * delta;
+      const ambientStepAngle = 0.078 * delta;
       const qAmbientStep = new THREE.Quaternion().setFromAxisAngle(ambientAxis, ambientStepAngle);
       cubeGroup.quaternion.premultiply(qAmbientStep);
 

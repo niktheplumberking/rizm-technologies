@@ -144,9 +144,9 @@ export const Rizm3DCube: React.FC = () => {
       targetCorner.z * spacing
     );
     const pushedVioletLocalPos = new THREE.Vector3(
-      targetCorner.x * spacing - 0.22,
-      targetCorner.y * spacing - 0.22,
-      targetCorner.z * spacing - 0.22
+      targetCorner.x * spacing - 0.25,
+      targetCorner.y * spacing - 0.25,
+      targetCorner.z * spacing - 0.25
     );
 
     let currentVioletTarget = defaultVioletLocalPos.clone();
@@ -258,11 +258,11 @@ export const Rizm3DCube: React.FC = () => {
       currentVioletTarget = pushedVioletLocalPos.clone();
       setTimeout(() => {
         currentVioletTarget = defaultVioletLocalPos.clone();
-      }, 240);
+      }, 260);
 
-      // 2. Linear displacement: deliberate physical impulse
+      // 2. Linear displacement: deliberate physical impulse (+12-15% power)
       const pushDirection = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
-      cubeLinearVelocity.add(pushDirection.multiplyScalar(0.062));
+      cubeLinearVelocity.add(pushDirection.multiplyScalar(0.071));
 
       // 3. Physical 3D Torque Dynamics in Camera Space:
       const cubeCenterScreen = new THREE.Vector3();
@@ -292,14 +292,14 @@ export const Rizm3DCube: React.FC = () => {
         activeSpinTween = null;
       }
 
-      // Gentle, natural spin deceleration with slightly extended duration (~3.75s) and 20% increased rotation
+      // Natural spin deceleration with extended duration (4.25s) and +15% rotation angle
       const spinState = { progress: 0 };
       let lastAngle = 0;
-      const totalSpinAngle = 2.4 * Math.PI; // ~432 degrees smooth rotation response
+      const totalSpinAngle = 2.75 * Math.PI; // ~495 degrees smooth rotation response
 
       activeSpinTween = gsap.to(spinState, {
         progress: 1,
-        duration: 3.75,
+        duration: 4.25,
         ease: 'power2.out',
         overwrite: 'auto',
         onUpdate: () => {
@@ -403,7 +403,7 @@ export const Rizm3DCube: React.FC = () => {
 
       // 1. Ambient slow background rotation in SO(3) quaternion space (frame-rate independent to eliminate slowdown glitches)
       if (!reducedMotion.matches) {
-        const ambientStepAngle = 0.068 * delta; // Increased by ~25% for a refined, calm idle rotation
+        const ambientStepAngle = 0.078 * delta; // Increased by ~15% for responsive, smooth idle rotation
         const qAmbientStep = new THREE.Quaternion().setFromAxisAngle(ambientAxis, ambientStepAngle);
         cubeGroup.quaternion.premultiply(qAmbientStep);
       }

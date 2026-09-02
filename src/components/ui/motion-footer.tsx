@@ -62,16 +62,6 @@ const STYLES = `
   animation: footer-heartbeat 2s cubic-bezier(0.25, 1, 0.5, 1) infinite;
 }
 
-/* Dark Mesh Grid Background */
-.footer-bg-grid {
-  background-size: 60px 60px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  mask-image: linear-gradient(to bottom, transparent, black 30%, black 70%, transparent);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, black 30%, black 70%, transparent);
-}
-
 /* Rizm Aurora Purple Glow */
 .footer-aurora {
   background: radial-gradient(
@@ -302,14 +292,13 @@ export function CinematicFooter({ onNavigate, lang = 'en' }: CinematicFooterProp
           <div className="absolute inset-0 z-[1] bg-[#0B1026]/35 pointer-events-none" />
           <div className="absolute inset-0 z-[1] bg-[radial-gradient(circle_at_50%_45%,rgba(139,92,246,0.16),transparent_58%)] pointer-events-none" />
 
-          {/* Ambient Light & Grid Background */}
+          {/* Ambient Light Aurora Glow */}
           <div className="footer-aurora absolute left-1/2 top-1/2 h-[60vh] w-[80vw] -translate-x-1/2 -translate-y-1/2 animate-footer-breathe rounded-[50%] blur-[100px] pointer-events-none z-[1]" />
-          <div className="footer-bg-grid absolute inset-0 z-[1] pointer-events-none" />
 
-          {/* Giant background text (brought up slightly for enhanced visibility) */}
+          {/* Giant background text (lowered gracefully to original baseline on all devices) */}
           <div
             ref={giantTextRef}
-            className="brand-lock-ltr footer-giant-bg-text absolute bottom-2 sm:bottom-6 md:bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap z-[2] pointer-events-none select-none tracking-tighter"
+            className="brand-lock-ltr footer-giant-bg-text absolute -bottom-10 sm:-bottom-16 md:-bottom-20 left-1/2 -translate-x-1/2 whitespace-nowrap z-[2] pointer-events-none select-none tracking-tighter"
           >
             RIZM
           </div>
@@ -322,8 +311,8 @@ export function CinematicFooter({ onNavigate, lang = 'en' }: CinematicFooterProp
             </div>
           </div>
 
-          {/* 2. Main Center Content */}
-          <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 mt-16 sm:mt-20 w-full max-w-5xl mx-auto text-center">
+          {/* 2. Main Center Content (Elevated on Y scale so quick-links clear RIZM baseline) */}
+          <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 mt-10 sm:mt-12 -translate-y-6 sm:-translate-y-10 md:-translate-y-12 w-full max-w-5xl mx-auto text-center">
             <h2
               ref={headingRef}
               className="text-4xl sm:text-7xl md:text-8xl font-black footer-text-glow tracking-tight mb-8 sm:mb-12"
@@ -382,33 +371,19 @@ export function CinematicFooter({ onNavigate, lang = 'en' }: CinematicFooterProp
           </div>
 
           {/* 3. Bottom Bar / Credits */}
-          <div className="relative z-20 w-full pb-8 px-6 md:px-12 flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6">
+          <div className="relative z-20 w-full pb-8 px-6 md:px-12 flex items-center justify-between gap-4 sm:gap-6">
             {/* Copyright */}
-            <div className="text-white/50 text-[11px] md:text-xs font-semibold tracking-widest uppercase order-2 md:order-1">
+            <div className="text-white/50 text-[11px] md:text-xs font-semibold tracking-widest uppercase">
               {isAr
                 ? `© ${new Date().getFullYear()} شركة رزم للتقنية. جميع الحقوق محفوظة.`
                 : `© ${new Date().getFullYear()} Rizm Technologies. All rights reserved.`}
-            </div>
-
-            {/* "Crafted with" Badge */}
-            <div className="footer-glass-pill px-5 py-2.5 rounded-full flex items-center gap-2 order-1 md:order-2 cursor-default border-white/10">
-              <span className="text-white/50 text-[10px] md:text-xs font-bold uppercase tracking-widest">
-                {isAr ? 'صُنع بعناية' : 'Crafted with'}
-              </span>
-              <span className="animate-footer-heartbeat text-sm md:text-base text-[#8B5CF6]">✦</span>
-              <span className="text-white/50 text-[10px] md:text-xs font-bold uppercase tracking-widest">
-                {isAr ? 'بواسطة' : 'by'}
-              </span>
-              <span className="brand-lock-ltr text-[#F5F3EE] font-black text-xs md:text-sm tracking-normal ml-0.5">
-                Rizm Studio
-              </span>
             </div>
 
             {/* Back to top */}
             <MagneticButton
               as="button"
               onClick={scrollToTop}
-              className="w-11 h-11 rounded-full footer-glass-pill flex items-center justify-center text-white/60 hover:text-white group order-3"
+              className="w-11 h-11 rounded-full footer-glass-pill flex items-center justify-center text-white/60 hover:text-white group"
             >
               <svg className="w-4 h-4 transform group-hover:-translate-y-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
