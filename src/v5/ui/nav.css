@@ -1,0 +1,46 @@
+/* Figma 1366:482 (desktop) / 1382:440 (mobile). */
+.nv { position: fixed; z-index: 50; left: 0; right: 0; top: 2.8rem; pointer-events: none; transition: transform .6s var(--ease); }
+.nv.is-scrolled { transform: translateY(-1.2rem); }
+.nv-pill { pointer-events: auto; position: relative; margin: 0 auto; width: 104rem; height: 6.8rem; display: flex; align-items: center;
+  padding: 0 1.2rem 0 2.2rem; border-radius: 2rem; }
+.nv-pill::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--surface); opacity: .78; border: 1px solid var(--line);
+  box-shadow: 0 1rem 3rem -.8rem rgba(10, 15, 38, .08); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: -1; transition: opacity .4s; }
+.nv.is-scrolled .nv-pill::before { opacity: .9; }
+.nv-brand { display: flex; align-items: center; gap: .8rem; }
+.nv-word { font-weight: 800; font-size: 2.4rem; letter-spacing: -.03em; line-height: 1; color: var(--ink); }
+.nv-dot { width: .7rem; height: .7rem; border-radius: .15rem; background: var(--cell); align-self: flex-end; margin: 0 0 .35rem -.7rem; }
+.nv-links { display: flex; gap: 0; margin-left: 13.6rem; }
+.nv-links a { display: block; padding: 1rem 1.15rem; font-size: 1.5rem; font-weight: 500; color: var(--ink-2); transition: color .25s; position: relative; }
+.nv-links li:first-child a { padding-left: 0; }
+.nv-links a.is-on { font-weight: 700; color: var(--ink); }
+.nv-links a:hover { color: var(--ink); }
+.nv-links a::after { content: ''; position: absolute; left: 1.15rem; right: 1.15rem; bottom: .4rem; height: 2px; background: var(--cell); transform: scaleX(0); transform-origin: 0 50%; transition: transform .45s var(--ease); }
+.nv-links li:first-child a::after { left: 0; }
+.nv-links a:hover::after { transform: scaleX(1); }
+.nv-lang { margin-left: auto; margin-right: 2rem; font-size: 1.4rem; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
+.nv-lang [lang='ar'] { font-family: var(--f-ar); }
+.nv-cta { margin-left: 2rem; height: 4.4rem; padding: 0 2rem; font-size: 1.5rem; border-radius: 1.2rem; }
+
+@media (max-width: 1099.98px) {
+  .nv { top: 1.6rem; }
+  .nv-pill--m { width: 35.8rem; height: 6rem; padding: 0 .8rem 0 1.5rem; border-radius: 1.8rem; display: flex; }
+  .nv-pill--m::before { background: #ffffff; opacity: .8; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: none; }
+  [data-theme='dark'] .nv-pill--m::before { background: var(--surface); }
+  .nv-pill--m .nv-brand { gap: .6rem; }
+  .nv-pill--m .nv-word { font-size: 2.2rem; }
+  .nv-pill--m .nv-dot { width: .6rem; height: .6rem; margin: 0 0 .3rem -.6rem; border-radius: 0; }
+  .nv-pill--m .tt { margin-left: auto; margin-right: 1.6rem; }
+  .nv-burger { width: 4.4rem; height: 4.4rem; border-radius: 1.2rem; background: var(--ink); position: relative; flex: none; }
+  .nv-burger i { position: absolute; left: 1.3rem; width: 1.8rem; height: 2px; background: var(--field); transition: transform .45s var(--ease), opacity .3s; }
+  .nv-burger i:nth-child(1) { top: 1.5rem; } .nv-burger i:nth-child(2) { top: 2.1rem; } .nv-burger i:nth-child(3) { top: 2.7rem; }
+  .menu-open .nv-burger i:nth-child(1) { transform: translateY(.6rem) rotate(45deg); }
+  .menu-open .nv-burger i:nth-child(2) { opacity: 0; }
+  .menu-open .nv-burger i:nth-child(3) { transform: translateY(-.6rem) rotate(-45deg); }
+  .nv-menu { position: fixed; inset: 0; z-index: 45; background: var(--field); padding: 11rem 2.4rem 4rem; display: flex; flex-direction: column;
+    clip-path: inset(0 0 100% 0); transition: clip-path .7s var(--ease-io); }
+  .nv-menu.is-open { clip-path: inset(0 0 0 0); }
+  .nv-menu ul { display: flex; flex-direction: column; gap: .4rem; }
+  .nv-menu li a { display: block; padding: .8rem 0; font-weight: 800; font-size: 4rem; letter-spacing: -.04em; color: var(--ink); line-height: 1.1; }
+  .nv-menu-cta { margin-top: auto; height: 6rem; font-size: 1.7rem; }
+  .nv-menu-ar { margin-top: 2rem; text-align: center; font-family: var(--f-ar); font-weight: 700; font-size: 2.2rem; color: var(--btn); }
+}

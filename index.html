@@ -1,21 +1,83 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>RIZM — Digital Transformation</title>
-    <meta name="description" content="The all-in-one Saudi businesses solutions platform for smart, cost-effective, revenue-driving technology integrations. Software, Automation, and AI Agents." />
+    <title>RIZM | Digital transformation partner for Saudi businesses</title>
+    <meta name="description" content="The all in one Saudi businesses solutions platform for smart, cost effective, revenue driving technology integrations. Websites, applications, ERP, AI and automation, cybersecurity testing." />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#f5f3ee" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <meta property="og:title" content="RIZM — Digital Transformation" />
-    <meta property="og:description" content="The all-in-one Saudi businesses solutions platform for smart, cost-effective, revenue-driving technology integrations. Software, Automation, and AI Agents." />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;600;700&display=swap" rel="stylesheet" />
+    <meta property="og:title" content="RIZM | Digital transformation partner" />
+    <meta property="og:description" content="The all in one Saudi businesses solutions platform for smart, cost effective, revenue driving technology integrations." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      /* Before first paint (MOTION.md 1): theme, rem scale, motion classes, the once-per-session cube intro. */
+      (function () {
+        var d = document.documentElement;
+        try { var t = localStorage.getItem('rz-theme'); if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t); } catch (e) {}
+        /* 1rem = 10 design px: desktop frames are 1440 wide (>= 1100 px screens), mobile frames 390 (capped at 560). */
+        var mq = window.matchMedia('(min-width: 1100px)');
+        function scale() {
+          var w = d.clientWidth || window.innerWidth;
+          d.style.fontSize = (mq.matches ? w / 144 : Math.min(w, 560) / 39) + 'px';
+        }
+        scale();
+        var rt;
+        window.addEventListener('resize', function () { scale(); clearTimeout(rt); rt = setTimeout(function () { window.dispatchEvent(new Event('rz:scale')); }, 60); });
+        d.classList.add('js');
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        d.classList.add(reduce ? 'no-motion' : 'motion');
+        var seen = false; try { seen = sessionStorage.getItem('rz-intro') === '1'; } catch (e) {}
+        if (!reduce && !seen && !/[?&]nointro/.test(location.search)) d.classList.add('intro');
+        /* Safety: if the motion module never boots, nothing stays hidden and the loader goes away. */
+        setTimeout(function () { if (!window.__rzMotion) { d.classList.remove('motion', 'intro'); d.classList.add('no-motion'); } }, 4500);
+      })();
+    </script>
+    <style>
+      /* Cube intro loader: critical CSS, painted before the app bundle arrives. */
+      .ld { display: none; }
+      html.intro .ld { display: block; position: fixed; inset: 0; z-index: 9999; overflow: hidden; color: #0b1026; background: #f5f3ee; }
+      html[data-theme='dark'].intro .ld { color: #f5f3ee; background: #0b1026; }
+      html.intro body { overflow: hidden; }
+      .ld-grid { position: absolute; inset: -2px; opacity: .55;
+        background-image: linear-gradient(currentColor 1px, transparent 1px), linear-gradient(90deg, currentColor 1px, transparent 1px);
+        background-size: 8rem 8rem; background-position: center; mask-image: radial-gradient(closest-side, #000 0%, transparent 100%); -webkit-mask-image: radial-gradient(closest-side, #000 0%, transparent 100%); }
+      .ld-grid { color: rgba(11, 16, 38, .08); }
+      html[data-theme='dark'] .ld-grid { color: rgba(245, 243, 238, .07); }
+      .ld-glow { position: absolute; left: 50%; top: 46%; width: 70rem; height: 70rem; margin: -35rem 0 0 -35rem; border-radius: 50%;
+        background: radial-gradient(closest-side, rgba(139, 92, 246, .28), rgba(139, 92, 246, 0)); opacity: 0; }
+      .ld-scene { position: absolute; left: 50%; top: 44%; width: 0; height: 0; perspective: 140rem; }
+      .ld-stage { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+      .ld-c { position: absolute; transform-style: preserve-3d; }
+      .ld-f { position: absolute; left: 0; top: 0; width: 100%; height: 100%; backface-visibility: hidden; }
+      .ld-word { position: absolute; left: 50%; top: calc(44% + 21rem); transform: translateX(-50%); display: flex; align-items: baseline; gap: .2rem;
+        font: 800 4.4rem/1 Manrope, system-ui, sans-serif; letter-spacing: -.04em; }
+      .ld-word .ch { display: inline-block; opacity: 0; }
+      .ld-word .dot { width: 1rem; height: 1rem; background: #8b5cf6; display: inline-block; opacity: 0; }
+      .ld-meta { position: absolute; left: 50%; bottom: 6rem; transform: translateX(-50%); display: flex; gap: 2.4rem; align-items: center;
+        font: 500 1.2rem/1 'Geist Mono', ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; opacity: .6; white-space: nowrap; }
+      .ld-bar { width: 16rem; height: 2px; background: currentColor; opacity: .18; position: relative; }
+      .ld-bar i { position: absolute; inset: 0; background: #8b5cf6; transform-origin: 0 50%; transform: scaleX(0); opacity: 1; }
+      .ld-skip { position: absolute; right: 3rem; top: 3rem; font: 600 1.3rem/1 Manrope, sans-serif; color: inherit; background: none; border: 0; opacity: .5; cursor: pointer; padding: 1.2rem; }
+      .ld-flash { position: absolute; inset: 0; background: #8b5cf6; opacity: 0; pointer-events: none; }
+    </style>
   </head>
   <body>
+    <div class="ld" data-loader aria-hidden="true">
+      <div class="ld-grid"></div>
+      <div class="ld-glow"></div>
+      <div class="ld-scene"><div class="ld-stage"></div></div>
+      <div class="ld-word"><span class="ch">r</span><span class="ch">i</span><span class="ch">z</span><span class="ch">m</span><span class="dot"></span></div>
+      <div class="ld-meta"><span>Make your next move</span><span class="ld-bar"><i></i></span><span class="ld-pc">000</span></div>
+      <button class="ld-skip" type="button" tabindex="-1">Skip</button>
+      <div class="ld-flash"></div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

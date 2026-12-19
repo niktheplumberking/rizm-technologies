@@ -1,0 +1,69 @@
+/* S1 Hero. 1rem = 10 Figma px. Desktop 1366:438, mobile 1382:438. */
+.s1 { background: var(--field); overflow: clip; }
+.s1-d { height: 91rem; }            /* 1060 - the 150 logo band below */
+.s1-floor { left: 0; top: 64rem; width: 144rem; height: 42rem; }
+.s1-glow1 { left: 52rem; top: -26rem; width: 120rem; height: 120rem; background: radial-gradient(closest-side, rgba(158, 122, 250, .3), rgba(158, 122, 250, 0)); }
+.s1-glow2 { left: -30rem; top: 50rem; width: 90rem; height: 70rem; background: radial-gradient(closest-side, rgba(242, 217, 178, .35), rgba(242, 217, 178, 0)); }
+[data-theme='dark'] .s1-glow2 { background: radial-gradient(closest-side, rgba(158, 122, 250, .16), rgba(158, 122, 250, 0)); }
+
+/* cube stack: the wrapper is the cube frame (716, 49, 780 x 780); children are placed relative to it */
+.s1-cube { left: 71.6rem; top: 4.9rem; width: 78rem; height: 78rem; }
+.s1-cube-art { position: absolute; inset: 0; display: block; transform-style: preserve-3d; }
+.s1-ground { left: 1.4rem; top: 56.4rem; width: 76rem; height: 15rem; background: radial-gradient(closest-side, rgba(139, 92, 246, .38), rgba(139, 92, 246, 0)); }
+[data-theme='dark'] .s1-ground { background: radial-gradient(closest-side, rgba(139, 92, 246, .55), rgba(139, 92, 246, 0)); }
+.s1-contact { left: 18.4rem; top: 60.2rem; width: 42rem; height: 4.6rem; background: radial-gradient(closest-side, rgba(10, 15, 38, .28), rgba(10, 15, 38, 0)); }
+[data-theme='dark'] .s1-contact { background: radial-gradient(closest-side, rgba(10, 15, 38, .6), rgba(10, 15, 38, 0)); }
+/* reflection window: frame 716,679 780 x 260; the flipped cube's top edge is at 529 (frame 716,529) */
+.s1-refl { position: absolute; left: 0; top: 63rem; width: 78rem; height: 26rem; overflow: hidden; opacity: .55;
+  -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); }
+[data-theme='dark'] .s1-refl { opacity: .45; }
+.s1-refl-in { position: absolute; left: 0; top: -15rem; width: 78rem; height: 78rem; }
+
+.s1-copy { position: absolute; left: 0; top: 0; width: 80rem; height: 91rem; }
+.h1 { font-weight: 800; color: var(--ink); white-space: nowrap; }
+.h1 .hl { display: block; }
+.h1--d { position: absolute; left: 7.2rem; top: 20.6rem; font-size: 10.4rem; line-height: 10rem; letter-spacing: -.05em; }
+.s1-sub { position: absolute; left: 8rem; top: 54.2rem; width: 52rem; font-size: 2.1rem; line-height: 1.5; font-weight: 500; color: var(--ink-2); }
+.s1-ctas { position: absolute; left: 8rem; top: 70rem; display: flex; align-items: center; gap: 3.2rem; }
+.s1-btn { height: 6.9rem; padding: 0 3.2rem; font-size: 1.8rem; box-shadow: 0 1.4rem 3rem -.6rem rgba(110, 69, 214, .35); }
+.s1-wa { display: inline-flex; align-items: center; gap: 1rem; font-weight: 600; font-size: 1.7rem; color: var(--ink); min-height: 4.4rem; }
+.s1-wa i, .s1m-wa i { width: 1rem; height: 1rem; border-radius: 50%; background: var(--ok); flex: none; box-shadow: 0 0 0 0 rgba(31, 157, 92, .5); animation: s1-ping 2.4s var(--ease-io) infinite; }
+.s1-wa:hover { color: var(--accent-ink); }
+@keyframes s1-ping { 0% { box-shadow: 0 0 0 0 rgba(31, 157, 92, .45); } 70%, 100% { box-shadow: 0 0 0 .8rem rgba(31, 157, 92, 0); } }
+.s1-ar { position: absolute; left: 8rem; top: 81.3rem; font-family: var(--f-ar); font-weight: 700; font-size: 2.4rem; line-height: 1.4; color: var(--accent-ink); white-space: nowrap; }
+
+/* ---------- logo band (0, 910, 1440 x 150) + seam (0, 855, 56 high) ---------- */
+.s1-band { position: relative; background: var(--inverse); color: var(--on-inverse); }
+.s1-seam { position: absolute; left: 0; bottom: 100%; width: 100%; height: 5.6rem; margin-bottom: -.1rem; overflow: visible; }
+.s1-band-in { position: relative; height: 15rem; width: 144rem; margin: 0 auto; }
+.s1-band-label { position: absolute; left: 8rem; top: 6.6rem; font-size: 1.5rem; font-weight: 600; color: var(--inverse-muted); white-space: nowrap; }
+.s1-marquee { position: absolute; left: 30rem; right: 0; top: 4.2rem; height: 6.6rem; overflow: hidden; display: flex;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 4rem, #000 calc(100% - 8rem), transparent); mask-image: linear-gradient(90deg, transparent 0, #000 4rem, #000 calc(100% - 8rem), transparent); }
+.s1-track { display: flex; flex: none; gap: 5rem; padding-left: 2rem; padding-right: 3rem; will-change: transform; }
+.s1-track li { width: 13rem; height: 6.6rem; flex: none; }
+.s1-track img, .s1m-logos img { width: 100%; height: 100%; object-fit: contain; opacity: .9; }
+
+/* ---------------- mobile ---------------- */
+.s1-m { height: 87.5rem; }
+.s1m-glow { left: 6rem; top: 28rem; width: 50rem; height: 50rem; background: radial-gradient(closest-side, rgba(158, 122, 250, .3), rgba(158, 122, 250, 0)); }
+.h1--m { position: absolute; left: 2rem; top: 11.8rem; font-size: 4.6rem; line-height: 4.6rem; letter-spacing: -.04em; }
+.s1m-sub { position: absolute; left: 2rem; top: 29.4rem; width: 35rem; font-size: 1.7rem; line-height: 1.55; font-weight: 500; color: var(--ink-2); }
+.s1m-cube { left: 3.5rem; top: 36.2rem; width: 32rem; height: 32rem; }
+.s1m-cube-art { position: absolute; inset: 0; display: block; }
+.s1m-ground { left: 0; top: 23rem; width: 32rem; height: 6.4rem; background: radial-gradient(closest-side, rgba(139, 92, 246, .38), rgba(139, 92, 246, 0)); }
+[data-theme='dark'] .s1m-ground { background: radial-gradient(closest-side, rgba(139, 92, 246, .55), rgba(139, 92, 246, 0)); }
+.s1m-contact { left: 7rem; top: 24.6rem; width: 18rem; height: 2.2rem; background: radial-gradient(closest-side, rgba(10, 15, 38, .28), rgba(10, 15, 38, 0)); }
+[data-theme='dark'] .s1m-contact { background: radial-gradient(closest-side, rgba(10, 15, 38, .6), rgba(10, 15, 38, 0)); }
+.s1m-refl { position: absolute; left: 0; top: 25.9rem; width: 32rem; height: 8rem; overflow: hidden; opacity: .5;
+  -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); }
+.s1m-refl-in { position: absolute; left: 0; top: -6.1rem; width: 32rem; height: 32rem; }
+.s1m-btn { position: absolute; left: 2rem; top: 67.2rem; width: 35rem; height: 5.8rem; font-size: 1.7rem; box-shadow: 0 1.2rem 2.6rem -.6rem rgba(110, 69, 214, .35); }
+.s1m-wa { position: absolute; left: 0; right: 0; top: 73.4rem; display: flex; justify-content: center; align-items: center; gap: .9rem; height: 4.4rem; font-weight: 700; font-size: 1.6rem; color: var(--ink); }
+.s1m-ar { position: absolute; left: 0; right: 0; top: 79.3rem; text-align: center; font-family: var(--f-ar); font-weight: 700; font-size: 2.2rem; color: var(--btn); }
+@media (max-width: 1099.98px) {
+  .s1-seam--m { height: 2.8rem; }
+  .s1-band-in { width: 39rem; height: 20rem; }
+  .s1-band-label { left: 0; right: 0; top: 2.2rem; text-align: center; font-size: 1.3rem; font-weight: 500; }
+  .s1m-logos { position: absolute; left: 3rem; top: 5.8rem; width: 33rem; display: grid; grid-template-columns: repeat(3, 9rem); column-gap: 3rem; row-gap: 1.4rem; }
+  .s1m-logos li { height: 4.8rem; }
+}

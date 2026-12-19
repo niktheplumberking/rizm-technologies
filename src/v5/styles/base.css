@@ -1,0 +1,128 @@
+/* RIZM v5 base. Read src/v5/BUILD-RULES.md before editing.
+   SCALE: 1rem = 10 design px. Desktop (>= 1100 px screens) = the 1440 Figma frames; mobile (< 1100) = the 390 frames,
+   capped at 560 px wide and centred. So a Figma value of 104px is 10.4rem. The rem size is set in index.html. */
+@import '@fontsource-variable/manrope';
+@import '@fontsource/geist-mono/500.css';
+
+/* ---------- tokens: Figma variable collection "RIZM v4" (Light 1336:0 / Dark 1336:1) ---------- */
+:root, [data-theme='light'] {
+  --field: #f5f3ee; --field-2: #ece8df; --surface: #ffffff; --ink: #0b1026; --ink-2: #3b4060; --muted: #6e6a80;
+  --line: #ddd7ca; --grid: #e6e1d5; --cell: #8b5cf6; --accent-ink: #6d45d6; --btn: #6d45d6; --on-btn: #ffffff;
+  --inverse: #0b1026; --on-inverse: #f5f3ee; --inverse-2: #141b42; --inverse-muted: #8c90ae; --inverse-line: #262e57;
+  --copper: #a87c2e; --copper-tint: #f1e7d3; --ok: #1f9d5c; --paper: #ffffff; --logo: #0b1026; --device: #0b1026;
+  --copper-btn: #8a6420; --on-copper: #ffffff;
+  --shadow-soft: 0 10px 30px -8px rgba(10, 15, 38, .08);
+  color-scheme: light;
+}
+[data-theme='dark'] {
+  --field: #0b1026; --field-2: #10163a; --surface: #141b42; --ink: #f5f3ee; --ink-2: #bfc2d8; --muted: #8c90ae;
+  --line: #262e57; --grid: #161d45; --cell: #8b5cf6; --accent-ink: #b79bff; --btn: #8b5cf6; --on-btn: #ffffff;
+  --inverse: #f5f3ee; --on-inverse: #0b1026; --inverse-2: #e4e0d6; --inverse-muted: #6e6a80; --inverse-line: #cfc9bb;
+  --copper: #dca550; --copper-tint: #1b1a2e; --ok: #6fdca0; --paper: #ffffff; --logo: #141b42; --device: #2a3160;
+  --copper-btn: #dca550; --on-copper: #0b1026;
+  --shadow-soft: 0 10px 30px -8px rgba(0, 0, 0, .35);
+  color-scheme: dark;
+}
+
+:root {
+  --f-sans: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-ar: 'IBM Plex Sans Arabic', 'Noto Sans Arabic', 'Manrope Variable', sans-serif;
+  --f-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', monospace;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --ease-io: cubic-bezier(.65, 0, .35, 1);
+}
+
+/* ---------- reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--field); color: var(--ink); font-family: var(--f-sans); font-size: 1.6rem; line-height: 1.5;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: clip; }
+img, svg, video { display: block; max-width: none; }
+h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--cell); outline-offset: 3px; border-radius: 4px; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[lang='ar'], .ar { font-family: var(--f-ar); }
+::selection { background: rgba(139, 92, 246, .28); }
+
+/* ---------- page + sections ---------- */
+.rz { position: relative; background: var(--field); color: var(--ink); transition: background-color .5s var(--ease-io), color .5s var(--ease-io); }
+.sec { position: relative; width: 100%; background: var(--field); color: var(--ink); isolation: isolate; }
+/* Desktop canvas: 144rem wide = the 1440 frame, so Figma x/y map 1:1 to rem/10. */
+/* Breakpoint switch: only ever HIDES, so each element keeps its own display. */
+@media (min-width: 1100px) { .m-only { display: none !important; } }
+@media (max-width: 1099.98px) { .d-only { display: none !important; } }
+.canvas { position: relative; width: 144rem; margin: 0 auto; }
+.mcol { position: relative; width: 39rem; margin: 0 auto; }
+.abs { position: absolute; }
+.deco { position: absolute; pointer-events: none; user-select: none; }
+.deco img, img.deco { width: 100%; height: 100%; }
+.th-l { } .th-d { display: none !important; }
+[data-theme='dark'] .th-l { display: none !important; }
+[data-theme='dark'] .th-d { display: block !important; }
+[data-theme='dark'] [data-theme='light'] .th-l { display: block !important; }
+[data-theme='dark'] [data-theme='light'] .th-d { display: none !important; }
+
+/* ---------- type ---------- */
+.ink-2 { color: var(--ink-2); }
+.muted { color: var(--muted); }
+.accent { color: var(--accent-ink); }
+.grad { background: linear-gradient(90deg, #6d45d6, #a681ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+[data-theme='dark'] .grad { background-image: linear-gradient(90deg, #a681ff, #d2c2ff); }
+.nowrap { white-space: nowrap; }
+.mono { font-family: var(--f-mono); }
+
+/* ---------- buttons ---------- */
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 1.2rem; white-space: nowrap;
+  font-weight: 700; color: var(--on-btn); background: var(--btn); border-radius: 1.4rem; overflow: hidden; isolation: isolate;
+  transition: transform .45s var(--ease), box-shadow .45s var(--ease), background-color .3s; }
+.btn::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.22) 50%, transparent 70%);
+  transform: translateX(-120%); transition: transform .9s var(--ease); }
+.btn:hover::after { transform: translateX(120%); }
+.btn .arr { transition: transform .45s var(--ease); display: inline-block; }
+.btn:hover .arr { transform: translateX(.4rem); }
+.btn:active { transform: translateY(1px) scale(.99); }
+
+/* ---------- motion pre-states (MOTION.md). Only under html.motion; .m-built releases each element when motion.ts builds it;
+   the 4.5 s safety in index.html removes .motion if the module never runs. ---------- */
+html.motion [data-m-section] [data-t]:not(.m-built):not([data-fx="frame"]):not([data-fx="nudge"]) { opacity: 0; }
+html.motion.intro [data-m-section][data-m-hero] [data-t]:not(.m-built) { opacity: 1; }
+html.motion.intro [data-intro="nav"] { opacity: 1; }
+.m-line { display: block; overflow: clip; overflow-clip-margin: .14em; padding-bottom: .06em; margin-bottom: -.06em; }
+.m-line > span { display: inline-block; will-change: transform; }
+.m-l { padding-bottom: .04em; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.ld-flash { clip-path: inset(0% 0% 0% 0%); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+
+/* ---------- theme switch ---------- */
+.tt { position: relative; width: 6.4rem; height: 3.2rem; border-radius: 1rem; background: var(--field-2); flex: none; }
+.tt--s { width: 5.6rem; height: 3rem; border-radius: .9rem; }
+.tt-cell { position: absolute; left: .3rem; top: .3rem; width: calc(50% - .4rem); height: calc(100% - .6rem); border-radius: .8rem; background: var(--ink);
+  transition: transform .55s var(--ease); }
+[data-theme='dark'] .tt-cell { transform: translateX(calc(100% + .2rem)); }
+.tt svg { position: absolute; top: 50%; width: 1rem; height: 1rem; margin-top: -.5rem; transition: fill .4s; }
+.tt-sun { left: calc(25% - .5rem + .1rem); fill: var(--field); }
+.tt-moon { right: calc(25% - .5rem + .1rem); fill: var(--muted); }
+[data-theme='dark'] .tt-sun { fill: var(--muted); }
+[data-theme='dark'] .tt-moon { fill: var(--field); }
+/* colours cross-fade only while the switch is flipped (never on load) */
+html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after { transition: background-color .5s var(--ease-io), color .5s var(--ease-io), border-color .5s var(--ease-io), fill .5s var(--ease-io), stroke .5s var(--ease-io) !important; }
+
+/* ---------- RIZM cube art (feathered), mini cubes ---------- */
+.cube-art { position: absolute; inset: 0; display: block;
+  -webkit-mask-image: radial-gradient(closest-side, #000 var(--solid, 72%), transparent 100%); mask-image: radial-gradient(closest-side, #000 var(--solid, 72%), transparent 100%); }
+.cube-art img { position: absolute; width: auto; height: auto; inset: 0; object-fit: cover; mix-blend-mode: multiply; }
+.cube-art img.th-l { width: 100%; height: 100%; }
+.cube-art img.th-d { width: 100%; height: 100%; mix-blend-mode: normal; }
+.cube-art.is-flip img { transform: scaleY(-1); }
+.mini { display: block; }
+.mini-in { position: absolute; inset: 0; display: block; }
+.glow { position: absolute; border-radius: 50%; pointer-events: none; }
