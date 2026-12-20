@@ -16,6 +16,7 @@ export type Theme = 'light' | 'dark';
 type Tile = { cx: number; cy: number; s: number; start: number; dx: number; dy: number; spin: number; violet: boolean };
 
 const DUR = 1250; // ms, whole transition
+const MINI_OUT = 180; // ms, mini cubes fade out before the snapshot (mini-cube.css .16s)
 const SPREAD = 0.56; // share of DUR over which the wave's starts are spread
 const LIFE = 1 - SPREAD; // share of DUR one cube takes to grow from nothing to its full cell
 const MAX_TILES = 400;
@@ -187,10 +188,14 @@ export function runThemeTransition(next: Theme, apply: () => void, from?: Elemen
   const { cv, ctx } = makeCanvas(w, h);
   const lenis = window.__rzLenis;
   lenis?.stop();
-  const done = () => { cv.remove(); html.classList.remove('rz-tt-run'); lenis?.start(); running = false; };
+  const done = () => { cv.remove(); html.classList.remove('rz-tt-run', 'rz-mini-off'); lenis?.start(); running = false; };
 
   const doc = document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void>; finished: Promise<void> } };
   if (typeof doc.startViewTransition === 'function') {
+    // The view transition shows a frozen picture of the old and new page; the CSS-3D mini cubes must not be in it.
+    // Fade them out first (MINI_OUT), snapshot, and fade them back in on the live page when the wave is done.
+    html.classList.add('rz-mini-off');
+    return new Promise<void>((res) => window.setTimeout(res, MINI_OUT)).then(() => {
     html.classList.add('rz-tt-run');
     let vt: { ready: Promise<void>; finished: Promise<void> };
     try {
@@ -211,6 +216,7 @@ export function runThemeTransition(next: Theme, apply: () => void, from?: Elemen
       tick();
     }).catch(() => { /* transition skipped (e.g. tab hidden): the theme is already applied */ });
     return vt.finished.catch(() => undefined).then(done);
+    });
   }
 
   // Fallback: cubes in the new field colour cover the page, the theme flips under the full cover, the cover dissolves.

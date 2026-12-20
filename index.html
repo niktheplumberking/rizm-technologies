@@ -46,7 +46,7 @@
         try { var gl = document.createElement('canvas'); if (gl.getContext('webgl2') || gl.getContext('webgl')) d.classList.add('c3d-ok'); } catch (e) {}
         /* Language switch in progress (lang-transition.ts): hold a plain cover until the cube wave reveals the page. */
         var lt = null; try { lt = sessionStorage.getItem('rz-lt'); } catch (e) {}
-        if (lt && !reduce) { d.classList.add('rz-lt-hold'); setTimeout(function () { d.classList.remove('rz-lt-hold'); }, 6000); }
+        if (lt && !reduce) { d.classList.add('rz-lt-hold', 'rz-mini-off'); setTimeout(function () { d.classList.remove('rz-lt-hold', 'rz-mini-off'); }, 6000); }
         /* Safety: if the motion module never boots, nothing stays hidden and the loader goes away. */
         setTimeout(function () { if (!window.__rzMotion) { d.classList.remove('motion', 'intro'); d.classList.add('no-motion'); } }, 4500);
       })();

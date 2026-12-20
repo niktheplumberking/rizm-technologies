@@ -87,8 +87,8 @@ export function revealLang() {
   const html = document.documentElement;
   const s = saved();
   try { sessionStorage.removeItem(KEY); } catch (e) { /* ignore */ }
-  if (!html.classList.contains('rz-lt-hold')) return;
-  if (!s || reduced()) { html.classList.remove('rz-lt-hold'); return; }
+  if (!html.classList.contains('rz-lt-hold')) { html.classList.remove('rz-mini-off'); return; }
+  if (!s || reduced()) { html.classList.remove('rz-lt-hold', 'rz-mini-off'); return; }
   const heroVisible = (() => { const h = document.getElementById('top'); return !!h && h.getBoundingClientRect().bottom > 0; })();
   const cubeReady = new Promise<void>((res) => {
     if (!heroVisible || !html.classList.contains('c3d-ok') || html.classList.contains('c3d')) { res(); return; }
@@ -113,7 +113,7 @@ export function revealLang() {
       const frame = (now: number) => {
         const u = Math.min(1, (now - t0) / DUR);
         drawCubes(ctx, tiles, u, th, true, true);
-        if (u < 1) requestAnimationFrame(frame); else { cv.remove(); window.__rzLenis?.start(); }
+        if (u < 1) requestAnimationFrame(frame); else { cv.remove(); html.classList.remove('rz-mini-off'); window.__rzLenis?.start(); }
       };
       requestAnimationFrame(frame);
     }));

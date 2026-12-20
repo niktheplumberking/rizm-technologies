@@ -36,7 +36,11 @@
   --mc-glow: rgba(124, 77, 255, .32);
 }
 
-.mini-flee { position: absolute; inset: 0; display: block; will-change: translate, rotate; }
+.mini-flee { position: absolute; inset: 0; display: block; will-change: translate, rotate; transition: opacity .5s cubic-bezier(.65, 0, .35, 1); }
+/* Theme / language switch: the CSS-3D minis are faded out before the page is snapshotted and faded back in only once the
+ * live page is showing again, so a frozen or flattened snapshot of them is never on screen (Nick 20 Dec: only the real
+ * small cube, never a stand-in picture). Set by theme-transition.ts, lang-transition.ts and the index.html pre-paint. */
+html.rz-mini-off .mini-flee { opacity: 0; transition-duration: .16s; }
 .mini-in { perspective: calc(var(--mc-s) * 9); }
 
 .mc {
