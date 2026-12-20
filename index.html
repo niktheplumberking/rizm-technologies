@@ -42,6 +42,11 @@
         d.classList.add(reduce ? 'no-motion' : 'motion');
         var seen = false; try { seen = sessionStorage.getItem('rz-intro') === '1'; } catch (e) {}
         if (!reduce && !seen && !/[?&]nointro/.test(location.search)) d.classList.add('intro');
+        /* WebGL present: the live three.js cube is the only hero cube; the still picture never shows (Nick 20 Dec). */
+        try { var gl = document.createElement('canvas'); if (gl.getContext('webgl2') || gl.getContext('webgl')) d.classList.add('c3d-ok'); } catch (e) {}
+        /* Language switch in progress (lang-transition.ts): hold a plain cover until the cube wave reveals the page. */
+        var lt = null; try { lt = sessionStorage.getItem('rz-lt'); } catch (e) {}
+        if (lt && !reduce) { d.classList.add('rz-lt-hold'); setTimeout(function () { d.classList.remove('rz-lt-hold'); }, 6000); }
         /* Safety: if the motion module never boots, nothing stays hidden and the loader goes away. */
         setTimeout(function () { if (!window.__rzMotion) { d.classList.remove('motion', 'intro'); d.classList.add('no-motion'); } }, 4500);
       })();
@@ -65,6 +70,9 @@
       #top .s1-copy, #top .h1--m, #top .s1m-sub, #top .s1m-btn, #top .s1m-wa, #top .s1m-ar { z-index: 2; }
       html.c3d .s1-cube-art, html.c3d .s1-refl, html.c3d .s1m-cube-art, html.c3d .s1m-refl { opacity: 0; transition: opacity .8s ease; }
       html.c3d-hot, html.c3d-hot * { cursor: pointer; }
+      html.c3d-ok .s1-cube-art, html.c3d-ok .s1-refl, html.c3d-ok .s1m-cube-art, html.c3d-ok .s1m-refl { opacity: 0; }
+      html.rz-lt-hold::after { content: ''; position: fixed; inset: 0; z-index: 2147482000; background: #f5f3ee; }
+      html[data-theme='dark'].rz-lt-hold::after { background: #0b1026; }
       .ld-word { position: absolute; left: 50%; top: calc(44% + 21rem); transform: translateX(-50%); display: flex; align-items: baseline; gap: .2rem;
         font: 800 4.4rem/1 Manrope, system-ui, sans-serif; letter-spacing: -.04em; }
       .ld-word .ch { display: inline-block; opacity: 0; }

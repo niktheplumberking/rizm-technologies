@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Nav } from './ui/Nav';
 import { initMotion } from './motion/motion';
+import { armLangSwitch, restoreLangPlace, revealLang } from './motion/lang-transition';
 import { t } from './i18n/lang';
 import { applyHead } from './i18n/head';
 import './styles/base.css';
@@ -19,7 +20,9 @@ applyHead();
 export default function Home() {
   useEffect(() => {
     // After the first commit every section is in the DOM, so the motion module can plan them.
-    requestAnimationFrame(() => initMotion());
+    // A language switch lands the reader on the same spot, then the cube wave opens the page (lang-transition.ts).
+    requestAnimationFrame(() => { restoreLangPlace(); initMotion(); revealLang(); });
+    armLangSwitch();
   }, []);
   return (
     <div className="rz">

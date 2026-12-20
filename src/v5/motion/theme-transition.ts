@@ -12,7 +12,7 @@
 // full cover and the cover dissolves. Reduced motion: the theme switches instantly.
 import './theme-transition.css';
 
-type Theme = 'light' | 'dark';
+export type Theme = 'light' | 'dark';
 type Tile = { cx: number; cy: number; s: number; start: number; dx: number; dy: number; spin: number; violet: boolean };
 
 const DUR = 1250; // ms, whole transition
@@ -37,7 +37,7 @@ function rnd(i: number, j: number, k = 0) {
   return x - Math.floor(x);
 }
 
-function buildTiles(w: number, h: number, ox: number, oy: number): Tile[] {
+export function buildTiles(w: number, h: number, ox: number, oy: number): Tile[] {
   // Cell size: ~1/20 of the long side, at least 44 px, and never more than MAX_TILES cells.
   let size = Math.max(44, Math.round(Math.max(w, h) / 20));
   while (Math.ceil(w / size) * Math.ceil(h / size) > MAX_TILES) size += 4;
@@ -118,10 +118,10 @@ function poly(ctx: CanvasRenderingContext2D, pts: number[][]) {
 }
 
 /** Draws every cube in flight. cover = fallback mode: the front faces are filled too (no live page under them). */
-function drawCubes(ctx: CanvasRenderingContext2D, tiles: Tile[], u: number, next: Theme, cover: boolean) {
+export function drawCubes(ctx: CanvasRenderingContext2D, tiles: Tile[], u: number, next: Theme, cover: boolean, rev = false) {
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height); ctx.restore();
   for (const t of tiles) {
-    const q = local(t, u);
+    const q = rev ? 1 - local(t, u) : local(t, u);
     if (q <= 0 || (q >= 1 && !cover)) continue;
     const life = Math.sin(Math.PI * q); // 0 at birth and when settled: the glass body comes and goes smoothly
     const front = corners(t, q);
@@ -157,7 +157,7 @@ function drawCubes(ctx: CanvasRenderingContext2D, tiles: Tile[], u: number, next
   ctx.globalCompositeOperation = 'source-over';
 }
 
-function makeCanvas(w: number, h: number) {
+export function makeCanvas(w: number, h: number) {
   const cv = document.createElement('canvas');
   const dpr = Math.min(2, window.devicePixelRatio || 1);
   cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);

@@ -17,13 +17,16 @@ const HERO_EULER = { x: 0.45, y: -0.65, z: 0.15 }; // same as cube3d.ts (kept he
 let cubeP: Promise<RizmCube | null> | null = null;
 /** Loads three.js + builds the cube once. Resolves null when WebGL is not available. */
 export function loadCube(): Promise<RizmCube | null> {
-  return cubeP ?? (cubeP = import('./cube3d').then((m) => m.getCube()).catch(() => null));
+  return cubeP ?? (cubeP = import('./cube3d').then((m) => m.getCube()).catch(() => null).then((c) => {
+    if (!c) document.documentElement.classList.remove('c3d-ok'); // no WebGL after all: the still art is the fallback
+    return c;
+  }));
 }
 
 /** Plain visit (no intro): the live cube fades in over the hero's still art once three.js is ready. */
 export function heroCubeOnly() {
   const go = () => loadCube().then((c) => c?.enterHero(true));
-  if ('requestIdleCallback' in window) (window as any).requestIdleCallback(go, { timeout: 1200 }); else setTimeout(go, 300);
+  setTimeout(go, 0); // straight away: there is no picture standing in for the cube any more
 }
 
 export function runCubeLoader(onHandoff: () => void, onLift: () => void, animate: boolean) {
