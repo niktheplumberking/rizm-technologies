@@ -1,26 +1,23 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { CONTACT_HREF } from '../site';
 import { MiniCube } from '../ui/Cube';
+import { t, isAr } from '../i18n/lang';
 import './s6-ai.css';
 
 /** S6 AI. Figma: desktop 1373:495 (1440 x 1300), mobile 1383:498 (390 x 1679); dark 1381:704 / 1386:593.
  *  The node map's connections draw with the scroll (data-scrub-draw), the nodes pop in as they arrive, and once the map
  *  is in view a slow pulse carries a message in on the WhatsApp line and the report out on the dashed line. */
-const BODY = 'AI assistants and automations built around how your team already works. Customers get answers faster. Your people stop copying data between tools.';
-const ROWS = [
-  { t: 'Assistants in Arabic and English', d: 'On WhatsApp and your website, trained on your own services and policies.' },
-  { t: 'Workflows that connect your tools', d: 'Orders, bookings and leads move between your systems without manual entry.' },
-  { t: 'Reports that build themselves', d: 'Daily and weekly summaries, sent to the people who need them.' },
-];
+const BODY = t.s6.body;
+const ROWS = t.s6.rows.map((r) => ({ t: r.title, d: r.body }));
 /** Node cards: kind, name, position inside the node map (desktop 760 x 800, fit pass; Figma frame 760 x 1100) / mobile column. */
 const NODES = [
-  { k: 'CHANNEL', n: 'WhatsApp', d: [160, 80], m: [20, 828], live: true },
-  { k: 'CHANNEL', n: 'Website chat', d: [500, 40], m: [230, 828] },
-  { k: 'SYSTEM', n: 'CRM', d: [560, 210], m: [20, 1078] },
-  { k: 'SYSTEM', n: 'Email', d: [0, 390], m: [230, 1078] },
-  { k: 'SYSTEM', n: 'ERP', d: [30, 600], m: [20, 1168] },
-  { k: 'OUTPUT', n: 'Daily report', d: [230, 720], m: [230, 1168] },
-];
+  { d: [160, 80], m: [20, 828], live: true },
+  { d: [500, 40], m: [230, 828] },
+  { d: [560, 210], m: [20, 1078] },
+  { d: [0, 390], m: [230, 1078] },
+  { d: [30, 600], m: [20, 1168] },
+  { d: [230, 720], m: [230, 1168] },
+].map((n, i) => ({ ...n, k: t.s6.nodes[i][0], n: t.s6.nodes[i][1] }));
 /** Desktop fit pass (20 Dec): the map is 800 tall instead of Figma's 1100 (hub 300 -> 250, nodes pulled in, phone 85 %
  *  beside the hub), so the whole map and the left column fit one laptop screen. Connections run centre to centre. */
 const HUB = [390, 360];
@@ -40,19 +37,9 @@ const BEAMS: BeamDef[] = [
 const pos = ([x, y]: number[]) => ({ left: `${x / 10}rem`, top: `${y / 10}rem` });
 
 /** Sample conversation (Figma text, word for word; line breaks as in Figma). */
-const CHAT = [
-  { me: true, lines: ['أبغى أعرف وين طلبي رقم', '1043'] },
-  { me: false, lines: ['طلبك خرج للتوصيل،', 'ويوصلك بكرة قبل الساعة 5', 'مساءً.'] },
-  { me: true, lines: ['تمام، أقدر أغيّر العنوان؟'] },
-  { me: false, lines: ['أكيد. أرسل لي العنوان الجديد', 'وأحدّثه لك الحين.'] },
-];
-const CHAT_M = [
-  { me: true, lines: ['أبغى أعرف وين طلبي رقم 1043'] },
-  { me: false, lines: ['طلبك خرج للتوصيل، ويوصلك بكرة قبل الساعة', '5 مساءً.'] },
-  { me: true, lines: ['تمام، أقدر أغيّر العنوان؟'] },
-  { me: false, lines: ['أكيد. أرسل لي العنوان الجديد وأحدّثه لك الحين.'] },
-];
-const br = (lines: string[]) => lines.map((l, i) => <React.Fragment key={i}>{i ? <br /> : null}{l}</React.Fragment>);
+const CHAT = t.s6.chatDesktop.map((lines, i) => ({ me: i % 2 === 0, lines }));
+const CHAT_M = t.s6.chatMobile.map((lines, i) => ({ me: i % 2 === 0, lines }));
+const br = (lines: readonly string[]) => lines.map((l, i) => <React.Fragment key={i}>{i ? <br /> : null}{l}</React.Fragment>);
 
 /** True once the element is well inside the viewport (pulses only run when the drawn map is on screen). */
 function useInView<T extends Element>(margin: string) {
@@ -140,12 +127,12 @@ export function S6Ai() {
       {/* ---------------- desktop ---------------- */}
       <div className="canvas s6-d d-only">
         <h2 id="s6-h" className="s6-h" data-t="2">
-          <span className="hl">Less repetition.</span>
-          <span className="hl s6-h-2">More progress.</span>
+          <span className="hl">{t.s6.heading[0]}</span>
+          <span className="hl s6-h-2">{t.s6.heading[1]}</span>
         </h2>
         <p className="s6-body" data-t="3">{BODY}</p>
         <Rows />
-        <a className="btn s6-btn" href={CONTACT_HREF} data-t="3" data-magnetic>Explore AI solutions <span className="arr">→</span></a>
+        <a className="btn s6-btn" href={CONTACT_HREF} data-t="3" data-magnetic>{t.s6.cta} <span className="arr">{isAr ? '←' : '→'}</span></a>
 
         <div className={`s6-map${dOn ? ' is-on' : ''}`} ref={dRef}>
           <span className="glow s6-glow" data-depth="24" />
@@ -165,21 +152,21 @@ export function S6Ai() {
           ))}
           <div className="s6-hub" data-t="5" data-g="1">
             <span className="s6-hub-w">rizm</span><i className="s6-hub-dot" aria-hidden="true" />
-            <span className="s6-hub-k">AI AGENT</span>
-            <span className="s6-hub-t">Answers · Routes · Logs</span>
+            <span className="s6-hub-k">{t.s6.hub.kind}</span>
+            <span className="s6-hub-t">{t.s6.hub.tasks}</span>
           </div>
           <div className="s6-phone" data-t="4">
             <div className="s6-phone-in">
             <div className="s6-screen">
               <span className="s6-pbar" />
               <span className="s6-av" aria-hidden="true">r</span>
-              <span className="s6-pname">RIZM Assistant</span>
-              <span className="s6-pon">online</span>
-              <span className="s6-ptag">SAMPLE CONVERSATION</span>
+              <span className="s6-pname">{t.s6.phone.name}</span>
+              <span className="s6-pon">{t.s6.phone.status}</span>
+              <span className="s6-ptag">{t.s6.phone.tag}</span>
               {CHAT.map((b, i) => (
                 <p key={i} className={`s6-bub s6-bub${i + 1}${b.me ? ' is-me' : ''}`} lang="ar" dir="rtl">{br(b.lines)}</p>
               ))}
-              <span className="s6-input" aria-hidden="true"><span lang="ar" dir="rtl">اكتب رسالتك…</span><i /></span>
+              <span className="s6-input" aria-hidden="true"><span lang="ar" dir="rtl">{t.s6.phone.input}</span><i /></span>
             </div>
             </div>
           </div>
@@ -191,12 +178,12 @@ export function S6Ai() {
       {/* ---------------- mobile ---------------- */}
       <div className="mcol s6-m m-only">
         <h2 className="s6m-h" data-t="2">
-          <span className="hl">Less repetition.</span>
-          <span className="hl s6-h-2">More progress.</span>
+          <span className="hl">{t.s6.heading[0]}</span>
+          <span className="hl s6-h-2">{t.s6.heading[1]}</span>
         </h2>
         <p className="s6m-body" data-t="3">{BODY}</p>
         <Rows m />
-        <a className="btn s6m-btn" href={CONTACT_HREF} data-t="3">Explore AI solutions <span className="arr">→</span></a>
+        <a className="btn s6m-btn" href={CONTACT_HREF} data-t="3">{t.s6.cta} <span className="arr">{isAr ? '←' : '→'}</span></a>
 
         <div className={`s6m-map${mOn ? ' is-on' : ''}`} ref={mRef}>
           <svg className="s6m-lines" viewBox="0 800 390 420" aria-hidden="true">
@@ -216,14 +203,14 @@ export function S6Ai() {
           ))}
           <div className="s6m-hub" data-t="5" data-g="1">
             <span className="s6-hub-w">rizm</span>
-            <span className="s6-hub-k">AI AGENT</span>
-            <span className="s6-hub-t">Answers · Routes · Logs</span>
+            <span className="s6-hub-k">{t.s6.hub.kind}</span>
+            <span className="s6-hub-t">{t.s6.hub.tasks}</span>
           </div>
         </div>
         <div className="s6m-chat" data-t="4">
-          <span className="s6m-cname">RIZM Assistant</span>
-          <span className="s6m-con">online</span>
-          <span className="s6m-ctag">SAMPLE CONVERSATION</span>
+          <span className="s6m-cname">{t.s6.phone.name}</span>
+          <span className="s6m-con">{t.s6.phone.status}</span>
+          <span className="s6m-ctag">{t.s6.phone.tag}</span>
           {CHAT_M.map((b, i) => (
             <p key={i} className={`s6m-bub s6m-bub${i + 1}${b.me ? ' is-me' : ''}`} lang="ar" dir="rtl">{br(b.lines)}</p>
           ))}

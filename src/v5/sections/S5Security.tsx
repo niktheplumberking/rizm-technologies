@@ -2,21 +2,16 @@ import React, { useEffect, useRef, useState } from 'react';
 import { CONTACT_HREF } from '../site';
 import { BlockButton } from '../ui/BlockButton';
 import { MiniCube } from '../ui/Cube';
+import { t, isAr } from '../i18n/lang';
 import './s5-security.css';
 
 /** S5 Security. Figma: desktop 1373:437 (1440 x 1641), mobile 1383:451 (390 x 1269); dark 1381:646 / 1386:546.
  *  The scan console is labelled ILLUSTRATIVE in Figma; its lines are the exact Figma lines, typed in one after another
  *  when the console enters the screen. */
-const BODY = 'We test your website, application, or ERP for weak permissions, vulnerable APIs, and exposed data. Then help your team review fixes and verify the results.';
-const CHIPS = ['Permissions', 'APIs', 'Authentication', 'Account isolation'];
-const NOTE = 'Assessments start with written authorization, agreed targets, and testing limits. A test report is not a certification.';
-const STEPS = [
-  { en: 'Map', ar: 'نرسم' },
-  { en: 'Test', ar: 'نفحص' },
-  { en: 'Explain', ar: 'نوضّح' },
-  { en: 'Fix', ar: 'نعالج' },
-  { en: 'Retest', ar: 'نعيد الفحص' },
-];
+const BODY = t.s5.body;
+const CHIPS = t.s5.chips;
+const NOTE = t.s5.note;
+const STEPS = t.s5.steps;
 /** tone: c = command (white, typed), a = arrow (violet), o = output (white 60 %), w = warning, w2 = warning 80 %, ok = green */
 type Line = { t: string; tone: 'c' | 'a' | 'o' | 'w' | 'w2' | 'ok'; y: number };
 const LINES_D: Line[] = [
@@ -60,6 +55,9 @@ function schedule(lines: Line[]) {
   });
   return { out, end: t };
 }
+// Terminal output: the same in both languages, read from the dictionary by index (positions and tones stay here).
+LINES_D.forEach((l, i) => { l.t = t.s5.linesDesktop[i]; });
+LINES_M.forEach((l, i) => { l.t = t.s5.linesMobile[i]; });
 const SCH_D = schedule(LINES_D);
 const SCH_M = schedule(LINES_M);
 const firstWarn = (lines: Line[]) => lines.findIndex((l) => l.tone === 'w');
@@ -98,8 +96,8 @@ function ConsoleLines({ lines, sch, cls, ky = 1 }: { lines: Line[]; sch: ReturnT
 function Heading({ m }: { m?: boolean }) {
   return (
     <h2 id={m ? undefined : 's5-h'} className={m ? 's5m-h' : 's5-h'} data-t="2">
-      <span className="hl s5-h1">Built it with AI?</span>
-      <span className="hl s5-h2">Find the gaps before they expose your data.</span>
+      <span className="hl s5-h1">{t.s5.heading[0]}</span>
+      <span className="hl s5-h2">{t.s5.heading[1]}</span>
     </h2>
   );
 }
@@ -126,18 +124,18 @@ export function S5Security() {
         </ul>
 
         <div className="s5-con-wrap" data-t="4" ref={dRef}>
-          <div className={`s5-con${dOn ? ' is-on' : ''}`} role="img" aria-label="Illustrative permission check: a scan maps screens, roles and APIs, finds that /api/orders?id=1043 is readable by another customer (severity high, account isolation), scopes the query to the session owner, and a retest confirms access is denied and the finding is closed.">
+          <div className={`s5-con${dOn ? ' is-on' : ''}`} dir="ltr" role="img" aria-label={t.s5.consoleAria}>
             <span className="s5-bar" />
             <span className="s5-dot s5-dot1" /><span className="s5-dot s5-dot2" /><span className="s5-dot s5-dot3" />
-            <span className="s5-title">permission-check — demo</span>
-            <span className="s5-tag">ILLUSTRATIVE</span>
+            <span className="s5-title">{t.s5.consoleTitle}</span>
+            <span className="s5-tag">{t.s5.consoleTag}</span>
             <div className="s5-rail" style={{ ['--end' as string]: `${SCH_D.end - 0.55}s` }}>
               <span className="s5-rail-line" />
               {STEPS.map((s, i) => (
                 <span key={s.en} className={`s5-step s5-step${i + 1}${i === 4 ? ' is-cur' : ''}`}>
                   <i className="s5-step-dot" />
-                  <b>{s.en}</b>
-                  <span lang="ar" dir="rtl">{s.ar}</span>
+                  {isAr ? <><b>{s.ar}</b><span lang="en" dir="ltr">{s.en}</span></> : <><b>{s.en}</b>
+                  <span lang="ar" dir="rtl">{s.ar}</span></>}
                 </span>
               ))}
             </div>
@@ -148,7 +146,7 @@ export function S5Security() {
         </div>
 
         <div className="s5-cta" data-t="3">
-          <BlockButton href={CONTACT_HREF} width={520}>Request a security assessment</BlockButton>
+          <BlockButton href={CONTACT_HREF} width={520}>{t.s5.cta}</BlockButton>
         </div>
         <p className="s5-note" data-t="3">{NOTE}</p>
       </div>
@@ -162,16 +160,16 @@ export function S5Security() {
           {CHIPS.map((c, i) => <li key={c} className={`s5-chip s5m-chip s5m-chip${i + 1}`}>{c}</li>)}
         </ul>
         <div className="s5m-con-wrap" data-t="4" ref={mRef}>
-          <div className={`s5-con s5m-con${mOn ? ' is-on' : ''}`} role="img" aria-label="Illustrative permission check: a scan maps screens, roles and APIs, finds that /api/orders?id=1043 is readable by another customer (severity high, account isolation), scopes the query to the session owner, and a retest confirms access is denied and the finding is closed.">
+          <div className={`s5-con s5m-con${mOn ? ' is-on' : ''}`} dir="ltr" role="img" aria-label={t.s5.consoleAria}>
             <span className="s5-bar" />
             <span className="s5-dot s5-dot1" /><span className="s5-dot s5-dot2" /><span className="s5-dot s5-dot3" />
-            <span className="s5-tag">ILLUSTRATIVE</span>
+            <span className="s5-tag">{t.s5.consoleTag}</span>
             <div className="s5m-rail" style={{ ['--end' as string]: `${SCH_M.end - 0.55}s` }}>
               <span className="s5m-rail-line" />
               {STEPS.map((s, i) => (
                 <span key={s.en} className={`s5m-step s5m-step${i + 1}${i === 4 ? ' is-cur' : ''}`}>
                   <i className="s5-step-dot" />
-                  <b>{s.en}</b>
+                  <b>{isAr ? s.ar : s.en}</b>
                 </span>
               ))}
             </div>
@@ -179,7 +177,7 @@ export function S5Security() {
           </div>
         </div>
         <div className="s5m-cta" data-t="3">
-          <BlockButton href={CONTACT_HREF} width={350} small className="s5m-bb">Request a security assessment</BlockButton>
+          <BlockButton href={CONTACT_HREF} width={350} small className="s5m-bb">{t.s5.cta}</BlockButton>
         </div>
         <p className="s5m-note" data-t="3">{NOTE}</p>
       </div>

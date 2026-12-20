@@ -1,4 +1,5 @@
 import React from 'react';
+import { t } from '../i18n/lang';
 import './s9-integrations.css';
 
 /** S9 Integrations. Figma: desktop 1376:437 (1440 x 1300), mobile 1385:489 (390 x 963); dark 1381:866 / 1386:730.
@@ -39,16 +40,18 @@ const tr = (pin: [number, number], s: [number, number]) => `translate(${(pin[0] 
 /* parallax depth + float per satellite: small (the link ends sit under the satellite's centre, so they stay covered) */
 const DEPTH = [12, 9, 14, 11, 13, 10, 8, 12];
 
-const LEAD = 'From a campaign to a conversation, and from your system to payment. Connections built around your business journey.';
-const NOTE = 'Examples of tools we work with. Availability depends on each project.';
+const LEAD = t.s9.lead;
+const NOTE = t.s9.note;
+/** tool names (img alt or word) by key, from the page language; the dictionary lists them in DESK order */
+const NAME = Object.fromEntries(DESK.map((s, i) => [s.key, t.s9.tools[i]]));
 
 function Satellites({ list, m }: { list: Sat[]; m?: boolean }) {
   return (
-    <ul className={m ? 's9m-sats' : 's9-sats'} aria-label="Examples of tools">
+    <ul className={m ? 's9m-sats' : 's9-sats'} aria-label={t.s9.toolsAria}>
       {list.map((s, i) => (
         <li key={s.key} className={`s9-sat s9-sat--${s.key}`} style={{ left: `${s.x / 10}rem`, top: `${(m ? s.y : fy(s.y + 29) - 29) / 10}rem` }} data-depth={DEPTH[i]} data-t="5">
           <span className="s9-sat-in" style={{ animationDelay: `${-(i * 0.83) % 4}s`, animationDuration: `${4.6 + (i % 3) * 0.7}s` }}>
-            {s.logo ? <img src={`/v5/s9/${s.logo}.webp`} alt={s.name} loading="lazy" decoding="async" /> : <span className="s9-word">{s.name}</span>}
+            {s.logo ? <img src={`/v5/s9/${s.logo}.webp`} alt={NAME[s.key]} loading="lazy" decoding="async" /> : <span className="s9-word">{NAME[s.key]}</span>}
           </span>
         </li>
       ))}
@@ -66,8 +69,8 @@ export function S9Integrations() {
           <img className="deco s9-globe" src="/v5/s9/globe.webp" alt="" width={1280} height={800} loading="lazy" decoding="async" />
           <span className="deco s9-fade" />
           <h2 className="s9-h s9-h--d" id="s9-h" data-t="2">
-            <span className="hl">Your tools.</span>
-            <span className="hl s9-h2">Working together.</span>
+            <span className="hl">{t.s9.heading[0]}</span>
+            <span className="hl s9-h2">{t.s9.heading[1]}</span>
           </h2>
           <p className="s9-lead" data-t="3">{LEAD}</p>
           <svg className="s9-art" viewBox={`0 0 1440 ${DH}`} preserveAspectRatio="none" aria-hidden="true" data-depth="10">
@@ -88,8 +91,8 @@ export function S9Integrations() {
         {/* ---------------- mobile ---------------- */}
         <div className="mcol s9-m m-only">
           <h2 className="s9-h s9-h--m" data-t="2">
-            <span className="hl">Your tools.</span>
-            <span className="hl s9-h2">Working together.</span>
+            <span className="hl">{t.s9.heading[0]}</span>
+            <span className="hl s9-h2">{t.s9.heading[1]}</span>
           </h2>
           <p className="s9m-lead" data-t="3">{LEAD}</p>
           <img className="deco s9m-globe" src="/v5/s9/globe.webp" alt="" width={1280} height={800} loading="lazy" decoding="async" />

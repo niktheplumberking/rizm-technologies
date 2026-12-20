@@ -1,19 +1,19 @@
 import React, { useEffect, useRef } from 'react';
 import { waLink } from '../site';
+import { t, isAr, HOME, OTHER } from '../i18n/lang';
 import './s12-footer.css';
 
 /* Copy word for word from Figma 1378:501 / 1385:621. Destinations: homepage anchors where the homepage has the section;
  * items with no page yet (About, Insights, Privacy, Terms, the Arabic switch) are plain text, not dead links. */
 type L = { label: string; href?: string; ext?: boolean };
-const COLS: { head: string; items: L[] }[] = [
-  { head: 'SERVICES', items: [
-    { label: 'Websites', href: '#services' }, { label: 'Applications', href: '#services' }, { label: 'ERP', href: '#services' },
-    { label: 'AI & Automation', href: '#services' }, { label: 'SEO, GEO & AEO', href: '#services' }, { label: 'Cybersecurity testing', href: '#services' },
-  ] },
-  { head: 'COMPANY', items: [{ label: 'About' }, { label: 'Work', href: '#work' }, { label: 'RIZM Studio', href: '#studio' }, { label: 'Insights' }] },
-  { head: 'CONTACT', items: [{ label: 'WhatsApp', href: waLink(), ext: true }, { label: 'Book a call', href: '#contact' }, { label: 'rizm.sa', href: 'https://rizm.sa', ext: true }] },
+const COL_LINKS: Omit<L, 'label'>[][] = [
+  [{ href: '#services' }, { href: '#services' }, { href: '#services' }, { href: '#services' }, { href: '#services' }, { href: '#services' }],
+  [{}, { href: '#work' }, { href: '#studio' }, {}],
+  [{ href: waLink(), ext: true }, { href: '#contact' }, { href: 'https://rizm.sa', ext: true }],
 ];
-const AR = 'نصنع الخطوة اللي بعدها.';
+/** Labels from the page language (src/v5/i18n) by index; destinations stay here. */
+const COLS: { head: string; items: L[] }[] = t.s12.cols.map((c, i) => ({ head: c.head, items: c.items.map((label, j) => ({ label, ...COL_LINKS[i][j] })) }));
+const AR = t.s12.taglineAr;
 
 function Item({ l }: { l: L }) {
   if (!l.href) return <span className="s12-lk is-plain">{l.label}</span>;
@@ -22,7 +22,7 @@ function Item({ l }: { l: L }) {
 
 function Cols({ size }: { size: 'd' | 'm' }) {
   return (
-    <nav className={`s12-cols s12-cols--${size}`} aria-label="Footer">
+    <nav className={`s12-cols s12-cols--${size}`} aria-label={t.s12.footerAria}>
       {COLS.map((c, i) => (
         <div key={c.head} className={`s12-col s12-col--${i}`} data-t="3">
           <p className="s12-head">{c.head}</p>
@@ -33,7 +33,11 @@ function Cols({ size }: { size: 'd' | 'm' }) {
   );
 }
 
-const Lang = () => <p className="s12-lang"><span>English</span> | <span lang="ar" title="Arabic version in progress">عربي</span></p>;
+/** Language switch: the current language, then a real link to the other homepage (/ <-> /ar). */
+const Lang = () => (
+  <p className="s12-lang"><span lang={isAr ? 'ar' : undefined}>{t.s12.langCurrent}</span> | <a href={HOME[OTHER]} hrefLang={OTHER} lang={OTHER}
+    title={isAr ? t.s12.langOtherTitle : undefined}>{t.s12.langOther}</a></p>
+);
 
 /** The giant cropped wordmark: rises from below the crop when the footer comes in, the violet cell lands last.
  *  Pre-state only under html.motion (no JS / reduced motion = shown in place). */
@@ -68,15 +72,15 @@ export function S12Footer() {
         <div className="canvas s12-d d-only">
           <div className="s12-brand" data-t="3">
             <p className="s12-logo">rizm<span className="s12-logo-dot" aria-hidden="true" /></p>
-            <p className="s12-tag">Make your next move.</p>
+            <p className="s12-tag">{t.s12.tagline}</p>
             <p className="s12-ar" lang="ar" dir="rtl">{AR}</p>
           </div>
           <Cols size="d" />
           <span className="s12-rule" aria-hidden="true" />
           <div className="s12-legal" data-t="3">
-            <p className="s12-copy">© 2026 RIZM Technology. All rights reserved.</p>
-            <p className="s12-pka">Designed &amp; built by Plumber King Agency</p>
-            <p className="s12-pt">Privacy · Terms</p>
+            <p className="s12-copy">{t.s12.copyright}</p>
+            <p className="s12-pka">{t.s12.credit}</p>
+            <p className="s12-pt">{t.s12.legal}</p>
             <Lang />
           </div>
           <Giant size="d" />
@@ -86,16 +90,16 @@ export function S12Footer() {
         <div className="mcol s12-m m-only">
           <div className="s12-brand" data-t="3">
             <p className="s12-logo">rizm<span className="s12-logo-dot" aria-hidden="true" /></p>
-            <p className="s12-tag">Make your next move.</p>
+            <p className="s12-tag">{t.s12.tagline}</p>
             <p className="s12-ar" lang="ar" dir="rtl">{AR}</p>
           </div>
           <Cols size="m" />
           <span className="s12-rule" aria-hidden="true" />
           <div className="s12-legal" data-t="3">
-            <p className="s12-copy">© 2026 RIZM Technology.</p>
+            <p className="s12-copy">{t.s12.copyrightMobile}</p>
             <Lang />
-            <p className="s12-pka">Designed &amp; built by Plumber King Agency</p>
-            <p className="s12-pt">Privacy · Terms</p>
+            <p className="s12-pka">{t.s12.credit}</p>
+            <p className="s12-pt">{t.s12.legal}</p>
           </div>
           <Giant size="m" />
         </div>

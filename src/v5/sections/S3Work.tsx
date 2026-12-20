@@ -3,6 +3,7 @@ import { CONTACT_HREF } from '../site';
 import { Floor } from '../ui/Floor';
 import { CubeArt, MiniCube } from '../ui/Cube';
 import { Mascots } from '../ui/Mascots';
+import { t, isAr } from '../i18n/lang';
 import './s3-work.css';
 
 /* S3 Work. Figma: desktop 1370:437 (1440 x 1788), mobile 1382:503 (390 x 1269); dark 1381:589 / 1386:503.
@@ -12,32 +13,33 @@ import './s3-work.css';
    sites from P14 (1264:437: mindxbridge.com · mindxbridge.academy). Screenshots: Figma image fills (1370:474, 1264:479, 1264:480). */
 
 type Case = { id: string; name: string; short: string; long?: boolean; desc: string; type: string; feat: string; status: string; img: string; alt: string; href: string; ext?: boolean };
-const CASES: Case[] = [
-  { id: 'ch', name: 'Court Hub', short: 'Court Hub', desc: 'Booking platform with payments and an admin dashboard.', type: 'Web app', feat: 'Bookings · Payments · Admin', status: 'Live',
-    img: 'court-hub', alt: 'Court Hub website: premium padel courts and a curated shop', href: CONTACT_HREF },
-  { id: 'mxb', name: 'MindXBridge', short: 'MindXBridge', desc: 'Research and medical education platform, Jeddah', type: 'Online store', feat: 'SEO · GEO · Arabic content', status: 'Live',
-    img: 'mindxbridge', alt: 'MindXBridge website: Your Complete Research Incubator & Publication Pipeline', href: 'https://mindxbridge.com', ext: true },
-  { id: 'mxa', name: 'MindXBridge Academy', short: 'Academy', long: true, desc: 'Research and medical education platform, Jeddah', type: 'Online academy', feat: 'SEO · GEO · Arabic content', status: 'Live',
-    img: 'academy', alt: 'MindXBridge Academy website: Build your knowledge. Shape your next step.', href: 'https://mindxbridge.academy', ext: true },
+const CASE_BASE: Pick<Case, 'id' | 'long' | 'img' | 'href' | 'ext'>[] = [
+  { id: 'ch', img: 'court-hub', href: CONTACT_HREF },
+  { id: 'mxb', img: 'mindxbridge', href: 'https://mindxbridge.com', ext: true },
+  { id: 'mxa', long: true, img: 'academy', href: 'https://mindxbridge.academy', ext: true },
 ];
+/** Copy from the page language (src/v5/i18n) by index; ids, images and links stay here. */
+const CASES: Case[] = CASE_BASE.map((b, i) => ({ ...b, ...t.s3.cases[i] }));
 const CHIPS = [
-  { name: 'Court Hub', sub: 'Booking platform', x: 148.17, y: 154.04, r: 3 },
-  { name: 'MindXBridge', sub: 'Online store', x: 1061.62, y: 115.75, r: -3 },
-  { name: 'MindXBridge Academy', sub: 'Online academy', x: 1011.57, y: 353.83, r: -3 },
-];
+  { x: 148.17, y: 154.04, r: 3 },
+  { x: 1061.62, y: 115.75, r: -3 },
+  { x: 1011.57, y: 353.83, r: -3 },
+].map((c, i) => ({ ...c, ...t.s3.chips[i] }));
 const CHIPS_M = [
-  { name: 'Court Hub', x: 14.99, y: 42.78, r: 3 },
-  { name: 'MindXBridge', x: 250.86, y: 66.75, r: -3 },
-  { name: 'Academy', x: 236.87, y: 197.36, r: -3 },
-];
+  { x: 14.99, y: 42.78, r: 3 },
+  { x: 250.86, y: 66.75, r: -3 },
+  { x: 236.87, y: 197.36, r: -3 },
+].map((c, i) => ({ ...c, name: t.s3.chipsMobile[i] }));
+/** RTL: the chips (and their link curves, flipped in rtl.css) mirror as a set: right edge where the left edge was. */
+const at = (x: number, y: number): React.CSSProperties => (isAr ? { right: `${x / 10}rem`, top: `${y / 10}rem` } : { left: `${x / 10}rem`, top: `${y / 10}rem` });
 const SHUFFLE_MS = 900;
 
 function Rows({ c }: { c: Case }) {
   return (
     <dl className="s3-rows">
-      <div><dt>TYPE</dt><dd>{c.type}</dd></div>
-      <div><dt>FEATURES</dt><dd>{c.feat}</dd></div>
-      <div><dt>STATUS</dt><dd>{c.status}</dd></div>
+      <div><dt>{t.s3.rowLabels.type}</dt><dd>{c.type}</dd></div>
+      <div><dt>{t.s3.rowLabels.features}</dt><dd>{c.feat}</dd></div>
+      <div><dt>{t.s3.rowLabels.status}</dt><dd>{c.status}</dd></div>
     </dl>
   );
 }
@@ -94,7 +96,8 @@ export function S3Work() {
     }, SHUFFLE_MS);
   };
   const onKey = (e: React.KeyboardEvent, list: HTMLElement | null) => {
-    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    const fwd = isAr ? 'ArrowLeft' : 'ArrowRight', back = isAr ? 'ArrowRight' : 'ArrowLeft'; // RTL: left is forward
+    const d = e.key === fwd ? 1 : e.key === back ? -1 : 0;
     const home = e.key === 'Home', end = e.key === 'End';
     if (!d && !home && !end) return;
     e.preventDefault();
@@ -135,7 +138,7 @@ export function S3Work() {
           <path d="M306 183C513 183 513 250 600 250" />
         </svg>
         {CHIPS.map((c, i) => (
-          <span key={c.name} className="deco s3-chip-w" style={{ left: `${c.x / 10}rem`, top: `${c.y / 10}rem` }} data-t="5" data-depth="24">
+          <span key={c.name} className="deco s3-chip-w" style={at(c.x, c.y)} data-t="5" data-depth="24">
             <span className="s3-chip-f" style={{ animationDelay: `${-i * 1.7}s` }}>
               <span className="s3-chip" style={{ transform: `rotate(${c.r}deg)` }}><i /><span><b>{c.name}</b><small>{c.sub}</small></span></span>
             </span>
@@ -148,13 +151,13 @@ export function S3Work() {
         <MiniCube x={1264.05} y={1430} size={84} rot={-9} blur={1} depth={55} />
 
         <h2 id="s3-h" className="s3-h" data-t="2">
-          <span className="hl">Architected for Scale,</span>
-          <span className="hl s3-h2">Proven in Production.</span>
+          <span className="hl">{t.s3.heading[0]}</span>
+          <span className="hl s3-h2">{t.s3.heading[1]}</span>
         </h2>
-        <p className="s3-lead" data-t="3">A continuous showcase of enterprise engines, spatial interfaces, and sovereign infrastructure.</p>
+        <p className="s3-lead" data-t="3">{t.s3.lead}</p>
 
         {/* fit pass: the tab row sits above the stack so tabs and cards are on screen together (Figma had it below) */}
-        <div className="s3-tabs" role="tablist" aria-label="Projects" ref={tabsD} onKeyDown={(e) => onKey(e, tabsD.current)} data-t="3">
+        <div className="s3-tabs" role="tablist" aria-label={t.s3.tablistAria} ref={tabsD} onKeyDown={(e) => onKey(e, tabsD.current)} data-t="3">
           {CASES.map((c, i) => (
             <button key={c.id} id={`s3-tab-d-${c.id}`} type="button" role="tab" aria-selected={front === i} aria-controls="s3-panel-d"
               tabIndex={front === i ? 0 : -1} className={`s3-tab${front === i ? ' is-on' : ''}`} onClick={() => select(i)}>
@@ -173,7 +176,7 @@ export function S3Work() {
                   <h3 className="s3-t">{c.name}</h3>
                   <p className="s3-desc">{c.desc}</p>
                   <Rows c={c} />
-                  <a className="s3-btn" href={c.href} {...ext(c)}>View project  <span aria-hidden="true">→</span></a>
+                  <a className="s3-btn" href={c.href} {...ext(c)}>{t.s3.viewProject}  <span aria-hidden="true">{isAr ? '←' : '→'}</span></a>
                   <div className="s3-browser">
                     <span className="s3-browser-bar"><i /><i /><i /></span>
                     <img src={`/v5/s3/${c.img}.webp`} alt={c.alt} width={1376} height={860} loading="lazy" decoding="async" />
@@ -191,7 +194,7 @@ export function S3Work() {
         <div className="deco s3m-floor"><Floor id="s3mf" className="s3-floor-svg" /></div>
         <div className="deco s3m-flower" data-t="4" data-fx="fade" data-g="1" data-depth="20"><CubeArt art="flower" solid={62} /></div>
         {CHIPS_M.map((c, i) => (
-          <span key={c.name} className="deco s3-chip-w" style={{ left: `${c.x / 10}rem`, top: `${c.y / 10}rem` }} data-t="5" data-depth="16">
+          <span key={c.name} className="deco s3-chip-w" style={at(c.x, c.y)} data-t="5" data-depth="16">
             <span className="s3-chip-f" style={{ animationDelay: `${-i * 1.7}s` }}>
               <span className="s3-chip s3-chip--m" style={{ transform: `rotate(${c.r}deg)` }}><i /><b>{c.name}</b></span>
             </span>
@@ -200,10 +203,10 @@ export function S3Work() {
         <MiniCube x={15.87} y={201.72} size={42} rot={8} depth={28} />
         <MiniCube x={333.54} y={1189.68} size={51} rot={-10} depth={24} />
         <h2 className="s3m-h" data-t="2">
-          <span className="hl">Architected for Scale,</span>
-          <span className="hl s3-h2">Proven in Production.</span>
+          <span className="hl">{t.s3.heading[0]}</span>
+          <span className="hl s3-h2">{t.s3.heading[1]}</span>
         </h2>
-        <p className="s3m-lead" data-t="3">A continuous showcase of enterprise engines, spatial interfaces, and sovereign infrastructure.</p>
+        <p className="s3m-lead" data-t="3">{t.s3.lead}</p>
         <div className="s3m-card" data-t="4" id="s3-panel-m" role="tabpanel" aria-labelledby={`s3-tab-m-${CASES[front].id}`}>
           {CASES.map((c, i) => (
             <div key={c.id} className={`s3m-face${front === i ? ' is-on' : ''}${c.long ? ' is-long' : ''}`} aria-hidden={front === i ? undefined : true} inert={front === i ? undefined : true}>
@@ -211,11 +214,11 @@ export function S3Work() {
               <p className="s3m-desc">{c.desc}</p>
               <img className="s3m-shot" src={`/v5/s3/${c.img}.webp`} alt={c.alt} width={1376} height={860} loading="lazy" decoding="async" />
               <Rows c={c} />
-              <a className="s3m-btn" href={c.href} {...ext(c)}>View project  <span aria-hidden="true">→</span></a>
+              <a className="s3m-btn" href={c.href} {...ext(c)}>{t.s3.viewProject}  <span aria-hidden="true">{isAr ? '←' : '→'}</span></a>
             </div>
           ))}
         </div>
-        <div className="s3m-tabs" role="tablist" aria-label="Projects" ref={tabsM} onKeyDown={(e) => onKey(e, tabsM.current)} data-t="3">
+        <div className="s3m-tabs" role="tablist" aria-label={t.s3.tablistAria} ref={tabsM} onKeyDown={(e) => onKey(e, tabsM.current)} data-t="3">
           {CASES.map((c, i) => (
             <button key={c.id} id={`s3-tab-m-${c.id}`} type="button" role="tab" aria-selected={front === i} aria-controls="s3-panel-m"
               tabIndex={front === i ? 0 : -1} className={`s3m-tab${front === i ? ' is-on' : ''}`} onClick={() => select(i)}>{c.short}</button>

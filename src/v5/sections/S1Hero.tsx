@@ -3,6 +3,7 @@ import { CONTACT_HREF, waLink } from '../site';
 import { Floor } from '../ui/Floor';
 import { CubeArt, MiniCube } from '../ui/Cube';
 import { BlockButton } from '../ui/BlockButton';
+import { t } from '../i18n/lang';
 import './s1-hero.css';
 
 const LOGOS = [
@@ -17,20 +18,20 @@ const LOGOS = [
 function Headline({ size }: { size: 'd' | 'm' }) {
   return (
     <h1 className={`h1 h1--${size}`} data-t="2">
-      <span className="hl">Your digital</span>
-      <span className="hl">transformation</span>
-      <span className="hl"><span className="grad">partner.</span></span>
+      <span className="hl">{t.s1.headline[0]}</span>
+      <span className="hl">{t.s1.headline[1]}</span>
+      <span className="hl"><span className="grad">{t.s1.headline[2]}</span></span>
     </h1>
   );
 }
 
-const SUB = 'The all in one Saudi businesses solutions platform for smart, cost effective, revenue driving technology integrations.';
-const AR = 'نصنع الخطوة اللي بعدها.';
+const SUB = t.s1.sub;
+const AR = t.s1.tagline;
 
 /** S1 Hero. Figma: desktop 1366:438 (1440 x 1060), mobile 1382:438 (390 x 1075); dark 1381:438 / 1386:438. */
 export function S1Hero() {
   return (
-    <section id="top" className="sec s1" data-m-section data-m-hero aria-label="RIZM">
+    <section id="top" className="sec s1" data-m-section data-m-hero aria-label={t.s1.sectionAria}>
       {/* ---------------- desktop ---------------- */}
       <div className="canvas s1-d d-only">
         <Floor id="s1f" className="deco s1-floor" />
@@ -51,8 +52,8 @@ export function S1Hero() {
           <Headline size="d" />
           <p className="s1-sub" data-t="3">{SUB}</p>
           <div className="s1-ctas" data-t="3">
-            <BlockButton href={CONTACT_HREF} width={330} className="s1-bb">Schedule a Consult</BlockButton>
-            <a className="s1-wa" href={waLink()} target="_blank" rel="noopener noreferrer"><i aria-hidden="true" />Message us on WhatsApp</a>
+            <BlockButton href={CONTACT_HREF} width={330} className="s1-bb">{t.s1.cta}</BlockButton>
+            <a className="s1-wa" href={waLink()} target="_blank" rel="noopener noreferrer"><i aria-hidden="true" />{t.s1.whatsapp}</a>
           </div>
           <p className="s1-ar" lang="ar" dir="rtl" data-t="5">{AR}</p>
         </div>
@@ -71,8 +72,8 @@ export function S1Hero() {
         </div>
         <MiniCube x={322.8} y={370.7} size={51} rot={-8} depth={30} />
         <MiniCube x={24.8} y={583.6} size={39} rot={10} blur={1} depth={24} />
-        <div className="s1m-btn" data-t="3"><BlockButton href={CONTACT_HREF} width={350} small>Schedule a Consult</BlockButton></div>
-        <a className="s1m-wa" href={waLink()} target="_blank" rel="noopener noreferrer" data-t="3" data-g="2"><i aria-hidden="true" />Message us on WhatsApp</a>
+        <div className="s1m-btn" data-t="3"><BlockButton href={CONTACT_HREF} width={350} small>{t.s1.cta}</BlockButton></div>
+        <a className="s1m-wa" href={waLink()} target="_blank" rel="noopener noreferrer" data-t="3" data-g="2"><i aria-hidden="true" />{t.s1.whatsapp}</a>
         <p className="s1m-ar" lang="ar" dir="rtl" data-t="5">{AR}</p>
       </div>
 
@@ -93,16 +94,16 @@ export function S1Hero() {
           <path d="M0 28C117 0 273 0 390 28" fill="none" stroke="url(#s1m-seam-g)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
         </svg>
         <div className="s1-band-in">
-          <p className="s1-band-label" data-t="3">Relied on by brands</p>
-          <div className="s1-marquee d-only" data-marquee="34" data-t="4" data-fx="fade">
+          <p className="s1-band-label" data-t="3">{t.s1.bandLabel}</p>
+          <div className="s1-marquee d-only" data-marquee="34" data-t="4" data-fx="fade" dir="ltr">
             {[0, 1, 2].map((k) => (
               <ul className="s1-track" data-marquee-track key={k} aria-hidden={k > 0 ? true : undefined}>
-                {LOGOS.map((l) => (<li key={l.src}><img src={`/v5/logos/${l.src}.webp`} alt={k ? '' : l.alt} loading="lazy" decoding="async" /></li>))}
+                {LOGOS.map((l, i) => (<li key={l.src}><img src={`/v5/logos/${l.src}.webp`} alt={k ? '' : t.s1.logoAlts[i]} loading="lazy" decoding="async" /></li>))}
               </ul>
             ))}
           </div>
           <ul className="s1m-logos m-only" data-stagger data-t="4">
-            {LOGOS.map((l) => (<li key={l.src}><img src={`/v5/logos/${l.src}.webp`} alt={l.alt} loading="lazy" decoding="async" /></li>))}
+            {LOGOS.map((l, i) => (<li key={l.src}><img src={`/v5/logos/${l.src}.webp`} alt={t.s1.logoAlts[i]} loading="lazy" decoding="async" /></li>))}
           </ul>
         </div>
       </div>

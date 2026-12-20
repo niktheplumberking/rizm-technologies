@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from
 import { waLink } from '../site';
 import { CubeArt } from '../ui/Cube';
 import { ScrollTrigger } from '../motion/motion';
+import { t, isAr, LANG } from '../i18n/lang';
 import './s10-faq.css';
 
 /* Copy is word for word from Figma. Questions: S10 frames 1377:437 / 1385:520. Answers: the open item's answer is S10's
@@ -11,26 +12,22 @@ import './s10-faq.css';
  * Atif's check before launch. */
 type Tab = 'all' | 'cost' | 'lang' | 'pay' | 'sec';
 type Item = { id: string; q: string; a?: string; tab?: Exclude<Tab, 'all'>; m2?: boolean };
-const ITEMS: Item[] = [
-  { id: 'cost', q: 'How much does a website cost in Saudi Arabia?', tab: 'cost',
-    a: 'Every project is priced after a short discovery call, based on pages, features and integrations. You get a written scope and quote before work starts.' },
-  { id: 'time', q: 'How long does it take to build a website?', tab: 'cost', m2: true,
-    a: 'A company website usually takes a few weeks from approved design to launch. Stores and custom features take longer. You get dates with the quote.' },
-  { id: 'lang', q: 'Do you build Arabic and English websites?', tab: 'lang', m2: true,
-    a: 'Yes. Arabic is built first, right-to-left, with its own page titles and URLs. English pages are full versions, not machine translations.' },
-  { id: 'pay', q: 'Can you connect my site to mada, Tabby and ZATCA e-invoicing?', tab: 'pay', m2: true,
-    a: 'Yes. We connect your checkout to the payment and instalment providers you choose, such as mada and Tabby, and link your invoices to ZATCA e-invoicing. Provider accounts and approvals stay in your company\'s name.' },
-  { id: 'geo', q: 'What are GEO and AEO?',
-    a: 'GEO (generative engine optimization) and AEO (answer engine optimization) help your business show up when people ask AI assistants and answer boxes instead of scrolling search results. We structure your pages, facts and FAQs so those tools can find and quote you.' },
-  { id: 'sec', q: 'Do you test security before launch?', tab: 'sec',
-    a: 'Yes. Before launch we check permissions, APIs, logins and account isolation, fix what we find and test again. Deeper assessments start with written authorization and agreed limits, and a test report is not a certification.' },
+const ITEM_BASE: Omit<Item, 'q' | 'a'>[] = [
+  { id: 'cost', tab: 'cost' },
+  { id: 'time', tab: 'cost', m2: true },
+  { id: 'lang', tab: 'lang', m2: true },
+  { id: 'pay', tab: 'pay', m2: true },
+  { id: 'geo' },
+  { id: 'sec', tab: 'sec' },
 ];
+/** Questions and answers from the page language (src/v5/i18n), by index; ids and topics stay here. */
+const ITEMS: Item[] = ITEM_BASE.map((b, i) => ({ ...b, q: t.s10.items[i].q, a: t.s10.items[i].a }));
 const TABS: { id: Tab; label: string; mx: number; my: number }[] = [
-  { id: 'all', label: 'All', mx: 20, my: 244 },
-  { id: 'cost', label: 'Cost & time', mx: 72, my: 244 },
-  { id: 'lang', label: 'Languages', mx: 180, my: 244 },
-  { id: 'pay', label: 'Payments', mx: 20, my: 288 },
-  { id: 'sec', label: 'Security', mx: 118, my: 288 },
+  { id: 'all', label: t.s10.tabs.all, mx: 20, my: 244 },
+  { id: 'cost', label: t.s10.tabs.cost, mx: 72, my: 244 },
+  { id: 'lang', label: t.s10.tabs.lang, mx: 180, my: 244 },
+  { id: 'pay', label: t.s10.tabs.pay, mx: 20, my: 288 },
+  { id: 'sec', label: t.s10.tabs.sec, mx: 118, my: 288 },
 ];
 const inTab = (t: Tab) => ITEMS.filter((i) => t === 'all' || i.tab === t);
 const firstOpen = (t: Tab) => inTab(t).find((i) => i.a)?.id ?? null;
@@ -38,6 +35,7 @@ const firstOpen = (t: Tab) => inTab(t).find((i) => i.a)?.id ?? null;
 const JSON_LD = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
+  inLanguage: LANG,
   mainEntity: ITEMS.filter((i) => i.a).map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
 });
 
@@ -67,7 +65,8 @@ function Tabs({ tab, setTab, size }: { tab: Tab; setTab: (t: Tab) => void; size:
   }, [measure]);
   const onKey = (e: React.KeyboardEvent) => {
     const i = TABS.findIndex((t) => t.id === tab);
-    const n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? TABS.length - 1 : -2;
+    const fwd = isAr ? 'ArrowLeft' : 'ArrowRight', back = isAr ? 'ArrowRight' : 'ArrowLeft'; // RTL: left is forward
+    const n = e.key === fwd ? i + 1 : e.key === back ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? TABS.length - 1 : -2;
     if (n === -2) return;
     e.preventDefault();
     const next = TABS[(n + TABS.length) % TABS.length];
@@ -75,7 +74,7 @@ function Tabs({ tab, setTab, size }: { tab: Tab; setTab: (t: Tab) => void; size:
     list.current?.querySelector<HTMLElement>(`[data-tab="${next.id}"]`)?.focus();
   };
   return (
-    <div ref={list} className={`s10-tabs s10-tabs--${size}`} role="tablist" aria-label="Question topics" onKeyDown={onKey} data-t="5">
+    <div ref={list} className={`s10-tabs s10-tabs--${size}`} role="tablist" aria-label={t.s10.tablistAria} onKeyDown={onKey} data-t="5">
       {size === 'd' && ind && <span className="s10-ind" aria-hidden="true" style={{ transform: `translateX(${ind.x}px)`, width: ind.w }} />}
       {TABS.map((t) => (
         <button key={t.id} type="button" role="tab" data-tab={t.id} id={`s10-${size}-tab-${t.id}`} aria-selected={tab === t.id}
@@ -129,7 +128,7 @@ function List({ tab, openId, setOpen, size }: { tab: Tab; openId: string | null;
   );
 }
 
-const STILL = 'Tell us what you want to build. We reply on WhatsApp in Arabic or English.';
+const STILL = t.s10.stillBody;
 
 /** S10 FAQ. Figma: desktop 1377:437 (1440 x 1320), mobile 1385:520 (390 x 1264); dark 1381:901 / 1386:761. */
 export function S10Faq() {
@@ -168,14 +167,14 @@ export function S10Faq() {
         <span className="deco s10-cube" data-depth="35" aria-hidden="true">
           <span className="s10-cube-in" data-float="9"><span className="s10-rot s10-rot--c"><CubeArt solid={60} /></span></span>
         </span>
-        <h2 id="s10-title" className="s10-h2" data-t="2"><span className="hl">Questions, answered.</span></h2>
+        <h2 id="s10-title" className="s10-h2" data-t="2"><span className="hl">{t.s10.heading}</span></h2>
         <Tabs tab={tab} setTab={setTab} size="d" />
         <div className="s10-col">
           <List tab={tab} openId={openId} setOpen={setOpen} size="d" />
           <div className="s10-still" data-t="4">
-            <p className="s10-still-t">Still not sure?</p>
+            <p className="s10-still-t">{t.s10.stillTitle}</p>
             <p className="s10-still-b">{STILL}</p>
-            <a className="btn s10-wa" href={waLink()} target="_blank" rel="noopener noreferrer" data-magnetic><i aria-hidden="true" />Message us on WhatsApp</a>
+            <a className="btn s10-wa" href={waLink()} target="_blank" rel="noopener noreferrer" data-magnetic><i aria-hidden="true" />{t.s10.whatsapp}</a>
           </div>
         </div>
       </div>
@@ -185,14 +184,14 @@ export function S10Faq() {
         <span className="deco s10m-blocks" data-depth="20" aria-hidden="true">
           <span className="s10m-blocks-in" data-float="6"><CubeArt art="blocks" solid={60} /></span>
         </span>
-        <h2 className="s10m-h2" data-t="2"><span className="hl">Questions,</span><span className="hl">answered.</span></h2>
+        <h2 className="s10m-h2" data-t="2"><span className="hl">{t.s10.headingMobile[0]}</span><span className="hl">{t.s10.headingMobile[1]}</span></h2>
         <Tabs tab={tab} setTab={setTab} size="m" />
         <div className="s10m-col">
           <List tab={tab} openId={openId} setOpen={setOpen} size="m" />
           <div className="s10-still s10m-still" data-t="4">
-            <p className="s10-still-t">Still not sure?</p>
+            <p className="s10-still-t">{t.s10.stillTitle}</p>
             <p className="s10-still-b">{STILL}</p>
-            <a className="btn s10-wa" href={waLink()} target="_blank" rel="noopener noreferrer">●  Message us on WhatsApp</a>
+            <a className="btn s10-wa" href={waLink()} target="_blank" rel="noopener noreferrer">{`●  ${t.s10.whatsapp}`}</a>
           </div>
         </div>
       </div>

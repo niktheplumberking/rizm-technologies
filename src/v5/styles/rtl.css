@@ -1,0 +1,285 @@
+/* RIZM v5: the Arabic homepage ("/ar", src/v5/i18n). Every rule is scoped to html[dir='rtl'] / html[lang='ar'], so the
+   English page is untouched. Desktop canvases are absolute (left: x): a text block mirrors with right: x (the same box on
+   the other side). Inline positions in TSX (mini cubes, S2 dock, S3 chips, S7 seals, S8 cards) mirror in the components.
+   Typography (i18n/README.md): no negative tracking or uppercase in Arabic, taller line-heights, IBM Plex Sans Arabic.
+   Not mirrored on purpose: brand marks and wordmarks, the hero cube, terminals / code / logs (dir="ltr" islands), the
+   symmetric S4 / S5 horizons, S7 planet, S9 globe, glows and seams. */
+html[lang='ar'] { --f-sans: 'IBM Plex Sans Arabic', 'Noto Sans Arabic', 'Manrope Variable', 'Manrope', system-ui, sans-serif;
+  --f-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', 'IBM Plex Sans Arabic', monospace; }
+html[dir='rtl'] body * { letter-spacing: 0 !important; text-transform: none !important; }
+/* wordmarks stay the Latin brand: Manrope, their own tracking, left to right */
+html[dir='rtl'] .nv-word, html[dir='rtl'] .s6-hub-w, html[dir='rtl'] .s12-logo, html[dir='rtl'] .s12-word, html[dir='rtl'] .s6-av {
+  font-family: 'Manrope Variable', 'Manrope', sans-serif; }
+html[dir='rtl'] .nv-word, html[dir='rtl'] .s6-hub-w, html[dir='rtl'] .s12-logo { letter-spacing: -.03em !important; }
+html[dir='rtl'] .s12-word { letter-spacing: -.06em !important; }
+html[dir='rtl'] .nv-brand, html[dir='rtl'] .bb-cells { direction: ltr; }
+/* mono labels that are Arabic words on this page: the mono face has no Arabic (its wide spaces break the words apart) */
+html[dir='rtl'] :is(.s8-cap, .s8m-cap, .s8-prompt-k, .s3-rows dt, .s6-k, .s6-hub-k, .s6-ptag, .s6m-ctag, .s2x-kpi3 span, .s2x-th, .s2x-tag,
+  .s2x-pay .s2x-card-h span:first-child, .s12-head, .s5-tag) { font-family: var(--f-sans); }
+/* arrows point the reading way: they are swapped to ←, so the hover nudge goes left */
+html[dir='rtl'] .btn:hover .arr, html[dir='rtl'] .s2-pbtn:hover span, html[dir='rtl'] .s3-btn:hover span, html[dir='rtl'] .s3m-btn:hover span,
+html[dir='rtl'] .s11-book:hover .arr { transform: translateX(-.4rem); }
+
+/* ---------------- block button ---------------- */
+html[dir='rtl'] .bb-face { padding: 0 var(--pad) 0 calc(var(--pad) * .8); }
+html[dir='rtl'] .bb-face::before { transform: translateX(120%); }
+html[dir='rtl'] .bb:hover .bb-face::before { transform: translateX(-120%); }
+html[dir='rtl'] .s5m-bb .bb-face { padding: 0 2.2rem 0 2rem; }
+html[dir='rtl'] .s8m-bb .bb-face, html[dir='rtl'][data-theme='dark'] .s8 .s8m-bb .bb-face { padding-right: var(--pad); padding-left: 2rem; }
+
+/* ---------------- nav ---------------- */
+html[dir='rtl'] .nv-pill { padding: 0 2.2rem 0 1.2rem; }
+html[dir='rtl'] .nv-links { margin-left: 0; margin-right: 13.6rem; }
+html[dir='rtl'] .nv-links li:first-child a { padding-left: 1.15rem; padding-right: 0; }
+html[dir='rtl'] .nv-links li:first-child a::after { left: 1.15rem; right: 0; }
+html[dir='rtl'] .nv-links a { font-size: 1.6rem; }
+html[dir='rtl'] .nv-links a::after { transform-origin: 100% 50%; }
+html[dir='rtl'] .nv-lang { margin-left: 2rem; margin-right: auto; }
+html[dir='rtl'] .nv-cta { margin-left: 0; margin-right: 2rem; }
+@media (max-width: 1099.98px) {
+  html[dir='rtl'] .nv-pill--m { padding: 0 1.5rem 0 .8rem; }
+  html[dir='rtl'] .nv-pill--m .tt { margin-left: 1.6rem; margin-right: auto; }
+  html[dir='rtl'] .nv-pill--m .nv-brand { direction: ltr; }
+  html[dir='rtl'] .nv-menu li a { line-height: 1.4; }
+}
+
+/* ---------------- S1 hero: copy right, cube left ---------------- */
+html[dir='rtl'] .s1-copy { left: auto; right: 0; }
+html[dir='rtl'] .h1--d { left: auto; right: 7.2rem; top: 17.4rem; font-size: 9.6rem; line-height: 11.6rem; }
+html[dir='rtl'] .s1-sub, html[dir='rtl'] .s1-ctas, html[dir='rtl'] .s1-ar { left: auto; right: 8rem; }
+html[dir='rtl'] .s1-sub { line-height: 1.6; }
+html[dir='rtl'] .s1-cube { left: -5.6rem; }
+html[dir='rtl'] .s1-band-label { left: auto; right: 8rem; font-size: 1.6rem; }
+html[dir='rtl'] .s1-marquee { left: 0; right: 30rem;
+  -webkit-mask-image: linear-gradient(270deg, transparent 0, #000 4rem, #000 calc(100% - 8rem), transparent); mask-image: linear-gradient(270deg, transparent 0, #000 4rem, #000 calc(100% - 8rem), transparent); }
+html[dir='rtl'] .h1--m { left: auto; right: 2rem; top: 10.8rem; font-size: 4.4rem; line-height: 5.4rem; }
+html[dir='rtl'] .s1m-sub { left: auto; right: 2rem; top: 28.4rem; line-height: 1.6; }
+
+/* ---------------- S2 services: sidebar right, panel left ---------------- */
+html[dir='rtl'] .s2-h { line-height: 11.6rem; top: 8.4rem; font-size: 9.2rem; }
+html[dir='rtl'] .s2-side { left: auto; right: 0; }
+html[dir='rtl'] .s2-side-h { left: auto; right: 2.8rem; font-size: 1.4rem; }
+html[dir='rtl'] .s2-sel, html[dir='rtl'] .s2-tabs { left: auto; right: 1.4rem; }
+html[dir='rtl'] .s2-sel i { left: 1.7rem; }
+html[dir='rtl'] .s2-tab { padding: 0 1.8rem 0 0; text-align: right; }
+html[dir='rtl'] .s2-tab.is-on { padding-left: 0; padding-right: 1.7rem; }
+html[dir='rtl'] .s2-div { left: auto; right: 30rem; }
+html[dir='rtl'] .s2-panel { left: 0; }
+html[dir='rtl'] .s2-pt { left: auto; right: 5.6rem; font-size: 3.6rem; line-height: 5.4rem; top: 3.2rem; }
+html[dir='rtl'] .s2-pb { left: auto; right: 5.6rem; line-height: 1.6; }
+html[dir='rtl'] .s2-pbtn { right: auto; left: 5.6rem; }
+html[dir='rtl'] .s2-pbtn:hover span { transform: translateX(-.4rem); }
+html[dir='rtl'] .s2-tip { left: 0; right: auto; }
+html[dir='rtl'] .s2x-tag { right: auto; left: 1.6rem; }
+html[dir='rtl'] .s2x-web .s2x-tag, html[dir='rtl'] .s2x-head { left: auto; right: 2rem; }
+html[dir='rtl'] .s2x-web .s2x-tag { right: auto; left: 1.6rem; }
+html[dir='rtl'] .s2x-head { right: 2rem; left: auto; }
+html[dir='rtl'] .s2x-web .s2x-head { right: auto; left: 2rem; }
+html[dir='rtl'] .s2x-foot { left: auto; right: 2rem; }
+html[dir='rtl'] .s2x-web .s2x-foot { right: auto; left: 2rem; }
+html[dir='rtl'] .s2x-sicon { left: auto; right: 1.6rem; }
+html[dir='rtl'] .s2x-search p { right: 4.6rem; }
+html[dir='rtl'] .s2x-ai-h, html[dir='rtl'] .s2x-ai-t { left: auto; right: 2rem; }
+html[dir='rtl'] .s2x-res-u, html[dir='rtl'] .s2x-res-t { left: auto; right: 1.9rem; }
+html[dir='rtl'] .s2x-tr > :last-child { text-align: left; }
+html[dir='rtl'] .s2x-node + .s2x-node::before { right: auto; left: 100%; }
+html[dir='rtl'] .s2x-log-k { justify-self: start; }
+html[dir='rtl'] .s2m-h { line-height: 5.6rem; font-size: 3.8rem; top: 8.8rem; }
+html[dir='rtl'] .s2m-bar i:nth-child(1) { left: auto; right: 1.6rem; }
+html[dir='rtl'] .s2m-bar i:nth-child(2) { left: auto; right: 3.2rem; }
+html[dir='rtl'] .s2m-bar i:nth-child(3) { left: auto; right: 4.8rem; }
+html[dir='rtl'] .s2m-fade { right: auto; left: 0; background: linear-gradient(270deg, rgba(255, 255, 255, 0), #fff); }
+html[dir='rtl'][data-theme='dark'] .s2m-fade { background: linear-gradient(270deg, rgba(20, 27, 66, 0), #141b42); }
+html[dir='rtl'] .s2m-panes .s2-pt { line-height: 3.5rem; font-size: 2.4rem; }
+html[dir='rtl'] .s2m-panes .s2-pb { line-height: 1.5; margin-top: 1.2rem; }
+html[dir='rtl'] .s2m-panes .s2x-search p { left: auto; right: 2rem; }
+html[dir='rtl'] .s2m-panes .s2x-tag { right: auto; left: 1.2rem; }
+html[dir='rtl'] .s2m-panes .s2x-head, html[dir='rtl'] .s2m-panes .s2x-foot { left: auto; right: 1.2rem; }
+html[dir='rtl'] .s2m-panes .s2x-web .s2x-foot { right: auto; left: 1.2rem; }
+html[dir='rtl'] .s2m-panes .s2x-ai-h, html[dir='rtl'] .s2m-panes .s2x-ai-t, html[dir='rtl'] .s2m-panes .s2x-res-u, html[dir='rtl'] .s2m-panes .s2x-res-t { left: auto; right: 1.4rem; }
+
+/* ---------------- S3 work: card faces, chips + their links ---------------- */
+html[dir='rtl'] .s3-h { line-height: 11.6rem; font-size: 8.8rem; top: 46rem; }
+html[dir='rtl'] .s3-lead { top: 70rem; }
+html[dir='rtl'] .s3-links { transform: scaleX(-1); }
+html[dir='rtl'] .s3-chip { padding: 1.2rem 1.4rem 1.2rem 1.8rem; }
+html[dir='rtl'] .s3-chip--m { padding: .8rem 1rem .8rem 1.2rem; }
+html[dir='rtl'] .s3-lab { right: auto; left: 5.6rem; }
+html[dir='rtl'] .s3-t { left: auto; right: 5.2rem; line-height: 10.4rem; }
+html[dir='rtl'] .s3-desc, html[dir='rtl'] .s3-face .s3-rows, html[dir='rtl'] .s3-btn { left: auto; right: 5.6rem; }
+html[dir='rtl'] .s3-btn { padding-left: 0; padding-right: 2.8rem; }
+html[dir='rtl'] .s3-rows dt { left: auto; right: 0; }
+html[dir='rtl'] .s3-face .s3-rows dd { left: auto; right: 14.4rem; }
+html[dir='rtl'] .s3-browser { left: 5.2rem; }
+html[dir='rtl'] .s3-tab i { margin-right: 0; }
+html[dir='rtl'] .s3-tab.is-on { padding-left: 1.8rem; padding-right: 1.7rem; }
+html[dir='rtl'] .s3-tab.is-on i { margin-right: 0; margin-left: 1rem; }
+html[dir='rtl'] .s3m-h { line-height: 4.4rem; font-size: 2.9rem; top: 29.4rem; }
+html[dir='rtl'] .s3m-lead { line-height: 1.6; }
+html[dir='rtl'] .s3m-t, html[dir='rtl'] .s3m-desc, html[dir='rtl'] .s3m-shot, html[dir='rtl'] .s3m-face .s3-rows, html[dir='rtl'] .s3m-btn { left: auto; right: 2.4rem; }
+html[dir='rtl'] .s3m-face .s3-rows dd { left: auto; right: 9.6rem; }
+html[dir='rtl'] .s3m-tabs { left: auto; right: 2rem; }
+
+/* ---------------- S4 process (centred): the card text aligns right ---------------- */
+/* the stage words are a step smaller in Arabic: the joined letters run wider and their dots and descenders reach lower */
+html[dir='rtl'] .s4-d .s4-w { font-size: 12rem; line-height: 1.3; }
+html[dir='rtl'] .s4-w1 { top: 13rem; }
+html[dir='rtl'] .s4-w2 { top: 58.6rem; } html[dir='rtl'] .s4-w3 { top: 79.6rem; } html[dir='rtl'] .s4-w4 { top: 100.6rem; }
+html[dir='rtl'] .s4-line2 { top: 76.2rem; } html[dir='rtl'] .s4-line3 { top: 97.2rem; } html[dir='rtl'] .s4-line4 { top: 118.2rem; }
+html[dir='rtl'] .s4-wt, html[dir='rtl'] .s4-glint { padding-right: 0; }
+html[dir='rtl'] .s4-glint { left: 0; right: 0; }
+html[dir='rtl'] .s4-w--metal .s4-wt { background-position: var(--sheen) 0, 0 0; }
+html[dir='rtl'] .s4-card-t { line-height: 1.4; }
+html[dir='rtl'] .s4-card-l, html[dir='rtl'] .s4-card-b, html[dir='rtl'] .s4-line { line-height: 1.7; }
+html[dir='rtl'] .s4m-w1 { top: 13rem; }
+html[dir='rtl'] .s4m-w2 { top: 47.6rem; } html[dir='rtl'] .s4m-w3 { top: 64.1rem; } html[dir='rtl'] .s4m-w4 { top: 80.6rem; }
+html[dir='rtl'] .s4m-line { line-height: 1.6; }
+
+/* ---------------- S5 security (centred); the mobile step rail reads right to left ---------------- */
+html[dir='rtl'] .s5-h1 { font-size: 11.2rem; line-height: 1.25; padding-right: 0; }
+html[dir='rtl'] .s5-h2 { font-size: 5.2rem; line-height: 1.35; padding-right: 0; }
+html[dir='rtl'] .s5-h { top: 13.4rem; }
+html[dir='rtl'] .s5-body { line-height: 1.65; top: 39.4rem; }
+html[dir='rtl'] .s5-step b { font-family: var(--f-ar); }
+html[dir='rtl'] .s5-step span { font-family: var(--f-sans); color: rgba(255, 255, 255, .55); }
+html[dir='rtl'] .s5m-h .s5-h1 { font-size: 3.4rem; line-height: 5.2rem; }
+html[dir='rtl'] .s5m-h .s5-h2 { font-size: 2.6rem; line-height: 1.4; }
+html[dir='rtl'] .s5m-h { top: 12.4rem; }
+html[dir='rtl'] .s5m-body { line-height: 1.6; top: 28.4rem; }
+html[dir='rtl'] .s5m-chips { direction: rtl; }
+html[dir='rtl'] .s5m-chip1 { left: auto; right: 2rem; }
+html[dir='rtl'] .s5m-chip2 { left: auto; right: 12rem; }
+html[dir='rtl'] .s5m-chip3 { left: auto; right: 23.4rem; }
+html[dir='rtl'] .s5m-chip4 { left: auto; right: 2rem; }
+html[dir='rtl'] .s5m-rail { transform: scaleX(-1); }
+/* labels centred under their dot (dot centres 4 / 10.75 / 17.5 / 24.25 / 31rem), flipped back to read correctly */
+html[dir='rtl'] .s5m-step b { transform: translateX(-50%) scaleX(-1); font-family: var(--f-ar); }
+html[dir='rtl'] .s5m-step1 b { left: 4rem; }
+html[dir='rtl'] .s5m-step2 b { left: 10.75rem; }
+html[dir='rtl'] .s5m-step3 b { left: 17.5rem; }
+html[dir='rtl'] .s5m-step4 b { left: 24.25rem; }
+html[dir='rtl'] .s5m-step5 b { left: 31rem; }
+html[dir='rtl'] .s5m-con .s5-tag { left: auto; right: 2rem; }
+
+/* ---------------- S6 AI: copy right, node map left (the map's inside stays a diagram) ---------------- */
+html[dir='rtl'] .s6-h { left: auto; right: 7.6rem; line-height: 1.3; top: 8.4rem; font-size: 8.8rem; }
+html[dir='rtl'] .s6-body, html[dir='rtl'] .s6-rows, html[dir='rtl'] .btn.s6-btn { left: auto; right: 8rem; }
+html[dir='rtl'] .s6-body { line-height: 1.6; }
+html[dir='rtl'] .s6-row h3 { line-height: 1.4; }
+html[dir='rtl'] .s6-map { left: 6rem; }
+html[dir='rtl'] .s6-k, html[dir='rtl'] .s6-n { left: auto; right: 1.8rem; }
+html[dir='rtl'] .s6-k { font-family: var(--f-ar); font-size: 1.2rem; }
+html[dir='rtl'] .s6-n { line-height: 3rem; top: 3.2rem; }
+html[dir='rtl'] .s6-live { left: 1.8rem; }
+html[dir='rtl'] .s6-hub-w { left: auto; right: 4.2rem; direction: ltr; }
+html[dir='rtl'] .s6-hub-dot { left: auto; right: 2.8rem; }
+html[dir='rtl'] .s6-hub-k, html[dir='rtl'] .s6-hub-t { left: auto; right: 2.8rem; }
+html[dir='rtl'] .s6-hub-k { font-family: var(--f-ar); font-size: 1.3rem; }
+html[dir='rtl'] .s6-av { left: auto; right: 1.58rem; }
+html[dir='rtl'] .s6-pname, html[dir='rtl'] .s6-pon { left: auto; right: 5.63rem; }
+html[dir='rtl'] .s6-ptag { font-family: var(--f-ar); font-size: 1rem; }
+html[dir='rtl'] .s6m-h { left: auto; right: 2rem; line-height: 6.2rem; }
+html[dir='rtl'] .s6m-body, html[dir='rtl'] .s6m-rows, html[dir='rtl'] .btn.s6m-btn { left: auto; right: 2rem; }
+html[dir='rtl'] .s6m-body { line-height: 1.6; }
+html[dir='rtl'] .s6m-node .s6-k, html[dir='rtl'] .s6m-node .s6-n { left: auto; right: 1.2rem; }
+html[dir='rtl'] .s6m-node .s6-k { font-size: 1rem; }
+html[dir='rtl'] .s6m-hub .s6-hub-w { left: auto; right: 3rem; }
+html[dir='rtl'] .s6m-hub .s6-hub-k, html[dir='rtl'] .s6m-hub .s6-hub-t { left: auto; right: 1.8rem; }
+html[dir='rtl'] .s6m-cname, html[dir='rtl'] .s6m-con { left: auto; right: 2rem; }
+html[dir='rtl'] .s6m-ctag { left: 2rem; font-family: var(--f-ar); font-size: 1.1rem; }
+
+/* ---------------- S7 trust (centred, symmetric) ---------------- */
+html[dir='rtl'] .s7-h--d { font-size: 9.2rem; line-height: 11.6rem; top: 8.6rem; }
+html[dir='rtl'] .s7-h--m { line-height: 5.6rem; }
+html[dir='rtl'] .s7-lead, html[dir='rtl'] .s7m-lead { line-height: 1.65; }
+html[dir='rtl'] .s7-body { line-height: 1.6; }
+html[dir='rtl'] .s7-title { line-height: 1.5; }
+html[dir='rtl'] .s7-note, html[dir='rtl'] .s7m-note { line-height: 1.7; }
+
+/* ---------------- S8 studio: heading right, lead + CTA left, the journey runs right to left ---------------- */
+html[dir='rtl'] .s8-h--d { left: auto; right: 7.6rem; font-size: 10.4rem; line-height: 13.2rem; top: 10rem; }
+html[dir='rtl'] .s8-lead { left: 8rem; line-height: 1.65; top: 13.6rem; }
+html[dir='rtl'] .s8-cta { left: 12rem; }
+html[dir='rtl'] .s8-ribbon { transform: scaleX(-1); }
+html[dir='rtl'] .s8-card > * { left: auto; right: 1.71rem; }
+html[dir='rtl'] .s8-time { right: auto; left: 2.79rem; padding: .45rem 1.08rem 0 0; }
+html[dir='rtl'] .s8-reach { left: auto; right: 1.89rem; }
+html[dir='rtl'] .s8-spark { left: auto; right: 1.575rem; }
+html[dir='rtl'] .s8-paid { right: auto; left: 1.71rem; }
+html[dir='rtl'] .s8-chips li:nth-child(3) { margin-left: 0; }
+html[dir='rtl'] .s8-h--m { left: auto; right: 2rem; line-height: 6.6rem; font-size: 4.2rem; }
+html[dir='rtl'] .s8m-lead, html[dir='rtl'] .s8m-cta { left: auto; right: 2rem; }
+html[dir='rtl'] .s8m-lead { line-height: 1.6; }
+html[dir='rtl'] .s8-m .s8-card > * { left: auto; right: 1.7rem; }
+html[dir='rtl'] .s8-m .s8-time { right: auto; left: 2.6rem; padding: .4rem .8rem; }
+html[dir='rtl'] .s8-m .s8-reach { left: auto; right: 1.9rem; }
+html[dir='rtl'] .s8-m .s8-paid { right: auto; left: 1.7rem; }
+
+/* ---------------- S9 integrations (centred, symmetric) ---------------- */
+html[dir='rtl'] .s9-h--d { font-size: 9.6rem; line-height: 12rem; top: 10rem; }
+html[dir='rtl'] .s9-h--m { line-height: 5.6rem; }
+html[dir='rtl'] .s9-lead, html[dir='rtl'] .s9m-lead { line-height: 1.65; }
+
+/* ---------------- S10 FAQ: card and list swap columns, icons to the left ---------------- */
+html[dir='rtl'] .s10-h2 { font-size: 9.6rem; line-height: 12rem; top: 10.4rem; }
+html[dir='rtl'] .s10-tabs--d { left: auto; right: 43.6rem; }
+html[dir='rtl'] .s10-col { margin-left: 0; margin-right: 8.2rem; }
+html[dir='rtl'] .s10-q { text-align: right; }
+html[dir='rtl'] .s10-d .s10-q { padding: 1.9rem 3.9rem 1.9rem 8rem; }
+html[dir='rtl'] .s10-d .is-open .s10-q { padding: 3.1rem 3.9rem .2rem 8rem; }
+html[dir='rtl'] .s10-d .s10-ic { right: auto; left: 1.7rem; }
+html[dir='rtl'] .s10-m .s10-ic { right: auto; left: 1.3rem; }
+html[dir='rtl'] .s10-m .is-open .s10-ic { right: auto; left: 2.1rem; }
+/* the English .is-2 flag counts English lines; Arabic wraps differently, so a closed icon centres on its question */
+html[dir='rtl'] .s10-m .s10-item:not(.is-open) .s10-ic { top: calc(50% - 1.6rem); }
+html[dir='rtl'] .s10-still-t, html[dir='rtl'] .s10-still-b { left: auto; right: 4rem; }
+html[dir='rtl'] .s10-d .s10-still-t, html[dir='rtl'] .s10-d .s10-still-b, html[dir='rtl'] .s10-d .s10-wa { left: auto; right: 3rem; }
+html[dir='rtl'] .s10-d .s10-still-b { line-height: 1.6; }
+html[dir='rtl'] .s10-blocks { left: -25rem; }
+html[dir='rtl'] .s10-cube { left: auto; right: -8.099rem; }
+html[dir='rtl'] .s10m-h2 { line-height: 6.4rem; }
+html[dir='rtl'] .s10m-still .s10-still-t, html[dir='rtl'] .s10m-still .s10-still-b, html[dir='rtl'] .s10m-still .s10-wa { left: auto; right: 2.2rem; }
+html[dir='rtl'] .s10m-still .s10-still-b { line-height: 1.6; }
+html[dir='rtl'] .s10m-blocks { left: -4.5rem; }
+
+/* ---------------- S11 brief: the terminal frame stays, its questions read right to left ---------------- */
+html[dir='rtl'] .s11-h2 { line-height: 12.2rem; font-size: 9.2rem; top: 7.6rem; }
+html[dir='rtl'] .s11-cube { left: -3.17rem; }
+html[dir='rtl'] .s11-glow { left: 60rem; }
+html[dir='rtl'] .s11-d .s11-book { right: auto; left: 12rem; }
+html[dir='rtl'] .s11-d .s11-cta { left: auto; right: 12rem; text-align: right; line-height: 1.6; }
+html[dir='rtl'] .s11-term--d .s11-prompt { left: auto; right: 3.5rem; }
+html[dir='rtl'] .s11-term--d .s11-g--p { left: auto; right: 3.5rem; }
+html[dir='rtl'] .s11-term--d .s11-g--s { left: auto; right: 42.7rem; }
+html[dir='rtl'] .s11-term--d .s11-g--t { left: auto; right: 81.9rem; }
+html[dir='rtl'] .s11-term--d .s11-opt { position: static; margin-right: 1rem; }
+html[dir='rtl'] .s11-term--d .s11-cmd { left: auto; right: 3.5rem; }
+html[dir='rtl'] .s11-bb--d { left: auto; right: 77.5rem; }
+html[dir='rtl'] .s11m-h2 { line-height: 5.4rem; font-size: 3.8rem; top: 8.8rem; }
+
+/* ---------------- S12 footer: brand right, columns and legal row mirrored ---------------- */
+html[dir='rtl'] .s12-brand p { left: auto; right: 0; }
+html[dir='rtl'] .s12-brand .s12-logo { direction: ltr; }
+html[dir='rtl'] .s12-col ul { left: auto; right: 0; }
+html[dir='rtl'] .s12-d .s12-brand { left: auto; right: 8rem; }
+html[dir='rtl'] .s12-cols--d .s12-col--0 { left: auto; right: 56rem; }
+html[dir='rtl'] .s12-cols--d .s12-col--1 { left: auto; right: 84rem; }
+html[dir='rtl'] .s12-cols--d .s12-col--2 { left: auto; right: 112rem; }
+html[dir='rtl'] .s12-d .s12-copy { left: auto; right: 8rem; }
+html[dir='rtl'] .s12-d .s12-pka { left: auto; right: 56rem; }
+html[dir='rtl'] .s12-d .s12-pt { left: auto; right: 112rem; }
+html[dir='rtl'] .s12-d .s12-legal .s12-lang { left: 8rem; right: auto; }
+html[dir='rtl'] .s12-m .s12-brand { left: auto; right: 2rem; }
+html[dir='rtl'] .s12-cols--m .s12-col--0 { left: auto; right: 2rem; }
+html[dir='rtl'] .s12-cols--m .s12-col--1 { left: auto; right: 20rem; }
+html[dir='rtl'] .s12-cols--m .s12-col--2 { left: auto; right: 2rem; }
+html[dir='rtl'] .s12-m .s12-legal p { left: auto; right: 2rem; }
+html[dir='rtl'] .s12-m .s12-legal .s12-lang { right: auto; left: 2rem; }
+html[dir='rtl'] .s12-legal { left: 0; right: 0; }
+@media (max-width: 1099.98px) {
+  html[dir='rtl'] .s10-m .s10-q { padding: 1.7rem 1.9rem 1.7rem 1.3rem; }
+  html[dir='rtl'] .s10-m .is-open .s10-q { padding: 2.3rem 2.1rem 0 2.1rem; }
+  /* the mobile topic chips sit at English x positions; Arabic labels have other widths, so they wrap as a row instead */
+  html[dir='rtl'] .s10-tabs--m { display: flex; flex-wrap: wrap; align-content: flex-start; gap: .8rem .6rem; }
+  html[dir='rtl'] .s10-tabs--m .s10-tab { position: relative; left: auto !important; top: auto !important; }
+}

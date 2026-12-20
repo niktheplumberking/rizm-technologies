@@ -1,4 +1,5 @@
 import React from 'react';
+import { t, isAr } from '../i18n/lang';
 import './s7-trust.css';
 
 /** S7 Trust. Figma: desktop 1374:437 (1440 x 1230), mobile 1383:553 (390 x 1240); dark 1381:775 / 1386:648.
@@ -10,19 +11,15 @@ type Seal = { code: string[]; title: string; body: string; x: number; y: number 
  *  shorter than Figma (fit to a laptop screen): everything from the seals down is raised by LIFT, the title by 40. */
 const LIFT = 122;
 const DH = 920;
-const SEALS: Seal[] = [
-  { code: ['PDPL'], title: 'Data protection', body: 'Clear roles. Only the data you need.', x: 74.44, y: 763.8 },
-  { code: ['NCA'], title: 'Cybersecurity', body: 'Controls appropriate to your project.', x: 307.06, y: 648.72 },
-  { code: ['CST'], title: 'Hosting & operations', body: 'Processing locations and responsibilities.', x: 539.69, y: 591.7 },
-  { code: ['ZATCA', 'SAMA'], title: 'Invoicing & payments', body: 'Integrations with defined requirements.', x: 772.31, y: 591.7 },
-  { code: ['COMMERCE', 'PDPL'], title: 'Responsible marketing', body: 'Accurate content and appropriate consent.', x: 1004.94, y: 648.72 },
-  { code: ['SDAIA'], title: 'Responsible AI', body: 'Approved knowledge. Permissions. Oversight.', x: 1237.56, y: 763.8 },
-];
+const SEAL_XY = [[74.44, 763.8], [307.06, 648.72], [539.69, 591.7], [772.31, 591.7], [1004.94, 648.72], [1237.56, 763.8]];
+/** Copy from the page language by index (src/v5/i18n). The arc is symmetric, so the positions stay; in RTL the DOM order
+ *  (and so the stagger) simply reads from the right, as the first seal is drawn at the right-hand end. */
+const SEALS: Seal[] = t.s7.seals.map((c, i) => ({ code: [...c.code], title: c.title, body: c.body, x: SEAL_XY[isAr ? 5 - i : i][0], y: SEAL_XY[isAr ? 5 - i : i][1] }));
 /** Mobile grid (Figma 1383:558 ...): two columns, three rows. */
 const MPOS = [[57, 334], [237, 334], [57, 604], [237, 604], [57, 834], [237, 834]];
 
-const LEAD = 'Data protection, security, and sector requirements inform the project from the start.';
-const NOTE = 'Requirements are assessed against our role, the client’s sector, and the service scope. Registrations and certifications require verified evidence; a test report is not a certification.';
+const LEAD = t.s7.lead;
+const NOTE = t.s7.note;
 
 /** A point on a circle, angle in degrees from straight up, clockwise (screen y down). */
 const pt = (cx: number, cy: number, r: number, a: number) => {
@@ -98,8 +95,8 @@ export function S7Trust() {
         <div className="canvas s7-d d-only">
           <span className="glow s7-glow" data-depth="20" />
           <h2 className="s7-h s7-h--d" id="s7-h" data-t="2">
-            <span className="hl">Trust starts</span>
-            <span className="hl s7-h2">with how we work.</span>
+            <span className="hl">{t.s7.heading[0]}</span>
+            <span className="hl s7-h2">{t.s7.heading[1]}</span>
           </h2>
           <p className="s7-lead" data-t="3">{LEAD}</p>
 
@@ -139,8 +136,8 @@ export function S7Trust() {
         {/* ---------------- mobile ---------------- */}
         <div className="mcol s7-m m-only">
           <h2 className="s7-h s7-h--m" data-t="2">
-            <span className="hl">Trust starts</span>
-            <span className="hl s7-h2">with how we work.</span>
+            <span className="hl">{t.s7.heading[0]}</span>
+            <span className="hl s7-h2">{t.s7.heading[1]}</span>
           </h2>
           <p className="s7m-lead" data-t="3">{LEAD}</p>
           <span className="s7m-planet" aria-hidden="true" />
@@ -163,7 +160,7 @@ export function S7Trust() {
           <span className="s7-base s7m-base" aria-hidden="true" />
           <ul className="s7m-seals">
             {SEALS.map((s, i) => (
-              <li key={s.title} className="s7m-item" data-t="5" style={{ left: `${MPOS[i][0] / 10}rem`, top: `${MPOS[i][1] / 10}rem` }}>
+              <li key={s.title} className="s7m-item" data-t="5" style={{ left: `${MPOS[isAr ? i ^ 1 : i][0] / 10}rem`, top: `${MPOS[i][1] / 10}rem` }}>
                 <SealMark code={s.code} m />
                 <h3 className="s7-title">{s.title}</h3>
                 <p className="s7-body">{s.body}</p>

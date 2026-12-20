@@ -10,7 +10,7 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link id="rz-font-ar" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;600;700&display=swap" rel="stylesheet" />
     <meta property="og:title" content="RIZM | Digital transformation partner" />
     <meta property="og:description" content="The all in one Saudi businesses solutions platform for smart, cost effective, revenue driving technology integrations." />
     <meta property="og:type" content="website" />
@@ -19,6 +19,11 @@
       /* Before first paint (MOTION.md 1): theme, rem scale, motion classes, the once-per-session cube intro. */
       (function () {
         var d = document.documentElement;
+        /* "/ar" is the Arabic homepage (src/v5/i18n): direction and the full Arabic weight range before first paint. */
+        if (/^\/ar\/?$/i.test(location.pathname)) {
+          d.setAttribute('lang', 'ar'); d.setAttribute('dir', 'rtl');
+          var fa = document.getElementById('rz-font-ar'); if (fa) fa.href = fa.href.replace('wght@500;600;700', 'wght@400;500;600;700');
+        }
         try { var t = localStorage.getItem('rz-theme'); if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t); } catch (e) {}
         /* 1rem = 10 design px: desktop frames are 1440 wide (>= 1100 px screens), mobile frames 390 (capped at 560). */
         var mq = window.matchMedia('(min-width: 1100px)');

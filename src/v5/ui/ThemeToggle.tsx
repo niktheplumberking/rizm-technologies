@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { runThemeTransition, themeTransitionRunning } from '../motion/theme-transition';
+import { t } from '../i18n/lang';
 
 const get = (): 'light' | 'dark' => (document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
 
@@ -28,7 +29,7 @@ export function ThemeToggle({ small }: { small?: boolean }) {
   };
   return (
     <button type="button" className={`tt${small ? ' tt--s' : ''}`} onClick={flip} role="switch" aria-checked={theme === 'dark'}
-      aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} data-intro-item>
+      aria-label={theme === 'dark' ? t.theme.toLight : t.theme.toDark} data-intro-item>
       <span className="tt-cell" aria-hidden="true" />
       <svg className="tt-sun" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="5" /></svg>
       <svg className="tt-moon" viewBox="0 0 12 12" aria-hidden="true"><path d="M8.5 1.2A5 5 0 1 0 10.8 9 4 4 0 0 1 8.5 1.2Z" /></svg>

@@ -1,6 +1,7 @@
 import React from 'react';
 import './mini-cube.css';
 import { armMiniFlee } from '../motion/mini-flee';
+import { isAr } from '../i18n/lang';
 
 armMiniFlee();
 
@@ -20,10 +21,11 @@ export function CubeArt({ solid = 72, inset = 0, eager, flip, art = 'cube' }: { 
 /** A small floating cube (Figma "floating mini cube"): a tiny CSS-3D glass cube drawn like the hero cube (3x3 glass
  *  cells per face, violet cell bottom-left of the front face), isolated: no mask, no halo, no shadow (`mini-cube.css`).
  *  Outer = parallax (data-depth) + entrance, middle = pointer dodge (`motion/mini-flee.ts`), inner = idle float
- *  (data-float) + depth-of-field blur. `rot` tilts the cube in the screen plane. Sizes in design px. */
+ *  (data-float) + depth-of-field blur. `rot` tilts the cube in the screen plane. Sizes in design px.
+ *  On the Arabic page (RTL) the cube mirrors with the layout: x is measured from the right edge. */
 export function MiniCube({ x, y, size, rot = 0, blur = 0, depth = 30, float = 10, t = true }: { x: number; y: number; size: number; rot?: number; blur?: number; depth?: number; float?: number; t?: boolean }) {
   return (
-    <span className="deco mini" style={{ left: `${x / 10}rem`, top: `${y / 10}rem`, width: `${size / 10}rem`, height: `${size / 10}rem`, ['--mc-s' as string]: `${size / 10}rem` }}
+    <span className="deco mini" style={{ [isAr ? 'right' : 'left']: `${x / 10}rem`, top: `${y / 10}rem`, width: `${size / 10}rem`, height: `${size / 10}rem`, ['--mc-s' as string]: `${size / 10}rem` }}
       data-depth={depth} {...(t ? { 'data-t': '5', 'data-g': '3' } : {})}>
       <span className="mini-flee">
         <span className="mini-in" data-float={float} style={{ filter: blur ? `blur(${blur / 10}rem)` : undefined }}>
