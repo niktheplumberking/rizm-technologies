@@ -59,6 +59,8 @@ export function Nav() {
             <RizmMark size={2.4} />
             <span className="nv-word">rizm</span><span className="nv-dot" aria-hidden="true" />
           </a>
+          <a className="nv-lang-m" href={HOME[OTHER]} hrefLang={OTHER} lang={OTHER} data-intro-item
+            aria-label={isAr ? 'English' : 'العربية'}>{t.nav.langOther}</a>
           <ThemeToggle small />
           <button type="button" className="nv-burger" aria-expanded={open} aria-controls="nv-menu" aria-label={open ? t.nav.closeMenu : t.nav.openMenu} onClick={() => setOpen(!open)} data-intro-item>
             <i /><i /><i />
@@ -69,6 +71,8 @@ export function Nav() {
         <ul>
           {NAV.map((n, i) => (<li key={n.href}><a href={n.href} onClick={close} tabIndex={open ? 0 : -1}>{t.nav.links[i]}</a></li>))}
         </ul>
+        <p className="nv-menu-lang"><span lang={isAr ? 'ar' : undefined}>{t.nav.langCurrent}</span> · <a href={HOME[OTHER]} hrefLang={OTHER} lang={OTHER}
+          tabIndex={open ? 0 : -1}>{t.nav.langOther}</a></p>
         <a className="btn nv-menu-cta" href={CONTACT_HREF} onClick={close} tabIndex={open ? 0 : -1}>{t.nav.cta} <span className="arr">{isAr ? '←' : '→'}</span></a>
         <p className="nv-menu-ar" lang="ar" dir="rtl">{t.nav.menuTagline}</p>
       </div>

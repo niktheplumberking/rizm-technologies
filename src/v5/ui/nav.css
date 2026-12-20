@@ -35,7 +35,18 @@
   .nv-pill--m .nv-brand { gap: .6rem; }
   .nv-pill--m .nv-word { font-size: 2.2rem; }
   .nv-pill--m .nv-dot { width: .6rem; height: .6rem; margin: 0 0 .3rem -.6rem; border-radius: 0; }
-  .nv-pill--m .tt { margin-left: auto; margin-right: 1.6rem; }
+  .nv-pill--m .tt { margin-inline: 1rem 1.2rem; }
+  /* language switch in the mobile bar (Nick 20 Dec): a small pill, 44 px tap target */
+  .nv-lang-m { margin-inline-start: auto; position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 4.4rem; height: 3.4rem;
+    padding: 0 1rem; border-radius: 1rem; border: 1.5px solid var(--line, rgba(11, 16, 38, .14)); font-size: 1.4rem; font-weight: 700; color: var(--ink); }
+  .nv-lang-m[lang='ar'] { font-family: var(--f-ar); font-size: 1.5rem; }
+  .nv-lang-m::after { content: ''; position: absolute; inset: -.5rem; }
+  [data-theme='dark'] .nv-lang-m { border-color: rgba(245, 243, 238, .2); }
+  .nv-menu-lang { margin-top: auto; margin-bottom: 1.6rem; font-size: 1.7rem; font-weight: 600; color: var(--ink-2); }
+  .nv-menu-lang [lang='ar'] { font-family: var(--f-ar); }
+  .nv-menu-lang a { display: inline-block; padding: 1rem .4rem; color: var(--accent-ink); text-decoration: underline; text-underline-offset: .3em; }
+  .nv-menu-lang + .nv-menu-cta { margin-top: 0; }
+  .nv-menu-cta, .nv-menu-lang, .nv-menu-ar { flex: none; }
   .nv-burger { width: 4.4rem; height: 4.4rem; border-radius: 1.2rem; background: var(--ink); position: relative; flex: none; }
   .nv-burger i { position: absolute; left: 1.3rem; width: 1.8rem; height: 2px; background: var(--field); transition: transform .45s var(--ease), opacity .3s; }
   .nv-burger i:nth-child(1) { top: 1.5rem; } .nv-burger i:nth-child(2) { top: 2.1rem; } .nv-burger i:nth-child(3) { top: 2.7rem; }

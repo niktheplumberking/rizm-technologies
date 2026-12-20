@@ -38,7 +38,6 @@ html[dir='rtl'] .nv-lang { margin-left: 2rem; margin-right: auto; }
 html[dir='rtl'] .nv-cta { margin-left: 0; margin-right: 2rem; }
 @media (max-width: 1099.98px) {
   html[dir='rtl'] .nv-pill--m { padding: 0 1.5rem 0 .8rem; }
-  html[dir='rtl'] .nv-pill--m .tt { margin-left: 1.6rem; margin-right: auto; }
   html[dir='rtl'] .nv-pill--m .nv-brand { direction: ltr; }
   html[dir='rtl'] .nv-menu li a { line-height: 1.4; }
 }
