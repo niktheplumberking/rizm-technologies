@@ -39,7 +39,7 @@ export function S1Hero() {
           <span className="glow s1-ground" />
           <span className="s1-refl"><span className="s1-refl-in"><CubeArt inset={0.98} flip /></span></span>
           <span className="glow s1-contact" />
-          <span className="s1-cube-art" data-tilt="5"><CubeArt inset={0.98} eager /></span>
+          <span className="s1-cube-art"><CubeArt inset={0.98} eager /></span>
         </div>
         <MiniCube x={1288.5} y={106.5} size={69} blur={3} depth={60} />
         <MiniCube x={1336.8} y={595.2} size={96} rot={-1} blur={1} depth={45} />
