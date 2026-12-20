@@ -29,6 +29,7 @@ function cubicle(size: number, kind: 'ink' | 'cell'): HTMLElement {
     const f = document.createElement('div');
     f.className = `ld-f ld-${n}`;
     f.style.transform = tf;
+    f.innerHTML = '<i class="ld-g"></i><i class="ld-s"></i>';
     c.appendChild(f);
   });
   return c;
@@ -43,14 +44,18 @@ function styleFaces(root: HTMLElement) {
     : { front: ink, back: '#141b42', right: '#070b1c', left: '#1b2350', top: '#2a3366', bottom: '#05081a' };
   $$('.ld-c:not(.is-cell) .ld-f', root).forEach((f) => {
     const n = f.className.replace(/.*ld-(\w+)$/, '$1');
-    f.style.background = shade[n] ?? ink;
-    f.style.boxShadow = `inset 0 0 0 1px ${line}`;
+    const sol = f.querySelector<HTMLElement>('.ld-s')!;
+    sol.style.background = shade[n] ?? ink;
+    sol.style.boxShadow = `inset 0 0 0 1px ${line}`;
   });
   const cellShade: Record<string, string> = { front: '#8b5cf6', back: '#6d45d6', right: '#5b37c2', left: '#9d76f8', top: '#b79bff', bottom: '#4a2aa6' };
   $$('.ld-c.is-cell .ld-f', root).forEach((f) => {
     const n = f.className.replace(/.*ld-(\w+)$/, '$1');
-    f.style.background = cellShade[n];
-    f.style.boxShadow = 'inset 0 0 0 1px rgba(255,255,255,.18)';
+    const sol = f.querySelector<HTMLElement>('.ld-s')!;
+    sol.style.background = cellShade[n];
+    sol.style.boxShadow = 'inset 0 0 0 1px rgba(255,255,255,.18)';
+    const g = f.querySelector<HTMLElement>('.ld-g')!;
+    g.style.background = 'linear-gradient(135deg, rgba(183,155,255,.85), rgba(139,92,246,.75))';
   });
 }
 
@@ -105,7 +110,9 @@ export function runCubeLoader(onHandoff: () => void, onLift: () => void, animate
   build.to(stage, { rotationY: 38, duration: 1.8, ease: 'power2.inOut' }, 0.15);
   build.to(cell, { y: px(cellAt[1]), rotationY: 0, autoAlpha: 1, duration: 0.8, ease: 'power3.inOut' }, 1.35);
   // Turn to face the visitor: the cube becomes the flat mark.
+  gsap.set(stage, { '--solid': 0 });
   build.to(stage, { rotationX: 0, rotationY: 0, duration: 1.0, ease: 'power3.inOut' }, 1.95);
+  build.to(stage, { '--solid': 1, duration: 0.8, ease: 'power2.inOut' }, 2.05);
   build.to(word, { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power3.out', stagger: 0.07 }, 2.2);
   build.fromTo(word, { y: 14 }, { y: 0, duration: 0.5, ease: 'power3.out', stagger: 0.07, immediateRender: false }, 2.2);
   if (dot) build.to(dot, { autoAlpha: 1, duration: 0.35, ease: 'power2.out' }, 2.55);
@@ -126,18 +133,23 @@ export function runCubeLoader(onHandoff: () => void, onLift: () => void, animate
     } });
     out.to(prog, { v: 100, duration: 0.35, ease: 'power2.out', onUpdate: paint }, 0);
     out.to([ld.querySelector('.ld-word'), ld.querySelector('.ld-meta'), ld.querySelector('.ld-skip')], { autoAlpha: 0, y: 12, duration: 0.4, ease: 'power2.in' }, 0.1);
-    // Back into 3D, then the camera flies into the violet cell.
-    out.to(stage, { rotationX: -18, rotationY: 30, duration: 0.7, ease: 'power2.inOut' }, 0.15);
-    out.to(cubes, { z: (i) => px(slots[i][2] * 2.4), x: (i) => px(slots[i][0] * 2.4), y: (i) => px(slots[i][1] * 2.4), autoAlpha: 0, duration: 1.0, ease: 'power3.in', stagger: 0.03 }, 0.6);
-    out.to(stage, { rotationX: 0, rotationY: 0, duration: 0.9, ease: 'power3.inOut' }, 0.75);
-    out.to(cell, { x: 0, y: 0, z: px(40), scale: 6, duration: 1.0, ease: 'power3.in' }, 0.75);
-    out.to(ld.querySelector('.ld-flash'), { autoAlpha: 1, duration: 0.35, ease: 'power2.in' }, 1.4);
-    out.to([ld.querySelector('.ld-grid'), ld.querySelector('.ld-glow')], { autoAlpha: 0, duration: 0.4, ease: 'power1.out' }, 1.4);
-    out.set(ld.querySelector('.ld-scene'), { autoAlpha: 0 }, 1.75);
-    out.set(ld, { backgroundColor: 'transparent' }, 1.75);
-    // The violet wash lifts away upward and reveals the hero, which starts playing while it lifts.
-    out.to(ld.querySelector('.ld-flash'), { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.9, ease: 'power3.inOut' }, 1.75);
-    out.add(onHandoff, 1.9);
+    // The mark turns back into a glass cube and flies into the hero, landing on the hero's cube art (same violet cell,
+    // bottom-left front), while the field fades away under it. One continuous move, no cut.
+    const target = document.querySelector<HTMLElement>(window.matchMedia('(min-width: 1100px)').matches ? '.s1-cube' : '.s1m-cube');
+    const scene = ld.querySelector<HTMLElement>('.ld-scene')!;
+    const o = scene.getBoundingClientRect();
+    let dx = 0, dy = 0, k = 1;
+    if (target) {
+      const r = target.getBoundingClientRect();
+      dx = r.left + r.width * 0.5 - o.left; dy = r.top + r.height * 0.47 - o.top;
+      k = (r.width * 0.6) / (px(S) * 1.45);
+    }
+    out.to(stage, { rotationX: -20, rotationY: -34, '--solid': 0, duration: 0.8, ease: 'power2.inOut' }, 0.1);
+    out.to(scene, { x: dx, y: dy, scale: k, duration: 1.3, ease: 'power3.inOut' }, 0.3);
+    out.to([ld.querySelector('.ld-grid'), ld.querySelector('.ld-glow')], { autoAlpha: 0, duration: 0.6, ease: 'power1.out' }, 0.4);
+    out.to(ld, { backgroundColor: html.getAttribute('data-theme') === 'dark' ? 'rgba(11,16,38,0)' : 'rgba(245,243,238,0)', duration: 0.8, ease: 'power2.inOut' }, 0.7);
+    out.to([...cubes, cell], { autoAlpha: 0, duration: 0.45, ease: 'power1.inOut', stagger: 0.03 }, 1.25);
+    out.add(onHandoff, 0.75);
   };
   const ready = () => { const wait = Math.max(0, MIN - (performance.now() - t0)); gsap.delayedCall(wait / 1000, lift); };
   if (document.readyState === 'complete') ready(); else window.addEventListener('load', ready, { once: true });

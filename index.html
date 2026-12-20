@@ -55,6 +55,11 @@
       .ld-stage { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
       .ld-c { position: absolute; transform-style: preserve-3d; }
       .ld-f { position: absolute; left: 0; top: 0; width: 100%; height: 100%; backface-visibility: hidden; }
+      .ld-f i { position: absolute; inset: 0; display: block; border-radius: 2px; }
+      .ld-g { background: linear-gradient(135deg, rgba(255,255,255,.7), rgba(196,181,253,.32)); box-shadow: inset 0 0 0 1px rgba(109,69,214,.5), inset 0 0 1.6rem rgba(139,92,246,.18); }
+      html[data-theme='dark'] .ld-g { background: linear-gradient(135deg, rgba(183,155,255,.22), rgba(139,92,246,.08)); box-shadow: inset 0 0 0 1px rgba(183,155,255,.7), inset 0 0 1.6rem rgba(139,92,246,.35); }
+      .ld-s { opacity: var(--solid, 0); }
+      .ld-scene { transform-origin: 0 0; }
       .ld-word { position: absolute; left: 50%; top: calc(44% + 21rem); transform: translateX(-50%); display: flex; align-items: baseline; gap: .2rem;
         font: 800 4.4rem/1 Manrope, system-ui, sans-serif; letter-spacing: -.04em; }
       .ld-word .ch { display: inline-block; opacity: 0; }
@@ -64,7 +69,6 @@
       .ld-bar { width: 16rem; height: 2px; background: currentColor; opacity: .18; position: relative; }
       .ld-bar i { position: absolute; inset: 0; background: #8b5cf6; transform-origin: 0 50%; transform: scaleX(0); opacity: 1; }
       .ld-skip { position: absolute; right: 3rem; top: 3rem; font: 600 1.3rem/1 Manrope, sans-serif; color: inherit; background: none; border: 0; opacity: .5; cursor: pointer; padding: 1.2rem; }
-      .ld-flash { position: absolute; inset: 0; background: #8b5cf6; opacity: 0; pointer-events: none; }
     </style>
   </head>
   <body>
@@ -75,7 +79,6 @@
       <div class="ld-word"><span class="ch">r</span><span class="ch">i</span><span class="ch">z</span><span class="ch">m</span><span class="dot"></span></div>
       <div class="ld-meta"><span>Make your next move</span><span class="ld-bar"><i></i></span><span class="ld-pc">000</span></div>
       <button class="ld-skip" type="button" tabindex="-1">Skip</button>
-      <div class="ld-flash"></div>
     </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>

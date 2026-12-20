@@ -35,7 +35,7 @@ export function S1Hero() {
         <Floor id="s1f" className="deco s1-floor" />
         <span className="glow s1-glow1" data-depth="30" />
         <span className="glow s1-glow2" data-depth="20" />
-        <div className="deco s1-cube" data-t="4" data-fx="nudge" data-g="1" data-depth="40">
+        <div className="deco s1-cube" data-depth="40">
           <span className="glow s1-ground" />
           <span className="s1-refl"><span className="s1-refl-in"><CubeArt inset={0.98} flip /></span></span>
           <span className="glow s1-contact" />
@@ -62,7 +62,7 @@ export function S1Hero() {
         <span className="glow s1m-glow" />
         <Headline size="m" />
         <p className="s1m-sub" data-t="3">{SUB}</p>
-        <div className="deco s1m-cube" data-t="4" data-fx="nudge" data-g="1">
+        <div className="deco s1m-cube">
           <span className="glow s1m-ground" />
           <span className="s1m-refl"><span className="s1m-refl-in"><CubeArt flip /></span></span>
           <span className="glow s1m-contact" />
