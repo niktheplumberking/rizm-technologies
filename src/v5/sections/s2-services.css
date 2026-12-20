@@ -1,18 +1,18 @@
 /* S2 Services. 1rem = 10 Figma px. Desktop 1366:521 (1440 x 1400), mobile 1382:470 (390 x 941).
    The section is data-theme="light" (Figma explicit Light mode in both themes): tokens below are the light set. */
 .sec.s2 { background: var(--inverse); color: var(--on-inverse); overflow: clip; }
-.s2-d { height: 140rem; }
-.s2-glow { left: 22rem; top: 52rem; width: 100rem; height: 70rem; background: radial-gradient(closest-side, rgba(140, 92, 245, .35), rgba(140, 92, 245, 0)); }
+.s2-d { height: 119rem; } /* fit pass: was 140 (Figma); vertical gaps tightened, window 70 -> 61.4 tall */
+.s2-glow { left: 22rem; top: 44rem; width: 100rem; height: 70rem; background: radial-gradient(closest-side, rgba(140, 92, 245, .35), rgba(140, 92, 245, 0)); }
 
 .s2-h, .s2m-h { font-weight: 800; color: var(--on-inverse); text-align: center; white-space: nowrap; }
 .s2-h .hl, .s2m-h .hl { display: block; }
 .s2-h .s2-h2, .s2m-h .s2-h2 { color: var(--inverse-muted); }
-.s2-h { position: absolute; left: 0; right: 0; top: 11rem; font-size: 12rem; line-height: 11.2rem; letter-spacing: -.05em; }
-.s2-lead { position: absolute; left: 0; right: 0; top: 37rem; text-align: center; font-size: 2.2rem; line-height: 3rem; font-weight: 500; color: var(--inverse-muted); }
-.s2-line { position: absolute; left: 0; right: 0; top: 126.2rem; text-align: center; font-size: 1.5rem; line-height: 2rem; font-weight: 500; color: var(--inverse-muted); }
+.s2-h { position: absolute; left: 0; right: 0; top: 9rem; font-size: 12rem; line-height: 11.2rem; letter-spacing: -.05em; }
+.s2-lead { position: absolute; left: 0; right: 0; top: 33rem; text-align: center; font-size: 2.2rem; line-height: 3rem; font-weight: 500; color: var(--inverse-muted); }
+.s2-line { position: absolute; left: 0; right: 0; top: 112.5rem; text-align: center; font-size: 1.5rem; line-height: 2rem; font-weight: 500; color: var(--inverse-muted); }
 
-/* ---------------- window (150, 470, 1140 x 700) ---------------- */
-.s2-win { position: absolute; left: 15rem; top: 47rem; width: 114rem; height: 70rem; border-radius: 2.2rem; overflow: hidden; background: var(--surface);
+/* ---------------- window (Figma 150, 470, 1140 x 700; fit pass: top 38.5, 614 tall) ---------------- */
+.s2-win { position: absolute; left: 15rem; top: 38.5rem; width: 114rem; height: 61.4rem; border-radius: 2.2rem; overflow: hidden; background: var(--surface);
   box-shadow: 0 4rem 9rem -1rem rgba(10, 15, 38, .45); }
 .s2-win-edge { position: absolute; inset: 0; border: 1px solid var(--inverse-line); border-radius: inherit; pointer-events: none; }
 .s2-bar { position: absolute; left: 0; top: 0; width: 100%; height: 5.2rem; background: var(--field-2); }
@@ -22,7 +22,7 @@
 .s2-url span { grid-area: 1 / 1; opacity: 0; transition: opacity .35s var(--ease-io); }
 .s2-url span.is-on { opacity: 1; transition-delay: .12s; }
 
-.s2-side { position: absolute; left: 0; top: 5.2rem; width: 30rem; height: 64.8rem; background: var(--field); }
+.s2-side { position: absolute; left: 0; top: 5.2rem; width: 30rem; height: 56.2rem; background: var(--field); }
 .s2-side-h { position: absolute; left: 2.8rem; top: 3rem; font-size: 1.3rem; line-height: 1.8rem; font-weight: 700; color: var(--muted); }
 .s2-sel { position: absolute; left: 1.4rem; top: 6.2rem; width: 27.2rem; height: 4.8rem; border-radius: 1.2rem; background: var(--surface); border: 1px solid var(--line);
   box-shadow: 0 .6rem .9rem rgba(10, 15, 38, .08); transition: transform .55s var(--ease); }
@@ -33,27 +33,27 @@
 .s2-tab.is-on { font-weight: 700; color: var(--ink); padding-left: 1.7rem; }
 .s2-tab:not(.is-on):hover { color: var(--ink); }
 .s2-tab:focus-visible { outline-offset: -2px; border-radius: 1.2rem; }
-.s2-div { position: absolute; left: 30rem; top: 5.2rem; width: 1px; height: 64.8rem; background: var(--line); }
-.s2-panel { position: absolute; left: 30.1rem; top: 5.2rem; width: 83.9rem; height: 64.8rem; background: var(--surface); }
+.s2-div { position: absolute; left: 30rem; top: 5.2rem; width: 1px; height: 56.2rem; background: var(--line); }
+.s2-panel { position: absolute; left: 30.1rem; top: 5.2rem; width: 83.9rem; height: 56.2rem; background: var(--surface); }
 
 /* panes: all six are stacked; the active one crossfades in with a short rise (one continuous ease) */
 .s2-panes { position: absolute; inset: 0; }
 .s2-pane { position: absolute; inset: 0; opacity: 0; transform: translateY(1.2rem); visibility: hidden;
   transition: opacity .3s var(--ease-io), transform .3s var(--ease-io), visibility 0s linear .3s; }
 .s2-pane.is-on { opacity: 1; transform: none; visibility: visible; transition: opacity .5s var(--ease-io) .14s, transform .7s var(--ease) .14s, visibility 0s; }
-.s2-pt { position: absolute; left: 5.6rem; top: 5.7rem; font-size: 4.4rem; line-height: 5rem; font-weight: 800; letter-spacing: -.025em; color: var(--ink); white-space: nowrap; }
+.s2-pt { position: absolute; left: 5.6rem; top: 3.6rem; font-size: 4.4rem; line-height: 5rem; font-weight: 800; letter-spacing: -.025em; color: var(--ink); white-space: nowrap; }
 .s2-pt span { display: block; }
 .s2-pt .s2-pt2 { color: var(--muted); }
-.s2-pb { position: absolute; left: 5.6rem; top: 17.2rem; width: 52rem; font-size: 1.7rem; line-height: 1.5; font-weight: 500; color: var(--ink-2); }
-.s2-box { position: absolute; left: 5.6rem; top: 26.2rem; width: 72.7rem; height: 28rem; border-radius: 1.8rem; background: var(--field); overflow: hidden; }
-.s2-pbtn { position: absolute; right: 5.6rem; top: 6rem; display: inline-flex; align-items: center; gap: 1rem; height: 5rem; padding: 0 2.4rem; border-radius: 1.2rem;
+.s2-pb { position: absolute; left: 5.6rem; top: 15rem; width: 52rem; font-size: 1.7rem; line-height: 1.5; font-weight: 500; color: var(--ink-2); }
+.s2-box { position: absolute; left: 5.6rem; top: 22.4rem; width: 72.7rem; height: 28rem; border-radius: 1.8rem; background: var(--field); overflow: hidden; }
+.s2-pbtn { position: absolute; right: 5.6rem; top: 3.9rem; display: inline-flex; align-items: center; gap: 1rem; height: 5rem; padding: 0 2.4rem; border-radius: 1.2rem;
   background: var(--ink); color: var(--field); font-size: 1.6rem; line-height: 2.2rem; font-weight: 700; white-space: nowrap; transition: background-color .3s var(--ease-io); }
 .s2-pbtn span { display: inline-block; transition: transform .45s var(--ease); }
 .s2-pbtn:hover { background: var(--accent-ink); }
 .s2-pbtn:hover span { transform: translateX(.4rem); }
 
-/* ---------------- dock (460, 1120, 520 x 96) + tooltip (1082) ---------------- */
-.s2-dock { position: absolute; left: 46rem; top: 112rem; width: 52rem; height: 9.6rem; }
+/* ---------------- dock (Figma 460, 1120, 520 x 96; fit pass: overlaps the window bottom by 1.4rem) + tooltip ---------------- */
+.s2-dock { position: absolute; left: 46rem; top: 98.5rem; width: 52rem; height: 9.6rem; }
 .s2-glass { position: absolute; inset: 0; border-radius: 2.8rem; background: rgba(255, 255, 255, .92); border: 1px solid var(--line);
   box-shadow: 0 2rem 5rem -.8rem rgba(10, 15, 38, .35); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .s2-tile { position: absolute; top: 1.4rem; width: 6.8rem; height: 6.8rem; border-radius: 1.8rem; }

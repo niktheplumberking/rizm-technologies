@@ -4,22 +4,24 @@
 .s6-seam--m { height: 3.6rem; }
 
 /* ---------- left column ---------- */
-.s6-d { height: 130rem; }
-.s6-h { position: absolute; left: 7.6rem; top: 12rem; font-weight: 800; font-size: 9.6rem; line-height: 1; letter-spacing: -.035em; color: var(--ink); white-space: nowrap; }
+/* Fit pass (20 Dec): Figma 130rem tightened to 97rem. Same type sizes; gaps closed, rows 15 -> 12.6rem, node map 110 -> 80rem
+   (S6Ai.tsx NODES/BEAMS), phone 85 %. */
+.s6-d { height: 97rem; }
+.s6-h { position: absolute; left: 7.6rem; top: 10rem; font-weight: 800; font-size: 9.6rem; line-height: 1; letter-spacing: -.035em; color: var(--ink); white-space: nowrap; }
 .s6-h .hl, .s6m-h .hl { display: block; }
 .s6-h-2 { color: var(--muted); }
-.s6-body { position: absolute; left: 8rem; top: 36.2rem; width: 50rem; font-size: 1.9rem; line-height: 1.5; font-weight: 500; color: var(--ink-2); }
-.s6-rows { position: absolute; left: 8rem; top: 53rem; width: 50rem; border-bottom: 1px solid var(--line); }
-.s6-row { height: 15rem; border-top: 1px solid var(--line); padding-top: 2.1rem; }
+.s6-body { position: absolute; left: 8rem; top: 32.6rem; width: 50rem; font-size: 1.9rem; line-height: 1.5; font-weight: 500; color: var(--ink-2); }
+.s6-rows { position: absolute; left: 8rem; top: 45.6rem; width: 50rem; border-bottom: 1px solid var(--line); }
+.s6-row { height: 12.6rem; border-top: 1px solid var(--line); padding-top: 2.1rem; }
 .s6-row h3 { width: 44rem; font-size: 2.4rem; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; color: var(--ink); }
 .s6-row p { margin-top: .4rem; width: 42rem; font-size: 1.6rem; line-height: 1.5; font-weight: 500; color: var(--muted); }
-.btn.s6-btn { position: absolute; left: 8rem; top: 102.8rem; height: 6rem; padding: 0 2.8rem; gap: 1.2rem; border-radius: 1.2rem; font-size: 1.7rem;
+.btn.s6-btn { position: absolute; left: 8rem; top: 86.8rem; height: 6rem; padding: 0 2.8rem; gap: 1.2rem; border-radius: 1.2rem; font-size: 1.7rem;
   background: var(--ink); color: var(--field); }
 
 /* ---------- node map (1373:518: 760 x 1100 at 620, 150) ---------- */
-.s6-map { position: absolute; left: 62rem; top: 15rem; width: 76rem; height: 110rem; }
-.s6-glow { left: 11rem; top: 13rem; width: 56rem; height: 56rem; background: radial-gradient(closest-side, rgba(139, 92, 246, .16), rgba(139, 92, 246, 0)); }
-.s6-lines { position: absolute; left: 0; top: 0; width: 76rem; height: 110rem; overflow: visible; pointer-events: none; }
+.s6-map { position: absolute; left: 62rem; top: 10rem; width: 76rem; height: 80rem; }
+.s6-glow { left: 11rem; top: 8rem; width: 56rem; height: 56rem; background: radial-gradient(closest-side, rgba(139, 92, 246, .16), rgba(139, 92, 246, 0)); }
+.s6-lines { position: absolute; left: 0; top: 0; width: 76rem; height: 80rem; overflow: visible; pointer-events: none; }
 .s6-beam { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-linecap: round; }
 .s6-beam--on { stroke: var(--cell); stroke-width: 2.5; }
 .s6-beam--dash { stroke-dasharray: 6 6; }
@@ -37,16 +39,17 @@ html.no-motion .s6-pulses { display: none; }
 .s6-n { position: absolute; left: 1.8rem; top: 3.4rem; font-weight: 700; font-size: 2rem; line-height: 2.7rem; letter-spacing: -.005em; color: var(--ink); white-space: nowrap; }
 .s6-live { position: absolute; left: 15.2rem; top: 1.6rem; width: 1rem; height: 1rem; border-radius: .5rem; background: var(--ok); }
 
-.s6-hub { position: absolute; left: 28rem; top: 30rem; width: 22rem; height: 22rem; border-radius: 2.8rem; background: var(--inverse);
+.s6-hub { position: absolute; left: 28rem; top: 25rem; width: 22rem; height: 22rem; border-radius: 2.8rem; background: var(--inverse);
   box-shadow: 0 2.4rem 6rem -.8rem rgba(10, 15, 38, .25); }
 .s6-hub-w { position: absolute; left: 2.8rem; top: 2.8rem; font-weight: 800; font-size: 4.4rem; line-height: 6rem; letter-spacing: -.03em; color: var(--on-inverse); }
 .s6-hub-dot { position: absolute; left: 12.8rem; top: 6.2rem; width: 1rem; height: 1rem; border-radius: .2rem; background: var(--cell); }
 .s6-hub-k { position: absolute; left: 2.8rem; top: 9.4rem; font-family: var(--f-mono); font-weight: 500; font-size: 1.1rem; line-height: 1.4rem; letter-spacing: .14em; color: var(--inverse-muted); white-space: nowrap; }
 .s6-hub-t { position: absolute; left: 2.8rem; top: 12.2rem; font-weight: 500; font-size: 1.3rem; line-height: 1.8rem; color: var(--inverse-muted); white-space: nowrap; }
 
-/* phone (sample) 1373:552: 255.2 x 528 at 494.8, 548 */
-.s6-phone { position: absolute; left: 49.48rem; top: 54.8rem; width: 25.52rem; height: 52.8rem; border-radius: 3.872rem; background: var(--device);
-  box-shadow: 0 2.64rem 6.16rem -.704rem rgba(10, 15, 38, .28); }
+/* phone (sample) 1373:552: 255.2 x 528 (Figma at 494.8, 548). Fit pass: shown at 85 % beside the hub, right edge kept at 750. */
+.s6-phone { position: absolute; left: 53.31rem; top: 33rem; width: 21.69rem; height: 44.88rem; }
+.s6-phone-in { position: absolute; left: 0; top: 0; width: 25.52rem; height: 52.8rem; border-radius: 3.872rem; background: var(--device);
+  box-shadow: 0 2.64rem 6.16rem -.704rem rgba(10, 15, 38, .28); transform: scale(.85); transform-origin: 0 0; }
 .s6-screen { position: absolute; left: .88rem; top: .88rem; width: 23.76rem; height: 51.04rem; border-radius: 3.168rem; background: var(--field); overflow: hidden; }
 .s6-pbar { position: absolute; left: 0; top: 0; width: 100%; height: 7.39rem; background: var(--surface); }
 .s6-av { position: absolute; left: 1.58rem; top: 2.64rem; width: 3.17rem; height: 3.17rem; border-radius: 50%; background: var(--ink);

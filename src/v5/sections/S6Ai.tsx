@@ -12,14 +12,30 @@ const ROWS = [
   { t: 'Workflows that connect your tools', d: 'Orders, bookings and leads move between your systems without manual entry.' },
   { t: 'Reports that build themselves', d: 'Daily and weekly summaries, sent to the people who need them.' },
 ];
-/** Node cards: kind, name, Figma position inside the node map (desktop 760 x 1100 frame) / mobile column. */
+/** Node cards: kind, name, position inside the node map (desktop 760 x 800, fit pass; Figma frame 760 x 1100) / mobile column. */
 const NODES = [
   { k: 'CHANNEL', n: 'WhatsApp', d: [160, 80], m: [20, 828], live: true },
   { k: 'CHANNEL', n: 'Website chat', d: [500, 40], m: [230, 828] },
-  { k: 'SYSTEM', n: 'CRM', d: [560, 290], m: [20, 1078] },
-  { k: 'SYSTEM', n: 'Email', d: [0, 450], m: [230, 1078] },
-  { k: 'SYSTEM', n: 'ERP', d: [30, 690], m: [20, 1168] },
-  { k: 'OUTPUT', n: 'Daily report', d: [230, 880], m: [230, 1168] },
+  { k: 'SYSTEM', n: 'CRM', d: [560, 210], m: [20, 1078] },
+  { k: 'SYSTEM', n: 'Email', d: [0, 390], m: [230, 1078] },
+  { k: 'SYSTEM', n: 'ERP', d: [30, 600], m: [20, 1168] },
+  { k: 'OUTPUT', n: 'Daily report', d: [230, 720], m: [230, 1168] },
+];
+/** Desktop fit pass (20 Dec): the map is 800 tall instead of Figma's 1100 (hub 300 -> 250, nodes pulled in, phone 85 %
+ *  beside the hub), so the whole map and the left column fit one laptop screen. Connections run centre to centre. */
+const HUB = [390, 360];
+const ctr = (n: number) => [NODES[n].d[0] + 90, NODES[n].d[1] + 38];
+/** Each connection is its own small SVG sized to the line, so the engine's scroll draw (data-scrub-draw, triggered by the
+ *  line's own box) starts as the line enters the screen and is complete while both of its ends are still in view.
+ *  Lines draw in reading order: from the upper end down. */
+type BeamDef = { a: number[]; b: number[]; on?: boolean; dash?: boolean };
+const BEAMS: BeamDef[] = [
+  { a: ctr(0), b: HUB, on: true },          // WhatsApp -> agent (live)
+  { a: ctr(1), b: HUB },                    // Website chat
+  { a: ctr(2), b: HUB },                    // CRM
+  { a: HUB, b: ctr(3) },                    // Email
+  { a: HUB, b: ctr(4) },                    // ERP
+  { a: HUB, b: ctr(5), on: true, dash: true }, // Daily report (dashed, drawn through a mask)
 ];
 const pos = ([x, y]: number[]) => ({ left: `${x / 10}rem`, top: `${y / 10}rem` });
 
@@ -60,6 +76,29 @@ function Pulse({ path, begin, dur = 7 }: { path: string; begin: number; dur?: nu
         keyPoints="0;1;1" keyTimes="0;0.4;1" keySplines="0.45 0 0.25 1;0 0 1 1" />
       <animate attributeName="opacity" dur={`${dur}s`} begin={`${begin}s`} repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.06;0.33;0.4;1" />
     </circle>
+  );
+}
+
+function Beam({ a, b, on, dash, i }: BeamDef & { i: number }) {
+  const x = Math.min(a[0], b[0]); const y = Math.min(a[1], b[1]);
+  const w = Math.abs(a[0] - b[0]); const h = Math.abs(a[1] - b[1]);
+  const d = `M${a[0]} ${a[1]}L${b[0]} ${b[1]}`;
+  const id = `s6-dash-m${i}`;
+  return (
+    <svg className="s6-lines s6-beam-svg" viewBox={`${x} ${y} ${w} ${h}`} style={{ left: `${x / 10}rem`, top: `${y / 10}rem`, width: `${w / 10}rem`, height: `${h / 10}rem` }} aria-hidden="true">
+      {dash ? (
+        <>
+          <defs>
+            <mask id={id} maskUnits="userSpaceOnUse" x={x - 10} y={y - 10} width={w + 20} height={h + 20}>
+              <path d={d} stroke="#fff" strokeWidth="6" strokeLinecap="round" fill="none" data-scrub-draw="top 95%" />
+            </mask>
+          </defs>
+          <path className="s6-beam s6-beam--on s6-beam--dash" d={d} mask={`url(#${id})`} />
+        </>
+      ) : (
+        <path className={`s6-beam${on ? ' s6-beam--on' : ''}`} d={d} data-scrub-draw="top 95%" />
+      )}
+    </svg>
   );
 }
 
@@ -110,21 +149,11 @@ export function S6Ai() {
 
         <div className={`s6-map${dOn ? ' is-on' : ''}`} ref={dRef}>
           <span className="glow s6-glow" data-depth="24" />
-          <svg className="s6-lines" viewBox="0 0 760 1100" aria-hidden="true">
-            <defs>
-              <mask id="s6-dash-m" maskUnits="userSpaceOnUse" x="0" y="0" width="760" height="1100">
-                <path d="M390 410L320 918" stroke="#fff" strokeWidth="6" strokeLinecap="round" fill="none" data-scrub-draw="top 95%" />
-              </mask>
-            </defs>
-            <path className="s6-beam" d="M390 410L120 728" data-scrub-draw="top 95%" />
-            <path className="s6-beam" d="M390 410L90 488" data-scrub-draw="top 95%" />
-            <path className="s6-beam" d="M390 410L650 328" data-scrub-draw="top 95%" />
-            <path className="s6-beam" d="M390 410L590 78" data-scrub-draw="top 95%" />
-            <path className="s6-beam s6-beam--on" d="M390 410L250 118" data-scrub-draw="top 95%" />
-            <path className="s6-beam s6-beam--on s6-beam--dash" d="M390 410L320 918" mask="url(#s6-dash-m)" />
+          {BEAMS.map((bm, i) => <React.Fragment key={i}><Beam i={i} {...bm} /></React.Fragment>)}
+          <svg className="s6-lines" viewBox="0 0 760 800" aria-hidden="true">
             <g className="s6-pulses">
-              <Pulse path="M250 118L390 410" begin={0} />
-              <Pulse path="M390 410L320 918" begin={3.1} />
+              <Pulse path={`M${ctr(0).join(' ')}L${HUB.join(' ')}`} begin={0} />
+              <Pulse path={`M${HUB.join(' ')}L${ctr(5).join(' ')}`} begin={3.1} />
             </g>
           </svg>
           {NODES.map((n) => (
@@ -140,6 +169,7 @@ export function S6Ai() {
             <span className="s6-hub-t">Answers · Routes · Logs</span>
           </div>
           <div className="s6-phone" data-t="4">
+            <div className="s6-phone-in">
             <div className="s6-screen">
               <span className="s6-pbar" />
               <span className="s6-av" aria-hidden="true">r</span>
@@ -151,10 +181,11 @@ export function S6Ai() {
               ))}
               <span className="s6-input" aria-hidden="true"><span lang="ar" dir="rtl">اكتب رسالتك…</span><i /></span>
             </div>
+            </div>
           </div>
         </div>
-        <MiniCube x={658} y={1108} size={84} rot={8} blur={2} depth={50} />
-        <MiniCube x={530} y={60} size={60} rot={-6} blur={4} depth={70} />
+        <MiniCube x={658} y={880} size={84} rot={8} blur={2} depth={50} />
+        <MiniCube x={530} y={40} size={60} rot={-6} blur={4} depth={70} />
       </div>
 
       {/* ---------------- mobile ---------------- */}
@@ -169,12 +200,12 @@ export function S6Ai() {
 
         <div className={`s6m-map${mOn ? ' is-on' : ''}`} ref={mRef}>
           <svg className="s6m-lines" viewBox="0 800 390 420" aria-hidden="true">
-            <path className="s6-beam s6-beam--m s6-beam--on" d="M195 978L90 857" data-scrub-draw="top 60%" />
-            <path className="s6-beam s6-beam--m" d="M195 978L300 857" data-scrub-draw="top 60%" />
-            <path className="s6-beam s6-beam--m" d="M195 978L90 1107" data-scrub-draw="top 60%" />
-            <path className="s6-beam s6-beam--m" d="M195 978L300 1107" data-scrub-draw="top 60%" />
-            <path className="s6-beam s6-beam--m" d="M195 1038V1197" data-scrub-draw="top 60%" />
-            <path className="s6-beam s6-beam--m" d="M160 1197H230" data-scrub-draw="top 60%" />
+            <path className="s6-beam s6-beam--m s6-beam--on" d="M195 978L90 857" data-scrub-draw="top 92%" />
+            <path className="s6-beam s6-beam--m" d="M195 978L300 857" data-scrub-draw="top 92%" />
+            <path className="s6-beam s6-beam--m" d="M195 978L90 1107" data-scrub-draw="top 92%" />
+            <path className="s6-beam s6-beam--m" d="M195 978L300 1107" data-scrub-draw="top 92%" />
+            <path className="s6-beam s6-beam--m" d="M195 1038V1197" data-scrub-draw="top 92%" />
+            <path className="s6-beam s6-beam--m" d="M160 1197H230" data-scrub-draw="top 92%" />
             <g className="s6-pulses"><Pulse path="M90 857L195 978" begin={0} dur={6} /></g>
           </svg>
           {NODES.map((n) => (

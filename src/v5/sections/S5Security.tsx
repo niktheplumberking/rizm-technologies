@@ -78,13 +78,18 @@ function useOnce<T extends HTMLElement>() {
   return [ref, on] as const;
 }
 
-function ConsoleLines({ lines, sch, cls }: { lines: Line[]; sch: ReturnType<typeof schedule>; cls: string }) {
+/** Desktop fit pass (20 Dec): the console is 54rem tall instead of Figma's 62rem, so its line spacing is 90 % of Figma's
+ *  (rows keep the Figma order, font and line height; the first row stays at Figma y 92). */
+const KY_D = 0.9;
+const lineY = (y: number, ky: number) => (92 + (y - 92) * ky) / 10;
+
+function ConsoleLines({ lines, sch, cls, ky = 1 }: { lines: Line[]; sch: ReturnType<typeof schedule>; cls: string; ky?: number }) {
   const w = firstWarn(lines);
   return (
     <>
       <span className={`${cls}-hit`} aria-hidden="true" style={{ ['--d' as string]: `${sch.out[w].d}s` }} />
       {lines.map((l, i) => (
-        <span key={i} className={`s5-ln s5-ln--${l.tone} ${cls}-ln`} style={{ top: `${l.y / 10}rem`, ['--d' as string]: `${sch.out[i].d}s`, ['--t' as string]: `${sch.out[i].dur}s`, ['--n' as string]: sch.out[i].n }}>{l.t}</span>
+        <span key={i} className={`s5-ln s5-ln--${l.tone} ${cls}-ln`} style={{ top: `${ky === 1 ? l.y / 10 : lineY(l.y, ky)}rem`, ['--d' as string]: `${sch.out[i].d}s`, ['--t' as string]: `${sch.out[i].dur}s`, ['--n' as string]: sch.out[i].n }}>{l.t}</span>
       ))}
     </>
   );
@@ -112,8 +117,8 @@ export function S5Security() {
       <div className="canvas s5-d d-only">
         <MiniCube x={62} y={472} size={96} rot={-8} depth={55} />
         <MiniCube x={1334} y={244} size={72} rot={10} blur={3} depth={70} />
-        <MiniCube x={1306} y={1126} size={108} rot={6} depth={45} />
-        <MiniCube x={60} y={1220} size={60} rot={-12} blur={4} depth={80} />
+        <MiniCube x={1306} y={980} size={108} rot={6} depth={45} />
+        <MiniCube x={60} y={1090} size={60} rot={-12} blur={4} depth={80} />
         <Heading />
         <p className="s5-body" data-t="3">{BODY}</p>
         <ul className="s5-chips" data-t="5" data-stagger>
@@ -137,7 +142,7 @@ export function S5Security() {
               ))}
             </div>
             <span className="s5-div" />
-            <ConsoleLines lines={LINES_D} sch={SCH_D} cls="s5" />
+            <ConsoleLines lines={LINES_D} sch={SCH_D} cls="s5" ky={KY_D} />
             <span className="s5-cursor" style={{ ['--d' as string]: `${SCH_D.end}s` }} />
           </div>
         </div>

@@ -215,6 +215,10 @@ const ICONS: Record<string, React.ReactNode> = {
   sec: <path d="M23 31L27.5 35.5L35 27M29 16L42 21V30C42 38 36 44 29 47C22 44 16 38 16 30V21L29 16Z" />,
 };
 
+/* The Figma icon paths are drawn top-left of their 68 x 68 tile; these offsets (viewBox units) move each icon's bounding box
+   centre onto the tile centre (34, 34). */
+const ICON_OFF: Record<string, [number, number]> = { seo: [5, 5], web: [4, 4], apps: [8, 3], erp: [4, 4], ai: [2, 2], sec: [5, 2.5] };
+
 function Panes({ active, m }: { active: number; m?: boolean }) {
   return (
     <div className={m ? 's2m-panes' : 's2-panes'}>
@@ -309,7 +313,7 @@ export function S2Services() {
               onClick={() => pick(i)} onMouseEnter={() => setHover(i)} onFocus={() => setHover(i)} onBlur={() => setHover(null)}>
               <span className="s2-tile-in">
                 <svg viewBox="0 0 68 68" fill="none" aria-hidden="true">
-                  <g strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">{ICONS[s.id]}</g>
+                  <g strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" transform={`translate(${ICON_OFF[s.id].join(' ')})`}>{ICONS[s.id]}</g>
                 </svg>
               </span>
             </button>

@@ -2,7 +2,8 @@
    The section carries data-theme="light" (Figma explicit Light mode in the dark frame); dark only swaps the hard fill. */
 .sec.s4 { background: var(--field); overflow-x: clip; }
 [data-theme='dark'] .s4 { background: #0b1026; }
-@media (max-width: 1099.98px) { .s4 { overflow: clip; } }
+/* mobile: clip sideways only, so the horizon's glow can rise past the section top into S3 (a full clip cut it off in a hard line) */
+@media (max-width: 1099.98px) { .s4 { overflow-x: clip; overflow-y: visible; } }
 
 /* ---------- planet horizon (Figma 1371:438: ellipse 2600 x 700 at -580, -110; inside stroke 2 px; shadow 0 -12 60) ---------- */
 .s4-horizon { position: absolute; left: calc(50% - 130rem); top: -11rem; width: 260rem; height: 70rem; border-radius: 50%; pointer-events: none;
@@ -18,16 +19,18 @@
 .s4-body--m { top: 14rem; }
 
 /* ---------- stage words (Manrope ExtraBold 164, line-height 96 %, letter-spacing -4 %, centred on 720) ---------- */
-.s4-d { height: 140rem; }
-.s4-glow { left: 17rem; top: 11rem; width: 110rem; height: 50rem; background: radial-gradient(closest-side, rgba(140, 92, 245, .3), rgba(140, 92, 245, 0)); }
+/* Fit pass (20 Dec): Figma 140rem tightened to 124rem. Screen 1 = DISCOVERY + card, screen 2 = the three next stages;
+   gaps between the stage rows closed from 23.3 to 21rem pitch, same type sizes. */
+.s4-d { height: 124rem; }
+.s4-glow { left: 17rem; top: 8rem; width: 110rem; height: 50rem; background: radial-gradient(closest-side, rgba(140, 92, 245, .3), rgba(140, 92, 245, 0)); }
 .s4-w { position: absolute; left: 0; width: 144rem; text-align: center; font-weight: 800; font-size: 16.4rem; line-height: .96; letter-spacing: -.04em; white-space: nowrap; }
 .s4-w .hl { display: block; }
 /* padding-right gives back the trailing letter-space, so the box (and its gradient) is the ink width, centred like Figma */
 .s4-wt { position: relative; display: inline-block; padding-right: .04em; }
-.s4-w1 { top: 18rem; }
-.s4-w2 { top: 66.1rem; }
-.s4-w3 { top: 89.4rem; }
-.s4-w4 { top: 112.7rem; }
+.s4-w1 { top: 15rem; }
+.s4-w2 { top: 59rem; }
+.s4-w3 { top: 80rem; }
+.s4-w4 { top: 101rem; }
 
 /* current stage: Figma fill = linear 90deg #ccc7e0 0, #fff 30 %, #9e99b8 50 %, #f7f5ff 72 %, #a885fc 100 %; shadow 0 12 48 #8c5cf5 30 %.
    Top layer = the sheen: a narrow light band whose position motion.ts scrubs through --sheen (120 % -> -20 %, left to right).
@@ -48,7 +51,7 @@
   background-size: 250% 100%; background-position: var(--sheen) 0; background-repeat: no-repeat; }
 
 /* ---------- glass stage card (1371:441: 620 wide, padding 32/36, gap 12, radius 24, white 7 %, stroke white 16 %, bg blur 24) ---------- */
-.s4-card { position: absolute; left: 41rem; top: 35.7rem; width: 62rem; display: flex; flex-direction: column; gap: 1.2rem; padding: 3.2rem 3.6rem;
+.s4-card { position: absolute; left: 41rem; top: 32.7rem; width: 62rem; display: flex; flex-direction: column; gap: 1.2rem; padding: 3.2rem 3.6rem;
   border-radius: 2.4rem; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .16); overflow: hidden;
   -webkit-backdrop-filter: blur(1.2rem); backdrop-filter: blur(1.2rem); }
 .s4-card-t { font-size: 3rem; line-height: 1.2; font-weight: 700; color: var(--on-inverse); }
@@ -56,9 +59,9 @@
 .s4-card-b { font-size: 1.5rem; line-height: 1.5; font-weight: 500; color: var(--inverse-muted); }
 
 .s4-line { position: absolute; left: 0; width: 144rem; text-align: center; font-size: 1.7rem; line-height: 1.5; font-weight: 500; color: var(--inverse-muted); white-space: nowrap; }
-.s4-line2 { top: 83.2rem; }
-.s4-line3 { top: 106.5rem; }
-.s4-line4 { top: 129.8rem; }
+.s4-line2 { top: 75.4rem; }
+.s4-line3 { top: 96.4rem; }
+.s4-line4 { top: 117.4rem; }
 
 /* ---------------- mobile (390 x 1015) ---------------- */
 .s4-m { height: 101.5rem; }
