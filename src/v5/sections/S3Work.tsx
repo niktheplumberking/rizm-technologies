@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { CONTACT_HREF } from '../site';
 import { Floor } from '../ui/Floor';
 import { CubeArt, MiniCube } from '../ui/Cube';
+import { Mascots } from '../ui/Mascots';
 import './s3-work.css';
 
 /* S3 Work. Figma: desktop 1370:437 (1440 x 1788), mobile 1382:503 (390 x 1269); dark 1381:589 / 1386:503.
@@ -106,6 +107,7 @@ export function S3Work() {
     <section id="work" className="sec s3" data-m-section aria-labelledby="s3-h">
       <Seam />
       <Seam m />
+      <Mascots />
       {/* ---------------- desktop ---------------- */}
       <div className="canvas s3-d d-only">
         <span className="deco s3-seam-cell" />
@@ -142,8 +144,8 @@ export function S3Work() {
         <MiniCube x={253.64} y={367.18} size={78} rot={10} depth={50} />
         <MiniCube x={1225.58} y={263.11} size={60} rot={-12} blur={1.5} depth={60} />
         <MiniCube x={537.03} y={61.7} size={51} rot={-6} blur={2.5} depth={70} />
-        <MiniCube x={121.72} y={1652.7} size={105} rot={6} depth={40} />
-        <MiniCube x={1264.05} y={1640.91} size={84} rot={-9} blur={1} depth={55} />
+        <MiniCube x={121.72} y={1440} size={105} rot={6} depth={40} />
+        <MiniCube x={1264.05} y={1430} size={84} rot={-9} blur={1} depth={55} />
 
         <h2 id="s3-h" className="s3-h" data-t="2">
           <span className="hl">Architected for Scale,</span>
@@ -151,6 +153,15 @@ export function S3Work() {
         </h2>
         <p className="s3-lead" data-t="3">A continuous showcase of enterprise engines, spatial interfaces, and sovereign infrastructure.</p>
 
+        {/* fit pass: the tab row sits above the stack so tabs and cards are on screen together (Figma had it below) */}
+        <div className="s3-tabs" role="tablist" aria-label="Projects" ref={tabsD} onKeyDown={(e) => onKey(e, tabsD.current)} data-t="3">
+          {CASES.map((c, i) => (
+            <button key={c.id} id={`s3-tab-d-${c.id}`} type="button" role="tab" aria-selected={front === i} aria-controls="s3-panel-d"
+              tabIndex={front === i ? 0 : -1} className={`s3-tab${front === i ? ' is-on' : ''}`} onClick={() => select(i)}>
+              <i aria-hidden="true" />{c.name}
+            </button>
+          ))}
+        </div>
         <div className="s3-stack" data-t="4" id="s3-panel-d" role="tabpanel" aria-labelledby={`s3-tab-d-${CASES[front].id}`}>
           {CASES.map((c, i) => {
             const rank = order.indexOf(i);
@@ -172,19 +183,12 @@ export function S3Work() {
             );
           })}
         </div>
-        <div className="s3-tabs" role="tablist" aria-label="Projects" ref={tabsD} onKeyDown={(e) => onKey(e, tabsD.current)} data-t="3">
-          {CASES.map((c, i) => (
-            <button key={c.id} id={`s3-tab-d-${c.id}`} type="button" role="tab" aria-selected={front === i} aria-controls="s3-panel-d"
-              tabIndex={front === i ? 0 : -1} className={`s3-tab${front === i ? ' is-on' : ''}`} onClick={() => select(i)}>
-              <i aria-hidden="true" />{c.name}
-            </button>
-          ))}
-        </div>
       </div>
 
       {/* ---------------- mobile ---------------- */}
       <div className="mcol s3-m m-only">
         <span className="deco s3m-seam-cell" />
+        <div className="deco s3m-floor"><Floor id="s3mf" className="s3-floor-svg" /></div>
         <div className="deco s3m-flower" data-t="4" data-fx="fade" data-g="1" data-depth="20"><CubeArt art="flower" solid={62} /></div>
         {CHIPS_M.map((c, i) => (
           <span key={c.name} className="deco s3-chip-w" style={{ left: `${c.x / 10}rem`, top: `${c.y / 10}rem` }} data-t="5" data-depth="16">

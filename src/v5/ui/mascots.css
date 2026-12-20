@@ -1,0 +1,51 @@
+/* Seam mascots (ui/Mascots.tsx, motion/mascots.ts). The layer is laid over the S3 seam svg box by JS (px).
+   Each actor: .mz-a = feet point (GSAP x/y; xPercent -50 / yPercent -100 put the svg's bottom-centre on that point),
+   .mz-face = facing (scaleX) and rotation, .mz-sq = squash / stretch (origin at the feet), .mz-bob = idle breathing. */
+.mz { position: absolute; z-index: 3; pointer-events: none; user-select: none; overflow-x: clip; overflow-y: visible; contain: layout style; }
+.mz-a { position: absolute; left: 0; top: 0; visibility: hidden; will-change: transform; }
+.mz-face { transform-origin: 50% 55%; }
+.mz-sq { transform-origin: 50% 100%; }
+.mz-bob { transform-origin: 50% 100%; }
+.mz svg { display: block; overflow: visible; }
+
+/* sizes: 1rem = 10 design px (desktop) */
+.mz-claude svg { width: 4.8rem; height: 3rem; }
+.mz-codex svg { width: 3.4rem; height: 3.8rem; }
+.mz-rizm svg { width: 3.34rem; height: 3.69rem; }
+@media (max-width: 1099.98px) {
+  .mz-claude svg { width: 2.72rem; height: 1.7rem; }
+  .mz-codex svg { width: 1.97rem; height: 2.2rem; }
+  .mz-rizm svg { width: 1.95rem; height: 2.16rem; }
+}
+
+/* legs: two alternating pairs */
+.mz-legs-a, .mz-legs-b, .mz-eyes { transform-box: fill-box; transform-origin: 50% 50%; }
+.mz-claude { --leg: -.9px; }
+.mz-codex { --leg: -1.6px; }
+.mz-rizm { --leg: -2.6px; }
+.mz-a[data-s='run'] .mz-legs-a { animation: mz-leg .2s steps(2, jump-none) infinite alternate; }
+.mz-a[data-s='run'] .mz-legs-b { animation: mz-leg .2s steps(2, jump-none) infinite alternate-reverse; }
+.mz-codex[data-s='run'] .mz-legs-a, .mz-codex[data-s='run'] .mz-legs-b,
+.mz-rizm[data-s='run'] .mz-legs-a, .mz-rizm[data-s='run'] .mz-legs-b { animation-timing-function: ease-in-out; }
+@keyframes mz-leg { from { transform: translateY(0); } to { transform: translateY(var(--leg)); } }
+.mz-a[data-s='air'] .mz-legs-a, .mz-a[data-s='air'] .mz-legs-b { transform: translateY(calc(var(--leg) * .8)); transition: transform .08s; }
+
+/* idle: breathing squash (feet stay put) and a blink */
+.mz-a[data-s='idle'] .mz-bob { animation: mz-breathe 1.5s ease-in-out infinite alternate; }
+@keyframes mz-breathe { from { transform: scale(1, 1); } to { transform: scale(1.03, .955); } }
+.mz-eyes { animation: mz-blink 3.8s linear infinite; }
+.mz-codex .mz-eyes { animation-delay: -1.3s; }
+.mz-rizm .mz-eyes { animation-delay: -2.6s; }
+@keyframes mz-blink { 0%, 93%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(.12); } }
+.mz-a[data-s='dazed'] .mz-eyes { animation: none; transform: scaleY(.3); }
+
+/* props */
+.mz-cube { position: absolute; left: 0; top: 0; display: block; border-radius: .4rem; background: #8b5cf6; visibility: hidden;
+  box-shadow: inset 0 -.2rem 0 rgba(11, 16, 38, .28), inset 0 .2rem 0 rgba(255, 255, 255, .25); }
+@media (max-width: 1099.98px) { .mz-cube { border-radius: .3rem; } }
+.mz-spark { position: absolute; left: 0; top: 0; width: 3rem; height: 3rem; visibility: hidden; }
+.mz-dizzy { position: absolute; left: 0; top: 0; width: 3.4rem; height: 1.46rem; visibility: hidden; }
+@media (max-width: 1099.98px) { .mz-spark { width: 1.8rem; height: 1.8rem; } .mz-dizzy { width: 2rem; height: .86rem; } }
+
+.mz.is-paused *, .mz.is-paused { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) { .mz * { animation: none !important; transition: none !important; } }
