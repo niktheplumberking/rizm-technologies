@@ -507,12 +507,31 @@ function signatures() {
     gsap.fromTo(el, { '--sheen': '120%' }, { '--sheen': '-20%', ease: 'none', scrollTrigger: { trigger: el, start: 'top 92%', end: 'bottom 40%', scrub: 0.3 } });
   });
   // Scrubbed draws: paths that follow the scroll (journey ribbon, integration links): data-scrub-draw.
-  // Nick (20 Dec): effects felt late. The draw is tied to the drawing's own box, not the whole section: it starts as the
-  // drawing enters the screen and is complete while it is still well in view (tall drawings finish when centred).
+  // Nick (20 Dec): effects start as soon as they enter the screen and are complete before they leave it.
+  // - A small drawing (its own svg, e.g. the S6 beams): starts on entry, done while it is well in view.
+  // - A long ribbon in a section-sized svg (S8 journey): the drawn tip FOLLOWS the scroll. Vertical ribbons keep their
+  //   tip on a line at 85 % of the screen (just ahead of the cards); horizontal ones start as the ribbon enters and finish
+  //   when it reaches the middle of the screen. Measured from the path's own box, so it works at every size.
   $$<SVGPathElement>('[data-scrub-draw]').forEach((p) => {
     const box: Element = p.ownerSVGElement ?? p;
-    const end = () => (box.getBoundingClientRect().height > innerHeight * 0.6 ? 'center 50%' : 'bottom 72%');
-    gsap.fromTo(p, { drawSVG: '0%' }, { drawSVG: '100%', ease: 'none', scrollTrigger: { trigger: box, start: p.dataset.scrubDraw || 'top 95%', end, scrub: 0.25, invalidateOnRefresh: true } });
+    const frac = () => {
+      const svg = p.ownerSVGElement; const r = box.getBoundingClientRect();
+      const pr = p.getBoundingClientRect();
+      if (!svg || !r.height) return null;
+      return { top: (pr.top - r.top) / r.height, bot: (pr.bottom - r.top) / r.height, tall: r.height > innerHeight * 0.6, wide: pr.width > pr.height };
+    };
+    const pct = (v: number) => `${(Math.max(0, Math.min(1, v)) * 100).toFixed(2)}%`;
+    const start = () => {
+      if (p.dataset.scrubDraw) return p.dataset.scrubDraw;
+      const f = frac(); if (!f || !f.tall) return 'top 95%';
+      return f.wide ? `${pct(f.top)} 100%` : `${pct(f.top)} 85%`;
+    };
+    const end = () => {
+      const f = frac(); if (!f) return 'bottom 72%';
+      if (!f.tall) return 'bottom 72%';
+      return f.wide ? `${pct(f.bot)} 50%` : `${pct(f.bot)} 85%`;
+    };
+    gsap.fromTo(p, { drawSVG: '0%' }, { drawSVG: '100%', ease: 'none', scrollTrigger: { trigger: box, start, end, scrub: 0.25, invalidateOnRefresh: true } });
   });
   // Shooting star on the trust planet: the head travels the rim path while the section scrolls, its tail draws behind it.
   $$('[data-star]').forEach((wrap) => {

@@ -144,9 +144,9 @@ export function S8Studio() {
 
         <svg className="s8-ribbon" viewBox={`0 0 1440 ${DH}`} preserveAspectRatio="none" aria-hidden="true"><g transform={`translate(0 ${-RAISE})`}>
           <path d="M-60 900C85 900 85 830 230 830C370 830 370 1000 510 1000C645 1000 645 840 780 840C915 840 915 1010 1050 1010C1175 1010 1175 850 1300 850C1400 850 1400 960 1500 960"
-            fill="none" stroke="var(--copper)" strokeWidth="3" strokeLinecap="round" data-scrub-draw="top 95%" />
+            fill="none" stroke="var(--copper)" strokeWidth="3" strokeLinecap="round" data-scrub-draw />
           <path d="M-60 900C85 900 85 830 230 830C370 830 370 1000 510 1000C645 1000 645 840 780 840C915 840 915 1010 1050 1010C1175 1010 1175 850 1300 850C1400 850 1400 960 1500 960"
-            fill="none" stroke="var(--copper)" strokeOpacity=".12" strokeWidth="26" strokeLinecap="round" data-scrub-draw="top 95%" />
+            fill="none" stroke="var(--copper)" strokeOpacity=".12" strokeWidth="26" strokeLinecap="round" data-scrub-draw />
         </g></svg>
         <div className="s8-cards" data-t="4" data-stagger><Cards /></div>
         <p className="s8-cap mono" data-t="5">{CAPTION}</p>
