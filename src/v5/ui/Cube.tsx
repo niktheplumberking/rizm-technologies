@@ -7,7 +7,7 @@ export function CubeArt({ solid = 72, inset = 0, eager, flip, art = 'cube' }: { 
   const st: React.CSSProperties = { inset: `${inset}%` };
   return (
     <span className={`cube-art${flip ? ' is-flip' : ''}`} style={{ ['--solid' as string]: `${solid}%` }}>
-      <img className="th-l" src={`/v5/art/${art}-light.webp`} alt="" style={st} width={1024} height={1024} decoding="async" loading={eager ? 'eager' : 'lazy'} {...(eager ? { fetchpriority: 'high' } : {})} />
+      <img className="th-l" src={`/v5/art/${art}-light.webp`} alt="" style={st} width={1024} height={1024} decoding="async" loading={eager ? 'eager' : 'lazy'} {...(eager ? { fetchPriority: 'high' as const } : {})} />
       <img className="th-d" src={`/v5/art/${art}-dark.webp`} alt="" style={st} width={1024} height={1024} decoding="async" loading="lazy" />
     </span>
   );

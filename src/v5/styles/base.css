@@ -77,13 +77,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* ---------- buttons ---------- */
 .btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 1.2rem; white-space: nowrap;
   font-weight: 700; color: var(--on-btn); background: var(--btn); border-radius: 1.4rem; overflow: hidden; isolation: isolate;
-  transition: transform .45s var(--ease), box-shadow .45s var(--ease), background-color .3s; }
+  transition: scale .45s var(--ease), box-shadow .45s var(--ease), background-color .3s; }
 .btn::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.22) 50%, transparent 70%);
   transform: translateX(-120%); transition: transform .9s var(--ease); }
 .btn:hover::after { transform: translateX(120%); }
 .btn .arr { transition: transform .45s var(--ease); display: inline-block; }
 .btn:hover .arr { transform: translateX(.4rem); }
-.btn:active { transform: translateY(1px) scale(.99); }
+.btn:active { scale: .98; } /* scale, not transform: GSAP owns .btn transform (entrance + magnetic) */
 
 /* ---------- motion pre-states (MOTION.md). Only under html.motion; .m-built releases each element when motion.ts builds it;
    the 4.5 s safety in index.html removes .motion if the module never runs. ---------- */
@@ -125,3 +125,20 @@ html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after { transit
 .mini { display: block; }
 .mini-in { position: absolute; inset: 0; display: block; }
 .glow { position: absolute; border-radius: 50%; pointer-events: none; }
+
+/* ---------- QA pass 20 Dec: WCAG AA contrast (darker shades of the same brand colours) + 44px hit areas ---------- */
+.sec .s6-row p { color: var(--ink-2); }
+.s6-pon, .s6m-con, .s2m-panes .s2x-res-u, .s2x-res-u { color: #15803d; }
+.s6-ptag { color: var(--copper-btn); }
+.s8-lab { color: var(--copper-btn); }
+.s8-up, .s8-ok { color: #166534; }
+.s9-sat--wa .s9-word, .s9-word { color: #0f7a40; }
+.s9-sat--meta .s9-word { color: #1d4ed8; }
+.s11-opt { color: rgba(255, 255, 255, .6); }
+.s11-cmd b { color: #a78bfa; }
+.tt::after, .nv-brand::after, .s12-lk::after { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
+.nv-brand, .s12-lk { position: relative; }
+.s10-item.is-static .s10-ic { display: none; }
+.s6-ptag, .s6m-ctag { color: #74531a; }
+[data-theme='dark'] .s6-ptag, [data-theme='dark'] .s6m-ctag { color: var(--copper); }
+[data-theme='dark'] .s6-pon, [data-theme='dark'] .s6m-con { color: var(--ok); }

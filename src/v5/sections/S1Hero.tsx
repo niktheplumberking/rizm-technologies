@@ -66,12 +66,12 @@ export function S1Hero() {
           <span className="glow s1m-ground" />
           <span className="s1m-refl"><span className="s1m-refl-in"><CubeArt flip /></span></span>
           <span className="glow s1m-contact" />
-          <span className="s1m-cube-art"><CubeArt /></span>
+          <span className="s1m-cube-art"><CubeArt eager /></span>
         </div>
         <MiniCube x={322.8} y={370.7} size={51} rot={-8} depth={30} />
         <MiniCube x={24.8} y={583.6} size={39} rot={10} blur={1} depth={24} />
         <a className="btn s1m-btn" href={CONTACT_HREF} data-t="3">Schedule a Consult <span className="arr">→</span></a>
-        <a className="s1m-wa" href={waLink()} target="_blank" rel="noopener noreferrer" data-t="3"><i aria-hidden="true" />Message us on WhatsApp</a>
+        <a className="s1m-wa" href={waLink()} target="_blank" rel="noopener noreferrer" data-t="3" data-g="2"><i aria-hidden="true" />Message us on WhatsApp</a>
         <p className="s1m-ar" lang="ar" dir="rtl" data-t="5">{AR}</p>
       </div>
 

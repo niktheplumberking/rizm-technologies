@@ -26,6 +26,10 @@ export function Nav() {
   useEffect(() => {
     document.documentElement.classList.toggle('menu-open', open);
     if (open) window.__rzLenis?.stop(); else window.__rzLenis?.start();
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
   }, [open]);
   const close = () => setOpen(false);
   return (
