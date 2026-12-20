@@ -59,8 +59,7 @@ export function Nav() {
             <RizmMark size={2.4} />
             <span className="nv-word">rizm</span><span className="nv-dot" aria-hidden="true" />
           </a>
-          <a className="nv-lang-m" href={HOME[OTHER]} hrefLang={OTHER} lang={OTHER} data-intro-item
-            aria-label={isAr ? 'English' : 'العربية'}>{t.nav.langOther}</a>
+          <a className="nv-lang-m" href={HOME[OTHER]} hrefLang={OTHER} lang={OTHER} data-intro-item>{t.nav.langOther}</a>
           <ThemeToggle small />
           <button type="button" className="nv-burger" aria-expanded={open} aria-controls="nv-menu" aria-label={open ? t.nav.closeMenu : t.nav.openMenu} onClick={() => setOpen(!open)} data-intro-item>
             <i /><i /><i />
