@@ -1,0 +1,86 @@
+/* S12 Footer. 1rem = 10 Figma px. Desktop 1378:501 (1440 x 900), mobile 1385:621 (390 x 900). */
+.sec.s12 { background: none; overflow: clip; }
+.s12-body { position: relative; background: var(--inverse); color: var(--on-inverse); overflow: clip; }
+/* dark frame 1381:1016: hard linear gradient, top to bottom */
+[data-theme='dark'] .s12-body { background: linear-gradient(180deg, #0b1026 0%, #110f33 55%, #24145a 100%); }
+.s12-seam { position: absolute; left: 0; top: 0; width: 100%; height: 9.6rem; z-index: 2; overflow: visible; pointer-events: none; }
+.s12-seam--m { height: 4.4rem; }
+
+.s12-brand { position: absolute; }
+.s12-brand p { position: absolute; left: 0; white-space: nowrap; line-height: normal; }
+.s12-logo { top: 0; font-weight: 800; letter-spacing: -.03em; color: var(--on-inverse); }
+.s12-logo-dot { position: absolute; background: var(--cell); border-radius: .2rem; }
+.s12-tag { font-weight: 600; color: var(--inverse-muted); }
+.s12-brand .s12-ar { font-family: var(--f-ar); font-weight: 500; color: var(--inverse-muted); }
+.s12-col { position: absolute; }
+.s12-head { font-family: var(--f-mono); font-weight: 500; color: var(--inverse-muted); white-space: nowrap; }
+.s12-col ul { position: absolute; left: 0; display: flex; flex-direction: column; }
+.s12-col li { white-space: nowrap; font-weight: 500; color: var(--on-inverse); }
+.s12-lk { display: inline-block; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: .4rem;
+  transition: text-decoration-color .35s var(--ease-io), color .35s var(--ease-io); }
+a.s12-lk:hover { text-decoration-color: currentColor; }
+.s12-rule { position: absolute; height: 1px; background: var(--inverse-line); }
+.s12-legal { position: absolute; left: 0; }
+.s12-legal p { position: absolute; white-space: nowrap; font-weight: 500; color: var(--inverse-muted); line-height: normal; }
+.s12-legal .s12-lang { font-family: var(--f-ar); color: var(--on-inverse); word-spacing: .15em; }
+
+/* giant wordmark (cropped by the section bottom on desktop) + the violet cell as its full stop */
+.s12-giant { position: absolute; left: 0; right: 0; bottom: 0; pointer-events: none; user-select: none; }
+.s12-word { position: absolute; top: 0; font-weight: 800; letter-spacing: -.06em; line-height: normal; white-space: nowrap; color: var(--on-inverse);
+  transition: transform 1.6s var(--ease); will-change: transform; }
+[data-theme='dark'] .s12-word { background: linear-gradient(180deg, #f5f3ee 25%, rgba(201, 184, 255, .85) 75%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.s12-dot { position: absolute; background: var(--cell); transition: transform 1.3s var(--ease) .55s; will-change: transform; }
+/* entrance pre-state: only with the motion engine on; reduced motion collapses the transition (base.css) */
+html.motion .s12-giant--d:not(.is-in) .s12-word { transform: translateY(36rem); }
+html.motion .s12-giant--d:not(.is-in) .s12-dot { transform: translateY(26rem); }
+html.motion .s12-giant--m:not(.is-in) .s12-word { transform: translateY(26rem); }
+html.motion .s12-giant--m:not(.is-in) .s12-dot { transform: translateY(18rem); }
+
+/* ---------- desktop ---------- */
+.s12-d { height: 90rem; }
+.s12-d .s12-brand { left: 8rem; top: 14rem; }
+.s12-d .s12-logo { font-size: 4.4rem; }
+.s12-d .s12-logo-dot { left: 9.2rem; top: 4rem; width: 1rem; height: 1rem; }
+.s12-d .s12-tag { top: 7rem; font-size: 1.8rem; }
+.s12-d .s12-ar { top: 10.7rem; font-size: 1.8rem; }
+.s12-cols--d .s12-col { top: 14.4rem; }
+.s12-cols--d .s12-col--0 { left: 56rem; }
+.s12-cols--d .s12-col--1 { left: 84rem; }
+.s12-cols--d .s12-col--2 { left: 112rem; }
+.s12-cols--d .s12-head { font-size: 1.2rem; line-height: 1.6rem; letter-spacing: .14em; }
+.s12-cols--d ul { top: 3.6rem; gap: 1.3rem; }
+.s12-cols--d li { font-size: 1.7rem; line-height: 2.3rem; }
+.s12-d .s12-rule { left: 8rem; top: 46rem; width: 128rem; }
+.s12-d .s12-legal { top: 48.6rem; }
+.s12-d .s12-legal p { top: 0; font-size: 1.4rem; }
+.s12-d .s12-copy { left: 8rem; }
+.s12-d .s12-pka { left: 56rem; }
+.s12-d .s12-pt { left: 112rem; }
+.s12-d .s12-legal .s12-lang { left: 126.8rem; top: .1rem; }
+.s12-giant--d { top: 36.7rem; }
+.s12-giant--d .s12-word { left: 4rem; font-size: 62rem; }
+.s12-giant--d .s12-dot { left: 127.6rem; top: 37rem; width: 14rem; height: 14rem; border-radius: 1.4rem; }
+
+/* ---------- mobile ---------- */
+.s12-m { height: 90rem; }
+.s12-m .s12-brand { left: 2rem; top: 5.6rem; }
+.s12-m .s12-logo { font-size: 3.6rem; }
+.s12-m .s12-logo-dot { left: 7.5rem; top: 3.3rem; width: .9rem; height: .9rem; }
+.s12-m .s12-tag { top: 5.6rem; font-size: 1.6rem; }
+.s12-m .s12-ar { top: 8.85rem; font-size: 1.6rem; }
+.s12-cols--m .s12-col--0 { left: 2rem; top: 20rem; }
+.s12-cols--m .s12-col--1 { left: 20rem; top: 20rem; }
+.s12-cols--m .s12-col--2 { left: 2rem; top: 44rem; }
+.s12-cols--m .s12-head { font-size: 1rem; line-height: 1.3rem; letter-spacing: .12em; }
+.s12-cols--m ul { top: 3.1rem; gap: .95rem; }
+.s12-cols--m li { font-size: 1.5rem; line-height: 2.05rem; }
+.s12-m .s12-rule { left: 2rem; top: 58rem; width: 35rem; }
+.s12-m .s12-legal { top: 60rem; }
+.s12-m .s12-legal p { left: 2rem; font-size: 1.2rem; }
+.s12-m .s12-copy { top: 0; }
+.s12-m .s12-legal .s12-lang { left: 27rem; top: 0; }
+.s12-m .s12-pka { top: 2.4rem; }
+.s12-m .s12-pt { top: 4.8rem; }
+.s12-giant--m { top: 68.4rem; }
+.s12-giant--m .s12-word { left: 1.4rem; font-size: 15rem; }
+.s12-giant--m .s12-dot { left: 31.3rem; top: 14.7rem; width: 3.4rem; height: 3.4rem; border-radius: .6rem; }

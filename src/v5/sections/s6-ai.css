@@ -1,0 +1,98 @@
+/* S6 AI. 1rem = 10 Figma px. Desktop 1373:495 (1440 x 1300), mobile 1383:498 (390 x 1679); dark 1381:704 / 1386:593. */
+.sec.s6 { background: var(--field-2); overflow: clip; }
+.s6-seam { position: absolute; left: 0; top: 0; width: 100%; height: 7rem; overflow: visible; pointer-events: none; }
+.s6-seam--m { height: 3.6rem; }
+
+/* ---------- left column ---------- */
+.s6-d { height: 130rem; }
+.s6-h { position: absolute; left: 7.6rem; top: 12rem; font-weight: 800; font-size: 9.6rem; line-height: 1; letter-spacing: -.035em; color: var(--ink); white-space: nowrap; }
+.s6-h .hl, .s6m-h .hl { display: block; }
+.s6-h-2 { color: var(--muted); }
+.s6-body { position: absolute; left: 8rem; top: 36.2rem; width: 50rem; font-size: 1.9rem; line-height: 1.5; font-weight: 500; color: var(--ink-2); }
+.s6-rows { position: absolute; left: 8rem; top: 53rem; width: 50rem; border-bottom: 1px solid var(--line); }
+.s6-row { height: 15rem; border-top: 1px solid var(--line); padding-top: 2.1rem; }
+.s6-row h3 { width: 44rem; font-size: 2.4rem; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; color: var(--ink); }
+.s6-row p { margin-top: .4rem; width: 42rem; font-size: 1.6rem; line-height: 1.5; font-weight: 500; color: var(--muted); }
+.btn.s6-btn { position: absolute; left: 8rem; top: 102.8rem; height: 6rem; padding: 0 2.8rem; gap: 1.2rem; border-radius: 1.2rem; font-size: 1.7rem;
+  background: var(--ink); color: var(--field); }
+
+/* ---------- node map (1373:518: 760 x 1100 at 620, 150) ---------- */
+.s6-map { position: absolute; left: 62rem; top: 15rem; width: 76rem; height: 110rem; }
+.s6-glow { left: 11rem; top: 13rem; width: 56rem; height: 56rem; background: radial-gradient(closest-side, rgba(139, 92, 246, .16), rgba(139, 92, 246, 0)); }
+.s6-lines { position: absolute; left: 0; top: 0; width: 76rem; height: 110rem; overflow: visible; pointer-events: none; }
+.s6-beam { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-linecap: round; }
+.s6-beam--on { stroke: var(--cell); stroke-width: 2.5; }
+.s6-beam--dash { stroke-dasharray: 6 6; }
+.s6-beam--m { stroke-width: 1.5; stroke-linecap: butt; }
+.s6-beam--m.s6-beam--on { stroke: var(--btn); }
+.s6-pulse { fill: #b79bff; filter: drop-shadow(0 0 4px rgba(139, 92, 246, .95)); }
+.s6-pulses { opacity: 0; transition: opacity 1.2s var(--ease-io); }
+.is-on .s6-pulses { opacity: 1; }
+html.no-motion .s6-pulses { display: none; }
+@media (prefers-reduced-motion: reduce) { .s6-pulses { display: none; } }
+
+.s6-node { position: absolute; width: 18rem; height: 7.6rem; border-radius: 1.4rem; background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line), 0 1rem 3rem -.8rem rgba(10, 15, 38, .06); }
+.s6-k { position: absolute; left: 1.8rem; top: 1.6rem; font-family: var(--f-mono); font-weight: 500; font-size: 1.1rem; line-height: 1.4rem; letter-spacing: .14em; color: var(--muted); white-space: nowrap; }
+.s6-n { position: absolute; left: 1.8rem; top: 3.4rem; font-weight: 700; font-size: 2rem; line-height: 2.7rem; letter-spacing: -.005em; color: var(--ink); white-space: nowrap; }
+.s6-live { position: absolute; left: 15.2rem; top: 1.6rem; width: 1rem; height: 1rem; border-radius: .5rem; background: var(--ok); }
+
+.s6-hub { position: absolute; left: 28rem; top: 30rem; width: 22rem; height: 22rem; border-radius: 2.8rem; background: var(--inverse);
+  box-shadow: 0 2.4rem 6rem -.8rem rgba(10, 15, 38, .25); }
+.s6-hub-w { position: absolute; left: 2.8rem; top: 2.8rem; font-weight: 800; font-size: 4.4rem; line-height: 6rem; letter-spacing: -.03em; color: var(--on-inverse); }
+.s6-hub-dot { position: absolute; left: 12.8rem; top: 6.2rem; width: 1rem; height: 1rem; border-radius: .2rem; background: var(--cell); }
+.s6-hub-k { position: absolute; left: 2.8rem; top: 9.4rem; font-family: var(--f-mono); font-weight: 500; font-size: 1.1rem; line-height: 1.4rem; letter-spacing: .14em; color: var(--inverse-muted); white-space: nowrap; }
+.s6-hub-t { position: absolute; left: 2.8rem; top: 12.2rem; font-weight: 500; font-size: 1.3rem; line-height: 1.8rem; color: var(--inverse-muted); white-space: nowrap; }
+
+/* phone (sample) 1373:552: 255.2 x 528 at 494.8, 548 */
+.s6-phone { position: absolute; left: 49.48rem; top: 54.8rem; width: 25.52rem; height: 52.8rem; border-radius: 3.872rem; background: var(--device);
+  box-shadow: 0 2.64rem 6.16rem -.704rem rgba(10, 15, 38, .28); }
+.s6-screen { position: absolute; left: .88rem; top: .88rem; width: 23.76rem; height: 51.04rem; border-radius: 3.168rem; background: var(--field); overflow: hidden; }
+.s6-pbar { position: absolute; left: 0; top: 0; width: 100%; height: 7.39rem; background: var(--surface); }
+.s6-av { position: absolute; left: 1.58rem; top: 2.64rem; width: 3.17rem; height: 3.17rem; border-radius: 50%; background: var(--ink);
+  font-weight: 800; font-size: 1.584rem; line-height: 3.17rem; text-align: center; color: var(--on-inverse); }
+.s6-pname { position: absolute; left: 5.63rem; top: 2.64rem; font-weight: 700; font-size: 1.32rem; line-height: 1.8rem; color: var(--ink); white-space: nowrap; }
+.s6-pon { position: absolute; left: 5.63rem; top: 4.4rem; font-weight: 500; font-size: 1.056rem; line-height: 1.4rem; color: var(--ok); }
+.s6-ptag { position: absolute; left: 1.58rem; top: 8.8rem; width: 20.59rem; height: 2.29rem; border-radius: .528rem; background: var(--copper-tint);
+  font-family: var(--f-mono); font-weight: 500; font-size: .88rem; line-height: 2.29rem; letter-spacing: .12em; text-align: center; color: var(--copper); white-space: nowrap; }
+.s6-bub { position: absolute; width: 17.25rem; border-radius: 1.408rem; padding: .88rem 1.23rem; background: var(--surface);
+  font-family: var(--f-ar); font-weight: 500; font-size: 1.232rem; line-height: 1.6; text-align: right; color: var(--ink); white-space: nowrap; }
+.s6-bub.is-me { background: var(--btn); color: var(--on-btn); }
+.s6-bub1 { left: 4.93rem; top: 12.67rem; height: 5.63rem; }
+.s6-bub2 { left: 1.58rem; top: 19.36rem; height: 7.57rem; }
+.s6-bub3 { left: 4.93rem; top: 27.98rem; height: 3.7rem; }
+.s6-bub4 { left: 1.58rem; top: 32.74rem; height: 5.63rem; }
+.s6-input { position: absolute; left: 1.23rem; top: 45.76rem; width: 21.3rem; height: 3.87rem; border-radius: 1.936rem; background: var(--surface); box-shadow: inset 0 0 0 .088rem var(--line); }
+.s6-input span { position: absolute; left: 0; top: .97rem; width: 17.6rem; text-align: right; font-family: var(--f-ar); font-weight: 500; font-size: 1.144rem; line-height: 2.4rem; color: var(--muted); }
+.s6-input i { position: absolute; left: 18.13rem; top: .7rem; width: 2.46rem; height: 2.46rem; border-radius: 50%; background: var(--btn); }
+
+/* ---------------- mobile (390 x 1679) ---------------- */
+.s6-m { height: 167.9rem; }
+.s6m-h { position: absolute; left: 2rem; top: 9.2rem; font-weight: 800; font-size: 4.4rem; line-height: 5.6rem; letter-spacing: -.04em; color: var(--ink); white-space: nowrap; }
+.s6m-body { position: absolute; left: 2rem; top: 22.6rem; width: 35rem; font-size: 1.6rem; line-height: 1.55; font-weight: 500; color: var(--ink-2); }
+.s6m-rows { position: absolute; left: 2rem; top: 35.8rem; width: 35rem; }
+.s6m-row { height: 11.4rem; border-top: 1px solid var(--line); padding-top: 1.9rem; }
+.s6m-row h3 { font-size: 1.9rem; line-height: 2.6rem; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.s6m-row p { margin-top: .6rem; font-size: 1.4rem; line-height: 1.5; font-weight: 500; color: var(--ink-2); }
+.btn.s6m-btn { position: absolute; left: 2rem; top: 71.6rem; height: 5.2rem; padding: 0 2.2rem; gap: .8rem; border-radius: 1.4rem; font-size: 1.5rem;
+  background: var(--ink); color: var(--field); }
+.s6m-map { position: absolute; left: 0; top: 0; width: 39rem; height: 0; }
+.s6m-lines { position: absolute; left: 0; top: 80rem; width: 39rem; height: 42rem; overflow: visible; pointer-events: none; }
+.s6m-node { position: absolute; width: 14rem; height: 5.8rem; border-radius: 1.2rem; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.s6m-node .s6-k { left: 1.2rem; top: 1rem; font-size: .9rem; line-height: 1.2rem; letter-spacing: .08em; }
+.s6m-node .s6-n { left: 1.2rem; top: 2.6rem; font-size: 1.5rem; line-height: 2rem; letter-spacing: 0; }
+.s6m-hub { position: absolute; left: 11rem; top: 91.8rem; width: 17rem; height: 12rem; border-radius: 1.8rem; background: var(--inverse); }
+.s6m-hub .s6-hub-w { left: 1.8rem; top: 1.4rem; font-size: 3rem; line-height: 4.1rem; }
+.s6m-hub .s6-hub-k { left: 1.8rem; top: 5.6rem; font-size: 1rem; line-height: 1.3rem; letter-spacing: .08em; }
+.s6m-hub .s6-hub-t { left: 1.8rem; top: 8rem; font-size: 1.1rem; line-height: 1.5rem; }
+.s6m-chat { position: absolute; left: 2rem; top: 125.8rem; width: 35rem; height: 33.1rem; border-radius: 2.4rem; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.s6m-cname { position: absolute; left: 2rem; top: 1.6rem; font-weight: 700; font-size: 1.5rem; line-height: 2rem; color: var(--ink); }
+.s6m-con { position: absolute; left: 2rem; top: 3.6rem; font-weight: 500; font-size: 1.2rem; line-height: 1.6rem; color: #16a34a; }
+.s6m-ctag { position: absolute; left: 20.1rem; top: 1.6rem; font-family: var(--f-mono); font-weight: 500; font-size: 1rem; line-height: 1.3rem; letter-spacing: .08em; color: var(--copper); white-space: nowrap; }
+.s6m-bub { position: absolute; border-radius: 1.6rem; padding: 1rem 1.4rem; background: var(--field-2); font-family: var(--f-ar); font-weight: 500; font-size: 1.3rem;
+  line-height: 2.7rem; text-align: right; color: var(--ink); white-space: nowrap; }
+.s6m-bub.is-me { background: var(--btn); color: #fff; }
+.s6m-bub1 { left: 14.2rem; top: 6.8rem; width: 19.2rem; height: 4.7rem; }
+.s6m-bub2 { left: 1.6rem; top: 12.3rem; width: 27.8rem; height: 7.4rem; }
+.s6m-bub3 { left: 18.4rem; top: 20.5rem; width: 15rem; height: 4.7rem; }
+.s6m-bub4 { left: 1.6rem; top: 26rem; width: 27.3rem; height: 4.7rem; }

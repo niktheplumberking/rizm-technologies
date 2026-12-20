@@ -1,0 +1,108 @@
+/* S8 RIZM Studio. 1rem = 10 Figma px. Desktop 1375:437 (1440 x 1360), mobile 1385:437 (390 x 1900). */
+.sec.s8 { background: var(--copper-tint); overflow: clip; }
+.s8-d { height: 136rem; }
+.s8-seamw { position: absolute; left: 0; top: 0; width: 100%; z-index: 2; pointer-events: none; background: none; }
+.s8-seam { display: block; width: 100%; height: 8.8rem; overflow: visible; }
+.s8-seam--m { height: 4.4rem; }
+.s8-cell { position: absolute; left: 5rem; top: 9.6rem; width: 2.2rem; height: 2.2rem; border-radius: .4rem; background: var(--cell); }
+.s8m-cell { position: absolute; left: 2.1rem; top: 4.9rem; width: 1.2rem; height: 1.2rem; border-radius: .3rem; background: var(--cell); }
+
+.s8-h { position: absolute; font-weight: 800; letter-spacing: -.04em; white-space: nowrap; color: var(--ink); }
+.s8-h .hl { display: block; }
+.s8-h .s8-h2 { color: var(--copper); }
+.s8-h--d { left: 7.6rem; top: 12rem; font-size: 12rem; line-height: 11.76rem; }
+.s8-h--d .s8-h2 { margin-top: -.56rem; }
+.s8-lead { position: absolute; left: 8.2rem; top: 38rem; width: 62rem; font-size: 2rem; line-height: 1.55; font-weight: 500; color: var(--ink-2); }
+.s8-cta { position: absolute; left: 8.2rem; top: 50.1rem; }
+
+/* the copper block button (Figma 1402:445): BlockButton re-coloured */
+.s8-bb { color: var(--on-copper); }
+.s8-bb .bb-side { background: #5a3f12; }
+.s8-bb .bb-face { background: var(--copper-btn); box-shadow: 0 2.2rem 4rem -.8rem rgba(90, 63, 18, .35); }
+.s8-bb:hover .bb-face { box-shadow: 0 1.4rem 2.8rem -.8rem rgba(90, 63, 18, .35); }
+.s8-bb:active .bb-face { box-shadow: 0 .4rem 1rem -.4rem rgba(90, 63, 18, .35); }
+.s8-bb .bb-cells i { background: var(--on-copper); }
+[data-theme='dark'] .s8 .s8-bb .bb-side { background: #9a6f2c; }
+[data-theme='dark'] .s8 .s8-bb .bb-face { box-shadow: 0 2.2rem 4rem -.8rem rgba(154, 111, 44, .35); }
+[data-theme='dark'] .s8 .s8-bb:hover .bb-face { box-shadow: 0 1.4rem 2.8rem -.8rem rgba(154, 111, 44, .35); }
+
+/* ribbon journey path (Figma 1375:444 / 1375:445): drawn with the scroll */
+.s8-ribbon { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+
+/* ---------------- journey cards ---------------- */
+.s8-cards { position: absolute; left: 0; top: 66rem; width: 144rem; height: 48rem; }
+.s8-card { position: absolute; transform: rotate(var(--r, 0deg)); background: var(--surface); border: .09rem solid rgba(168, 124, 46, .25); border-radius: 1.98rem;
+  overflow: hidden; box-shadow: 0 2.16rem 3.6rem -.72rem rgba(89, 64, 26, .16); color: var(--ink); }
+.s8-card > * { position: absolute; left: 1.71rem; white-space: nowrap; line-height: normal; }
+.s8-lab { top: 1.53rem; font-size: 1.1rem; font-weight: 700; letter-spacing: .12em; color: var(--copper); }
+.s8-out { top: 3.43rem; font-size: 2rem; font-weight: 700; color: var(--ink); }
+.s8-shot { top: 7.49rem; width: 18.9rem; height: 11.7rem; border-radius: 1.26rem; overflow: hidden; }
+.s8-shot img { width: 100%; height: 100%; object-fit: cover; }
+.s8-time { left: 13.95rem; top: 8.21rem; width: 5.76rem; height: 2.16rem; border-radius: .72rem; background: rgba(11, 16, 38, .75); color: #fff;
+  font-size: 1.08rem; font-weight: 500; padding: .45rem 0 0 1.08rem; }
+.s8-prompt-k { top: 20.63rem; font-size: .99rem; font-weight: 500; letter-spacing: .08em; color: var(--muted); }
+.s8-prompt { top: 22.25rem; width: 18.9rem; white-space: normal; font-size: 1.26rem; line-height: 1.4; font-weight: 600; }
+.s8-tools { top: 28.91rem; font-size: 1.08rem; font-weight: 500; color: var(--muted); }
+.s8-ready { top: 7.85rem; font-size: 1.8rem; font-weight: 700; }
+.s8-bar { top: 11.63rem; width: 19.98rem; height: .72rem; border-radius: .36rem; background: var(--copper-btn); }
+.s8-pct { top: 13.07rem; font-size: 1.17rem; font-weight: 500; color: var(--muted); }
+.s8-chips { top: 16.31rem; display: flex; gap: .46rem; }
+.s8-chips li { padding: .63rem .9rem; border-radius: 99rem; background: var(--copper-tint); font-size: 1.08rem; font-weight: 600; line-height: normal; }
+.s8-chips li:nth-child(3) { margin-left: .02rem; }
+.s8-big { top: 7.67rem; font-size: 4.32rem; font-weight: 800; letter-spacing: -.03em; }
+.s8-reach { left: 1.89rem; top: 13.43rem; font-size: 1.35rem; font-weight: 600; color: var(--muted); }
+.s8-up, .s8-ok { top: 16.31rem; padding: .54rem 1.08rem; border-radius: 99rem; background: rgba(22, 163, 74, .12); color: #15803d; font-size: 1.26rem; font-weight: 700; }
+[data-theme='dark'] .s8-up, [data-theme='dark'] .s8-ok { color: #4ade80; }
+.s8-spark { left: 1.575rem; top: 20.315rem; width: 18.27rem; height: 3.87rem; overflow: visible; }
+.s8-agent { top: 6.77rem; font-size: 1.17rem; font-weight: 500; color: var(--muted); }
+.s8-msg { padding: .9rem 1.26rem; border-radius: 1.44rem; background: var(--copper-tint); font-size: 1.26rem; font-weight: 600; }
+.s8-msg1 { top: 9.47rem; }
+.s8-paid { left: 15.12rem; top: 14.15rem; background: var(--copper-btn); color: var(--on-copper); }
+.s8-msg3 { top: 18.83rem; }
+.s8-sar { top: 7.85rem; font-size: 3.24rem; font-weight: 800; letter-spacing: -.02em; }
+.s8-ok { top: 12.71rem; padding: .63rem 1.08rem; }
+.s8-conf { top: 16.49rem; font-size: 1.35rem; font-weight: 600; color: var(--ink-2); }
+.s8-pay { top: 22.07rem; display: flex; gap: .72rem; }
+.s8-pay li { width: 5.4rem; height: 3.24rem; border-radius: .72rem; border: .09rem solid var(--line); background: #fff; overflow: hidden; }
+.s8-pay img { width: 100%; height: 100%; object-fit: contain; }
+
+.s8-cap { position: absolute; left: 0; top: 125rem; width: 144rem; text-align: center; font-size: 1.3rem; font-weight: 500; letter-spacing: .04em; color: var(--muted); white-space: nowrap; }
+
+/* ---------------- mobile ---------------- */
+.s8-m { height: 190rem; }
+.s8-h--m { left: 2rem; top: 9rem; font-size: 4.6rem; line-height: 6.3rem; }
+.s8-h--m .s8-h2 { margin-top: -.4rem; }
+.s8m-lead { position: absolute; left: 2rem; top: 23.2rem; width: 35rem; font-size: 1.6rem; line-height: 1.55; font-weight: 500; color: var(--ink-2); }
+.s8m-cta { position: absolute; left: 2rem; top: 35.2rem; }
+.s8m-bb { --h: 6rem; --off: .8rem; --r: 1.6rem; --fs: 1.7rem; --bb-cell: 1.3rem; --gap: .3rem; --pad: 2.2rem; }
+.s8m-bb .bb-face, [data-theme='dark'] .s8 .s8m-bb .bb-face { padding-right: 2rem; box-shadow: none; }
+.s8m-cards { position: absolute; left: 0; top: 0; width: 39rem; height: 0; }
+.s8-m .s8-card { border-width: .1rem; border-radius: 2rem; box-shadow: 0 2rem 3.6rem -.8rem rgba(89, 64, 26, .16); }
+.s8-m .s8-card > * { left: 1.7rem; }
+.s8-m .s8-lab { top: 1.5rem; font-size: 1rem; }
+.s8-m .s8-out { top: 3.2rem; font-size: 1.8rem; }
+.s8-m .s8-shot { top: 7.2rem; width: 21.4rem; height: 10rem; border-radius: 1.2rem; }
+.s8-m .s8-time { left: 17.1rem; top: 8rem; width: auto; height: auto; padding: .4rem .8rem; border-radius: .8rem; font-size: 1.1rem; }
+.s8-m .s8-prompt-k { top: 18.2rem; font-size: 1rem; }
+.s8-m .s8-prompt { top: 19.8rem; width: 21.4rem; font-size: 1.3rem; }
+.s8-m .s8-tools { top: 24.4rem; font-size: 1.1rem; }
+.s8-m .s8-ready { top: 7.2rem; font-size: 1.9rem; }
+.s8-m .s8-bar { top: 11rem; width: 21.4rem; height: .7rem; border-radius: .4rem; background: var(--copper); }
+.s8-m .s8-pct { top: 12.4rem; font-size: 1.2rem; }
+.s8-m .s8-chips { top: 15.4rem; gap: .5rem; }
+.s8-m .s8-chips li { padding: .7rem 1rem; font-size: 1.2rem; }
+.s8-m .s8-chips li:nth-child(3) { margin-left: 0; }
+.s8-m .s8-big { top: 6.8rem; font-size: 4rem; }
+.s8-m .s8-reach { left: 1.9rem; top: 12.9rem; font-size: 1.4rem; }
+.s8-m .s8-up { top: 15.8rem; padding: .7rem 1.2rem; font-size: 1.3rem; }
+.s8-m .s8-agent { top: 6.6rem; font-size: 1.2rem; }
+.s8-m .s8-msg { padding: .9rem 1.2rem; border-radius: 1.4rem; font-size: 1.3rem; }
+.s8-m .s8-msg1 { top: 9.2rem; }
+.s8-m .s8-paid { left: 17.6rem; top: 13.8rem; }
+.s8-m .s8-msg3 { top: 18.4rem; }
+.s8-m .s8-sar { top: 7rem; font-size: 3.2rem; }
+.s8-m .s8-ok { top: 12.4rem; padding: .7rem 1.2rem; font-size: 1.3rem; }
+.s8-m .s8-conf { top: 16.8rem; font-size: 1.4rem; }
+.s8-m .s8-pay { top: 20.1rem; gap: .8rem; }
+.s8-m .s8-pay li { width: 5.6rem; height: 3.4rem; border-radius: .8rem; border-width: .1rem; }
+.s8m-cap { position: absolute; left: 0; top: 184.6rem; width: 39rem; text-align: center; font-size: 1.1rem; font-weight: 500; letter-spacing: .04em; color: var(--muted); white-space: nowrap; }

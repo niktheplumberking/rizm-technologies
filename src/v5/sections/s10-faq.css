@@ -1,0 +1,105 @@
+/* S10 FAQ. 1rem = 10 Figma px. Desktop 1377:437 (1440 x 1320), mobile 1385:520 (390 x 1264). */
+.sec.s10 { background: var(--field); overflow: clip; }
+.s10-seam-w { position: absolute; left: 0; top: 0; width: 100%; z-index: 2; pointer-events: none; }
+.s10-seam { display: block; width: 100%; height: 11rem; overflow: visible; }
+.s10-seam--m { height: 5.3rem; }
+
+/* ---------- art (feathered like the Figma radial masks: solid to 60 %) ---------- */
+.s10-rot { position: absolute; inset: 0; display: block; }
+.s10-blocks-in, .s10-cube-in, .s10m-blocks-in { position: absolute; inset: 0; display: block; }
+/* 520 x 520 rotated -12 in Figma (= CSS 12deg); its bounding box 1106.9, 250, 616.75 -> centre 1415.26, 558.38 */
+.s10-blocks { left: 115.526rem; top: 29.838rem; width: 52rem; height: 52rem; }
+.s10-rot--b { transform: rotate(12deg); }
+/* cube accent: 300 x 300 rotated 18 (CSS -18deg), opacity .7; bounding box -120, 807.29, 378 -> centre 69.01, 996.3 */
+.s10-cube { left: -8.099rem; top: 84.63rem; width: 30rem; height: 30rem; opacity: .7; }
+.s10-rot--c { transform: rotate(-18deg); }
+
+/* ---------- desktop ---------- */
+.s10-d { min-height: 132rem; padding: 39.4rem 0 12rem; }
+.s10-h2 { position: absolute; left: 0; right: 0; top: 13rem; text-align: center; font-size: 11.2rem; line-height: 1; font-weight: 800;
+  letter-spacing: -.04em; color: var(--ink); white-space: nowrap; }
+.s10-h2 .hl, .s10m-h2 .hl { display: block; }
+
+.s10-tabs--d { position: absolute; left: 43.6rem; top: 28.2rem; display: flex; gap: .6rem; padding: .6rem; border-radius: 99.9rem;
+  background: var(--field-2); overflow: clip; }
+.s10-ind { position: absolute; left: 0; top: .6rem; height: 4.4rem; border-radius: 99.9rem; background: var(--ink);
+  transition: transform .55s var(--ease), width .55s var(--ease); }
+.s10-tab { position: relative; z-index: 1; border-radius: 99.9rem; font-weight: 600; white-space: nowrap; color: var(--ink-2);
+  transition: color .45s var(--ease-io), background-color .45s var(--ease-io); }
+.s10-tabs--d .s10-tab { padding: 1.2rem 2.2rem; font-size: 1.5rem; line-height: 2rem; }
+.s10-tabs--d .s10-tab[aria-selected='true'] { color: var(--field); }
+.s10-tabs--d .s10-tab:not([aria-selected='true']):hover { color: var(--ink); }
+.s10-tab:focus-visible { outline-offset: 2px; border-radius: 99.9rem; }
+
+.s10-col { position: relative; margin-left: 27rem; width: 90rem; }
+.s10-list { display: flex; flex-direction: column; gap: 1.2rem; min-height: 62.6rem; }
+.s10-li { animation: s10-in .6s var(--ease) both; }
+@keyframes s10-in { from { opacity: 0; transform: translateY(1.2rem); } to { opacity: 1; transform: none; } }
+
+/* one item = one box; open/closed differ only by colour, type size and padding, all on one ease */
+.s10-item { --t: .6s var(--ease); position: relative; border: 1px solid var(--line); background: var(--surface); border-radius: 2.2rem;
+  transition: background-color var(--t), border-color var(--t), border-radius var(--t), box-shadow var(--t); }
+.s10-item.is-open { background: var(--inverse); border-color: var(--inverse); border-radius: 2.8rem; box-shadow: 0 2.4rem 5rem -1rem rgba(10, 15, 38, .18); }
+.s10-h { font: inherit; }
+.s10-q { position: relative; display: block; width: 100%; text-align: left; font: inherit; color: inherit; margin: 0; }
+.s10-d .s10-q { padding: 2.35rem 8rem 2.35rem 3.9rem; transition: padding var(--t); }
+.s10-d .is-open .s10-q { padding: 3.7rem 8rem .2rem 3.9rem; }
+.s10-qt { display: block; color: var(--ink); font-weight: 600; transition: font-size var(--t), font-weight var(--t), color var(--t), line-height var(--t); }
+.s10-d .s10-qt { font-size: 2rem; line-height: 2.7rem; white-space: nowrap; }
+.s10-d .is-open .s10-qt { font-size: 2.6rem; line-height: 3.6rem; font-weight: 700; color: var(--on-inverse); }
+button.s10-q { cursor: pointer; }
+button.s10-q:focus-visible { outline: 2px solid var(--cell); outline-offset: 3px; border-radius: 2.2rem; }
+.s10-item:not(.is-open):not(.is-static):hover { border-color: color-mix(in srgb, var(--cell) 45%, var(--line)); }
+
+.s10-ic { position: absolute; display: block; border-radius: 50%; background: var(--field-2); transition: background-color var(--t), top var(--t), right var(--t); }
+.s10-d .s10-ic { width: 4rem; height: 4rem; right: 1.7rem; top: 1.7rem; }
+.s10-d .is-open .s10-ic { top: 3.5rem; }
+.s10-ic i { position: absolute; left: 50%; top: 50%; width: 1rem; height: .22rem; margin: -.11rem 0 0 -.5rem; border-radius: .1rem; background: var(--ink);
+  transition: transform var(--t), background-color var(--t); }
+.s10-ic i + i { transform: rotate(90deg); }
+.is-open .s10-ic { background: var(--cell); }
+.is-open .s10-ic i { background: #fff; }
+.is-open .s10-ic i + i { transform: rotate(180deg); }
+
+.s10-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--t); }
+.is-open .s10-a { grid-template-rows: 1fr; }
+.s10-a-in { overflow: hidden; min-height: 0; }
+.s10-a p { color: var(--inverse-muted); font-weight: 500; opacity: 0; transition: opacity .45s var(--ease-io); }
+.is-open .s10-a p { opacity: 1; transition: opacity .6s var(--ease-io) .12s; }
+.s10-d .s10-a p { padding: 1.6rem 3.9rem 3.5rem; font-size: 1.8rem; line-height: 1.6; }
+
+.s10-still { position: relative; height: 14rem; margin-top: 4rem; border-radius: 2.8rem; background: var(--field-2); }
+.s10-still-t { position: absolute; left: 4rem; top: 2.6rem; font-size: 2.6rem; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.s10-still-b { position: absolute; left: 4rem; top: 6.8rem; width: 48rem; font-size: 1.6rem; line-height: normal; font-weight: 500; color: var(--ink-2); }
+.s10-wa { position: absolute; left: 59.4rem; top: 4.3rem; gap: 1rem; padding: 1.6rem 2.4rem; font-size: 1.6rem; line-height: 2.2rem; }
+.s10-wa i { width: .9rem; height: .9rem; border-radius: 50%; background: #4ade80; flex: none; }
+
+/* ---------- mobile ---------- */
+.s10-m { min-height: 126.4rem; padding: 34.8rem 0 9rem; }
+.s10m-blocks { left: 30rem; top: -.4rem; width: 13.5rem; height: 13.5rem; }
+.s10m-h2 { position: absolute; left: 0; right: 0; top: 9.28rem; text-align: center; font-size: 4.8rem; line-height: 6rem; font-weight: 800;
+  letter-spacing: -.04em; color: var(--ink); white-space: nowrap; }
+.s10-tabs--m { position: absolute; left: 2rem; top: 24.4rem; width: 35rem; height: 8rem; }
+.s10-tabs--m .s10-tab { position: absolute; padding: .9rem 1.4rem; font-size: 1.3rem; line-height: 1.8rem; background: var(--field-2); }
+.s10-tabs--m .s10-tab::after { content: ''; position: absolute; left: 0; right: 0; top: -.4rem; bottom: -.4rem; }
+.s10-tabs--m .s10-tab[aria-selected='true'] { background: var(--ink); color: var(--field); }
+.s10m-col { position: relative; margin: 0 2rem; }
+.s10-m .s10-list { gap: 1rem; min-height: 60.8rem; }
+.s10-m .s10-item { border-radius: 1.8rem; }
+.s10-m .s10-item.is-open { border-radius: 2.2rem; }
+.s10-m .s10-q { padding: 1.7rem 1.3rem 1.7rem 1.9rem; transition: padding var(--t); }
+.s10-m .is-open .s10-q { padding: 2.3rem 2.1rem 0 2.1rem; }
+.s10-m .s10-qt { width: 26.2rem; font-size: 1.5rem; line-height: 1.4; }
+.s10-m .is-open .s10-qt { font-size: 1.9rem; line-height: 1.5; font-weight: 700; color: var(--on-inverse); }
+.s10-m .s10-ic { width: 3.2rem; height: 3.2rem; right: 1.3rem; top: 1.15rem; }
+.s10-m .is-2 .s10-ic { top: 2.2rem; }
+.s10-m .is-open .s10-ic { top: 2.3rem; right: 2.1rem; }
+.s10-m .s10-ic i { width: .84rem; height: .19rem; margin: -.095rem 0 0 -.42rem; }
+.s10-m .s10-a p { padding: 1.2rem 2.1rem 2.3rem; font-size: 1.5rem; line-height: 1.5; }
+.s10m-still { height: 19rem; margin-top: 2.8rem; border-radius: 2.2rem; }
+.s10m-still .s10-still-t { left: 2.2rem; top: 2.2rem; font-size: 2.2rem; }
+.s10m-still .s10-still-b { left: 2.2rem; top: 5.6rem; width: 30.6rem; font-size: 1.4rem; line-height: 1.5; }
+.s10m-still .s10-wa { left: 2.2rem; top: 11.8rem; width: 30.6rem; padding: 1.5rem 2.2rem; font-size: 1.5rem; line-height: 2rem; white-space: pre; }
+.s10-m .s10-item { transition: background-color var(--t), border-color var(--t), border-radius var(--t), box-shadow var(--t), margin var(--t); }
+.s10-m .s10-item.is-open { margin-bottom: .2rem; }
+.s10-m .is-open .s10-a p { padding-bottom: 2.5rem; }

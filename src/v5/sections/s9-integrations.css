@@ -1,0 +1,56 @@
+/* S9 Integrations. 1rem = 10 Figma px. Desktop 1376:437 (1440 x 1300), mobile 1385:489 (390 x 963). Navy in both themes. */
+.sec.s9 { background: transparent; overflow: clip; }
+.s9-in { background: var(--inverse); color: var(--on-inverse); }
+.s9-d { height: 130rem; }
+.s9-glow { left: 7rem; top: 52rem; width: 130rem; height: 70rem; background: radial-gradient(closest-side, rgba(140, 92, 245, .35), rgba(140, 92, 245, 0)); }
+.s9-d img.s9-globe { left: 0; top: 47rem; width: 144rem; height: 90rem; object-fit: cover; }
+.s9-fade { left: 0; top: 104rem; width: 144rem; height: 26rem; background: linear-gradient(180deg, rgba(11, 16, 38, 0) 0%, rgba(11, 16, 38, .9) 55%, #0b1026 100%); }
+
+.s9-h { position: absolute; left: 0; font-weight: 800; letter-spacing: -.04em; white-space: nowrap; text-align: center; color: #f5f3ee; }
+.s9-h .hl { display: block; }
+.s9-h .s9-h2 { color: #8e8ba8; margin-top: -.4rem; }
+.s9-h--d { top: 12rem; width: 144rem; font-size: 11.2rem; line-height: 11.2rem; }
+.s9-lead { position: absolute; left: 40rem; top: 36.6rem; width: 64rem; text-align: center; font-size: 1.9rem; line-height: 1.55; font-weight: 500; color: #c9c6da; }
+
+.s9-art { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+
+/* satellites: the li is the parallax + entrance box, the inner card floats */
+.s9-sats, .s9m-sats { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.s9-sat { position: absolute; width: 11.8rem; height: 5.8rem; }
+.s9-sat-in { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: 1.6rem; background: #fff;
+  box-shadow: 0 .8rem 2.8rem rgba(140, 92, 245, .45); animation: s9-float 5s ease-in-out infinite alternate; }
+/* idle float: a slow vertical bob only (upright, like Figma), each satellite on its own phase */
+@keyframes s9-float { from { transform: translateY(.3rem); } to { transform: translateY(-.3rem); } }
+@media (prefers-reduced-motion: reduce) { .s9-sat-in { animation: none; } }
+.s9-sat-in img { width: 8.2rem; height: 3.4rem; object-fit: contain; }
+.s9-sat--mada .s9-sat-in img { width: 10rem; height: 4.6rem; }
+.s9-word { font-weight: 700; font-size: 1.6rem; line-height: normal; color: #128c4a; white-space: nowrap; }
+.s9-sat--meta .s9-word { color: #1d4ed8; }
+
+/* Riyadh pin: soft breathing glow + a slow ring */
+.s9-pin-glow { position: absolute; left: 72.7rem; top: 92.7rem; width: 7rem; height: 7rem; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(191, 163, 255, .8), rgba(140, 92, 245, 0)); animation: s9-breathe 3.2s var(--ease-io) infinite; }
+.s9-pin { position: absolute; left: 75.5rem; top: 95.5rem; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 .3rem #8b5cf6; }
+.s9-pin::after { content: ''; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 .15rem rgba(191, 163, 255, .7); animation: s9-ring 3.2s var(--ease) infinite; }
+@keyframes s9-breathe { 0%, 100% { transform: scale(.86); opacity: .75; } 50% { transform: scale(1.12); opacity: 1; } }
+@keyframes s9-ring { 0% { transform: scale(1); opacity: .9; } 80%, 100% { transform: scale(3.4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .s9-pin-glow, .s9-pin::after { animation: none; } }
+
+.s9-note { position: absolute; left: 0; top: 122rem; width: 144rem; text-align: center; font-size: 1.3rem; font-weight: 500; line-height: normal; color: #8e8ba8; white-space: nowrap; }
+
+/* seams: previous section (S8) colour, in the real theme */
+.s9-seam { position: absolute; left: 0; top: 0; width: 100%; height: 8.4rem; overflow: visible; pointer-events: none; z-index: 2; }
+.s9-seam--m { height: 4rem; }
+
+/* ---------------- mobile ---------------- */
+.s9-m { height: 96.3rem; }
+.s9-h--m { top: 9rem; width: 39rem; font-size: 4rem; line-height: 5.5rem; }
+.s9m-lead { position: absolute; left: 3rem; top: 23rem; width: 33rem; text-align: center; font-size: 1.5rem; line-height: 1.55; font-weight: 500; color: #c9c6da; }
+.s9-m img.s9m-globe { left: -24.5rem; top: 35.9rem; width: 88rem; height: 55rem; object-fit: cover; }
+.s9m-fade { left: -24.5rem; top: 68.3rem; width: 88rem; height: 28rem; background: linear-gradient(180deg, rgba(11, 16, 38, 0) 0%, rgba(11, 16, 38, .85) 50%, #0b1026 100%); }
+.s9m-sats .s9-sat { width: 10rem; height: 4.8rem; }
+.s9m-sats .s9-sat-in { border-radius: 1.4rem; box-shadow: 0 .6rem 2.2rem rgba(140, 92, 245, .45); }
+.s9m-sats .s9-sat-in img { width: 7rem; height: 2.8rem; }
+.s9m-sats .s9-word { font-size: 1.4rem; }
+.s9m-pin { left: 21.462rem; top: 65.312rem; width: 1.2rem; height: 1.2rem; }
+.s9m-note { position: absolute; left: 3rem; top: 86.9rem; width: 33rem; text-align: center; font-size: 1.1rem; line-height: 1.5; font-weight: 500; color: #b9b6cc; }

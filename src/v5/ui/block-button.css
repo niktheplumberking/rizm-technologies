@@ -1,10 +1,10 @@
 /* Figma 1402:437 (desktop 520 x 86): face 76 high radius 18, side offset 10 (#45279c), label Manrope Bold 21, cells 17/21 apart.
    Mobile (bb--s): scaled by the mobile frame values (face 62, label 17, cells 14). */
-.bb { --h: 7.6rem; --off: 1rem; --r: 1.8rem; --fs: 2.1rem; --cell: 1.7rem; --gap: .4rem; --pad: 3.2rem;
+.bb { --h: 7.6rem; --off: 1rem; --r: 1.8rem; --fs: 2.1rem; --bb-cell: 1.7rem; --gap: .4rem; --pad: 3.2rem;
   position: relative; display: inline-block; height: calc(var(--h) + var(--off)); min-width: 24rem; color: var(--on-btn); text-decoration: none; }
-.bb--s { --h: 6.2rem; --off: .8rem; --r: 1.5rem; --fs: 1.7rem; --cell: 1.4rem; --gap: .35rem; --pad: 2.4rem; min-width: 0; }
+.bb--s { --h: 6.2rem; --off: .8rem; --r: 1.5rem; --fs: 1.7rem; --bb-cell: 1.4rem; --gap: .35rem; --pad: 2.4rem; min-width: 0; }
 .bb-side { position: absolute; left: 0; right: 0; top: var(--off); height: var(--h); border-radius: var(--r); background: #45279c; }
-[data-theme='dark'] .bb-side { background: #5530c4; }
+[data-theme='dark'] .bb-side { background: #5b37c9; }
 .bb-face { position: absolute; left: 0; right: 0; top: 0; height: var(--h); display: flex; align-items: center; justify-content: space-between;
   padding: 0 calc(var(--pad) * .8) 0 var(--pad); border-radius: var(--r); background: var(--btn); border: 1.5px solid rgba(255, 255, 255, .45);
   box-shadow: 0 2.2rem 4rem -.8rem rgba(69, 39, 156, .35); transition: transform .35s var(--ease), box-shadow .35s var(--ease); overflow: hidden; }
@@ -12,8 +12,8 @@
   transform: translateX(-120%); transition: transform 1s var(--ease); }
 .bb:hover .bb-face::before { transform: translateX(120%); }
 .bb-label { position: relative; font-weight: 700; font-size: var(--fs); line-height: 1.2; white-space: nowrap; }
-.bb-cells { position: relative; display: grid; grid-template-columns: var(--cell) var(--cell); gap: var(--gap); flex: none; }
-.bb-cells i { width: var(--cell); height: var(--cell); border-radius: .4rem; background: var(--on-btn); opacity: .3; transition: opacity .3s var(--ease), transform .3s var(--ease); }
+.bb-cells { position: relative; display: grid; grid-template-columns: var(--bb-cell) var(--bb-cell); gap: var(--gap); flex: none; }
+.bb-cells i { width: var(--bb-cell); height: var(--bb-cell); border-radius: .4rem; background: var(--on-btn); opacity: .3; transition: opacity .3s var(--ease), transform .3s var(--ease); }
 .bb-cells i.on { opacity: 1; }
 .bb:hover .bb-face { transform: translateY(.3rem); box-shadow: 0 1.4rem 2.8rem -.8rem rgba(69, 39, 156, .35); }
 .bb:active .bb-face { transform: translateY(calc(var(--off) - .2rem)); box-shadow: 0 .4rem 1rem -.4rem rgba(69, 39, 156, .35); }

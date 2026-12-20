@@ -1,0 +1,79 @@
+/* S4 Process. 1rem = 10 Figma px. Desktop 1371:437 (1440 x 1400), mobile 1383:437 (390 x 1015).
+   The section carries data-theme="light" (Figma explicit Light mode in the dark frame); dark only swaps the hard fill. */
+.sec.s4 { background: var(--field); overflow-x: clip; }
+[data-theme='dark'] .s4 { background: #0b1026; }
+@media (max-width: 1099.98px) { .s4 { overflow: clip; } }
+
+/* ---------- planet horizon (Figma 1371:438: ellipse 2600 x 700 at -580, -110; inside stroke 2 px; shadow 0 -12 60) ---------- */
+.s4-horizon { position: absolute; left: calc(50% - 130rem); top: -11rem; width: 260rem; height: 70rem; border-radius: 50%; pointer-events: none;
+  background: var(--inverse); box-shadow: 0 -1.2rem 6rem rgba(140, 92, 245, .45); }
+.s4-horizon::before { content: ''; position: absolute; inset: 0; border-radius: 50%; padding: .2rem;
+  background: linear-gradient(90deg, rgba(140, 92, 245, 0), #b899ff 50%, rgba(140, 92, 245, 0));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.s4-body { position: absolute; left: 0; right: 0; top: 24rem; bottom: 0; background: var(--inverse); pointer-events: none; }
+/* mobile 1383:438: ellipse 600 x 400 at -105, 10; stroke stops 10 % / 50 % #bfa3ff / 90 %; shadow 0 -8 40 */
+.s4-horizon--m { left: calc(50% - 30rem); top: 1rem; width: 60rem; height: 40rem; box-shadow: 0 -.8rem 4rem rgba(140, 92, 245, .45); }
+.s4-horizon--m::before { background: linear-gradient(90deg, rgba(140, 92, 245, 0) 10%, #bfa3ff 50%, rgba(140, 92, 245, 0) 90%); }
+.s4-body--m { top: 14rem; }
+
+/* ---------- stage words (Manrope ExtraBold 164, line-height 96 %, letter-spacing -4 %, centred on 720) ---------- */
+.s4-d { height: 140rem; }
+.s4-glow { left: 17rem; top: 11rem; width: 110rem; height: 50rem; background: radial-gradient(closest-side, rgba(140, 92, 245, .3), rgba(140, 92, 245, 0)); }
+.s4-w { position: absolute; left: 0; width: 144rem; text-align: center; font-weight: 800; font-size: 16.4rem; line-height: .96; letter-spacing: -.04em; white-space: nowrap; }
+.s4-w .hl { display: block; }
+/* padding-right gives back the trailing letter-space, so the box (and its gradient) is the ink width, centred like Figma */
+.s4-wt { position: relative; display: inline-block; padding-right: .04em; }
+.s4-w1 { top: 18rem; }
+.s4-w2 { top: 66.1rem; }
+.s4-w3 { top: 89.4rem; }
+.s4-w4 { top: 112.7rem; }
+
+/* current stage: Figma fill = linear 90deg #ccc7e0 0, #fff 30 %, #9e99b8 50 %, #f7f5ff 72 %, #a885fc 100 %; shadow 0 12 48 #8c5cf5 30 %.
+   Top layer = the sheen: a narrow light band whose position motion.ts scrubs through --sheen (120 % -> -20 %, left to right).
+   At rest (either end) the band is outside the word, so the word is exactly the Figma fill. */
+.s4-w--metal { filter: drop-shadow(0 1.2rem 4.8rem rgba(140, 92, 245, .3)); }
+.s4-w--metal .s4-wt { --sheen: 120%; color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-image: linear-gradient(105deg, rgba(255, 255, 255, 0) 41%, rgba(255, 255, 255, .55) 47%, #fff 50%, rgba(255, 255, 255, .55) 53%, rgba(255, 255, 255, 0) 59%),
+    linear-gradient(90deg, #ccc7e0 0%, #fff 30%, #9e99b8 50%, #f7f5ff 72%, #a885fc 100%);
+  background-size: 250% 100%, 100% 100%; background-position: var(--sheen) 0, 0 0; background-repeat: no-repeat; }
+
+/* next stages: stroke 2 px OUTSIDE, on-inverse at 70 %. Emulated exactly: a 4 px centred stroke painted under a fill in the
+   body colour, so only the outer 2 px shows. */
+.s4-w--line .s4-wt { color: var(--inverse); -webkit-text-stroke: .4rem rgba(245, 243, 238, .7); paint-order: stroke fill; }
+/* glint: the same word on top, transparent except a soft light band that crosses it on scroll (rest = invisible) */
+.s4-glint { --sheen: 120%; position: absolute; left: 0; top: 0; padding-right: .04em; color: transparent; -webkit-text-stroke: 0; pointer-events: none;
+  -webkit-background-clip: text; background-clip: text;
+  background-image: linear-gradient(105deg, rgba(245, 243, 238, 0) 42%, rgba(245, 243, 238, .16) 47%, rgba(232, 222, 255, .42) 50%, rgba(245, 243, 238, .16) 53%, rgba(245, 243, 238, 0) 58%);
+  background-size: 250% 100%; background-position: var(--sheen) 0; background-repeat: no-repeat; }
+
+/* ---------- glass stage card (1371:441: 620 wide, padding 32/36, gap 12, radius 24, white 7 %, stroke white 16 %, bg blur 24) ---------- */
+.s4-card { position: absolute; left: 41rem; top: 35.7rem; width: 62rem; display: flex; flex-direction: column; gap: 1.2rem; padding: 3.2rem 3.6rem;
+  border-radius: 2.4rem; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .16); overflow: hidden;
+  -webkit-backdrop-filter: blur(1.2rem); backdrop-filter: blur(1.2rem); }
+.s4-card-t { font-size: 3rem; line-height: 1.2; font-weight: 700; color: var(--on-inverse); }
+.s4-card-l { font-size: 1.7rem; line-height: 1.5; font-weight: 500; color: var(--on-inverse); }
+.s4-card-b { font-size: 1.5rem; line-height: 1.5; font-weight: 500; color: var(--inverse-muted); }
+
+.s4-line { position: absolute; left: 0; width: 144rem; text-align: center; font-size: 1.7rem; line-height: 1.5; font-weight: 500; color: var(--inverse-muted); white-space: nowrap; }
+.s4-line2 { top: 83.2rem; }
+.s4-line3 { top: 106.5rem; }
+.s4-line4 { top: 129.8rem; }
+
+/* ---------------- mobile (390 x 1015) ---------------- */
+.s4-m { height: 101.5rem; }
+.s4m-w1, .s4m-w { width: 39rem; font-size: 5.8rem; }
+.s4m-w1 { top: 15rem; }
+.s4m-w1.s4-w--metal { filter: drop-shadow(0 .8rem 3rem rgba(140, 92, 245, .35)); }
+.s4m-w .s4-wt { -webkit-text-stroke-width: .3rem; }   /* 1.5 px outside */
+.s4m-w2 { top: 49.2rem; }
+.s4m-w3 { top: 65.7rem; }
+.s4m-w4 { top: 82.2rem; }
+.s4m-card { left: 2rem; top: 22.4rem; width: 35rem; gap: 1rem; padding: 2.4rem; border-radius: 2rem; }
+.s4m-card .s4-card-t { font-size: 2.2rem; line-height: 1.5; }
+.s4m-card .s4-card-l { font-size: 1.5rem; }
+.s4m-card .s4-card-b { font-size: 1.4rem; }
+.s4m-line { position: absolute; left: 3rem; width: 33rem; text-align: center; font-size: 1.4rem; line-height: 1.5; font-weight: 500; color: var(--inverse-muted); }
+.s4m-line2 { top: 55.4rem; }
+.s4m-line3 { top: 71.9rem; }
+.s4m-line4 { top: 88.4rem; }

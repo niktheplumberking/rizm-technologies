@@ -18,7 +18,7 @@ export function BlockButton({ href, children, width, small, external, className 
       <span className="bb-side" aria-hidden="true" />
       <span className="bb-face">
         <span className="bb-label">{children}</span>
-        <span className="bb-cells" aria-hidden="true"><i /><i /><i /><i className="on" /></span>
+        <span className="bb-cells" aria-hidden="true"><i /><i /><i className="on" /><i /></span>
       </span>
     </a>
   );
