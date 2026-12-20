@@ -37,17 +37,11 @@ export function runCubeLoader(onHandoff: () => void, onLift: () => void, animate
   }
   const word = $$('.ld-word .ch', ld);
   const dot = ld.querySelector('.ld-word .dot');
-  const bar = ld.querySelector<HTMLElement>('.ld-bar i');
-  const pc = ld.querySelector<HTMLElement>('.ld-pc');
   const t0 = performance.now();
   const MIN = 3300, MAX = 7000;
   window.__rzLenis?.stop();
 
   gsap.to(ld.querySelector('.ld-glow'), { autoAlpha: 1, duration: 1.4, ease: 'power2.inOut' });
-  // Progress: real load progress is unknown in a SPA, so it moves toward 90 while the page loads, then to 100.
-  const prog = { v: 0 };
-  const paint = () => { if (bar) bar.style.transform = `scaleX(${prog.v / 100})`; if (pc) pc.textContent = String(Math.round(prog.v)).padStart(3, '0'); };
-  const fill = gsap.to(prog, { v: 90, duration: 2.8, ease: 'power2.out', onUpdate: paint });
 
   let cube: RizmCube | null = null;
   let build: gsap.core.Timeline | null = null;
@@ -82,7 +76,6 @@ export function runCubeLoader(onHandoff: () => void, onLift: () => void, animate
 
   const lift = () => {
     if (lifted) return; lifted = true;
-    fill.kill();
     onLift(); // the loader still covers the page: the hero takes its start states now, unseen
     const finish = () => {
       html.classList.remove('intro'); ld.style.display = 'none';
@@ -90,8 +83,7 @@ export function runCubeLoader(onHandoff: () => void, onLift: () => void, animate
       window.__rzLenis?.start();
     };
     const out = gsap.timeline({ onComplete: () => { cube?.enterHero(false); finish(); } });
-    out.to(prog, { v: 100, duration: 0.35, ease: 'power2.out', onUpdate: paint }, 0);
-    out.to([ld.querySelector('.ld-word'), ld.querySelector('.ld-meta'), ld.querySelector('.ld-skip')], { autoAlpha: 0, y: 12, duration: 0.4, ease: 'power2.in' }, 0.1);
+    out.to(ld.querySelector('.ld-word'), { autoAlpha: 0, y: 12, duration: 0.4, ease: 'power2.in' }, 0.1);
     out.to([ld.querySelector('.ld-grid'), ld.querySelector('.ld-glow')], { autoAlpha: 0, duration: 0.6, ease: 'power1.out' }, 0.4);
     out.to(ld, { backgroundColor: html.getAttribute('data-theme') === 'dark' ? 'rgba(11,16,38,0)' : 'rgba(245,243,238,0)', duration: 0.8, ease: 'power2.inOut' }, 0.7);
     out.add(onHandoff, 0.75);

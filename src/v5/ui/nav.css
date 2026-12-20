@@ -20,6 +20,12 @@
 .nv-lang { margin-left: auto; margin-right: 2rem; font-size: 1.4rem; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
 .nv-lang [lang='ar'] { font-family: var(--f-ar); }
 .nv-cta { margin-left: 2rem; height: 4.4rem; padding: 0 2rem; font-size: 1.5rem; border-radius: 1.2rem; }
+/* block style (Nick 20 Dec): the same raised face over a darker side as the RIZM block buttons */
+.nv-cta { box-shadow: 0 .5rem 0 #45279c, 0 1.2rem 2rem -.6rem rgba(69, 39, 156, .4); border: 1.5px solid rgba(255, 255, 255, .45); transition: translate .3s var(--ease), box-shadow .3s var(--ease), scale .3s var(--ease); }
+[data-theme='dark'] .nv-cta { box-shadow: 0 .5rem 0 #5b37c9, 0 1.2rem 2rem -.6rem rgba(0, 0, 0, .4); }
+.nv-cta:hover { translate: 0 .2rem; box-shadow: 0 .3rem 0 #45279c, 0 .8rem 1.4rem -.6rem rgba(69, 39, 156, .4); }
+[data-theme='dark'] .nv-cta:hover { box-shadow: 0 .3rem 0 #5b37c9, 0 .8rem 1.4rem -.6rem rgba(0, 0, 0, .4); }
+.nv-cta:active { translate: 0 .4rem; box-shadow: 0 .1rem 0 #45279c; scale: 1; }
 
 @media (max-width: 1099.98px) {
   .nv { top: 1.6rem; }

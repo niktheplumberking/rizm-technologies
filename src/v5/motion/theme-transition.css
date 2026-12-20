@@ -1,0 +1,12 @@
+/* Theme switch cube wave (theme-transition.ts). Only active while html.rz-tt-run is set, so no other transition changes. */
+.rz-tt-fx { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 2147483000; view-transition-name: rz-tt-fx; }
+html.rz-tt-run::view-transition-old(root),
+html.rz-tt-run::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+/* Until the clip animation starts, the new page is fully hidden (no first-frame flash). */
+html.rz-tt-run::view-transition-new(root) { clip-path: inset(50%); }
+html.rz-tt-run::view-transition-group(rz-tt-fx),
+html.rz-tt-run::view-transition-old(rz-tt-fx),
+html.rz-tt-run::view-transition-new(rz-tt-fx) { animation: none; }
+html.rz-tt-run::view-transition-group(rz-tt-fx) { z-index: 2; }
+/* The fallback cover is a plain fixed layer above the page. */
+html:not(.rz-tt-run) .rz-tt-fx { view-transition-name: none; }

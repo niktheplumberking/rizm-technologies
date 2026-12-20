@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
+import { runThemeTransition, themeTransitionRunning } from '../motion/theme-transition';
 
 const get = (): 'light' | 'dark' => (document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
 
@@ -10,16 +12,19 @@ export function ThemeToggle({ small }: { small?: boolean }) {
     window.addEventListener('rz:theme', on);
     return () => window.removeEventListener('rz:theme', on);
   }, []);
-  const flip = () => {
+  const flip = (e: React.MouseEvent<HTMLButtonElement>) => {
+    if (themeTransitionRunning()) return; // one switch at a time: a click while the cubes run is ignored
     const next = theme === 'dark' ? 'light' : 'dark';
     const html = document.documentElement;
-    html.classList.add('theme-anim');
-    html.setAttribute('data-theme', next);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#0b1026' : '#f5f3ee');
-    try { localStorage.setItem('rz-theme', next); } catch (e) { /* private mode */ }
-    window.dispatchEvent(new Event('rz:theme'));
-    window.setTimeout(() => html.classList.remove('theme-anim'), 700);
-    setTheme(next);
+    // The real switch. The cube transition runs it under the old page's snapshot; it updates the DOM at once (React
+    // state included), so the page the cubes reveal is already the new theme.
+    const apply = () => {
+      html.setAttribute('data-theme', next);
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#0b1026' : '#f5f3ee');
+      try { localStorage.setItem('rz-theme', next); } catch (err) { /* private mode */ }
+      flushSync(() => { window.dispatchEvent(new Event('rz:theme')); setTheme(next); });
+    };
+    runThemeTransition(next, apply, e.currentTarget);
   };
   return (
     <button type="button" className={`tt${small ? ' tt--s' : ''}`} onClick={flip} role="switch" aria-checked={theme === 'dark'}

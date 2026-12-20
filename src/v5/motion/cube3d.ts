@@ -96,14 +96,37 @@ function create(): RizmCube {
   const FOV = 24, D = 22;
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 400);
   camera.position.set(0, 0, D); camera.lookAt(0, 0, 0);
-  let W = 0, H = 0, wpp = 0;
+  // W x H = the reference frame (the viewport when the canvas was sized); CH = the canvas's own height. In the loader the
+  // canvas is fixed and CH = H. In the hero it is "docked": moved into the hero section and scrolled by the browser itself,
+  // so the cube can't lag or jitter behind native (iOS) scrolling and sits under the copy and buttons. A view offset keeps
+  // the docked projection identical to the fixed one, so docking is invisible. Mobile URL-bar height changes are ignored.
+  let W = 0, H = 0, CH = 0, wpp = 0, docked = false, rW = 0;
+  const dockHost = () => document.querySelector<HTMLElement>('#top');
   const resize = () => {
-    W = window.innerWidth; H = window.innerHeight;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.75 : 2));
-    renderer.setSize(W, H, false);
-    camera.aspect = W / H; camera.updateProjectionMatrix();
+    const host = docked ? dockHost() : null;
+    W = host ? host.clientWidth : window.innerWidth; rW = window.innerWidth;
+    H = window.innerHeight;
+    if (host) {
+      const band = host.querySelector<HTMLElement>('.s1-band');
+      CH = Math.max(1, Math.round(band ? band.offsetTop : host.offsetHeight));
+      canvas.style.height = CH + 'px';
+    } else { CH = H; canvas.style.height = ''; }
+    const dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.75 : 2, Math.sqrt(9e6 / Math.max(1, W * CH)));
+    renderer.setPixelRatio(dpr);
+    renderer.setSize(W, CH, false);
+    camera.aspect = W / H;
+    if (CH !== H) camera.setViewOffset(W, H, 0, 0, W, CH); else camera.clearViewOffset();
+    camera.updateProjectionMatrix();
     wpp = (2 * D * Math.tan(THREE.MathUtils.degToRad(FOV / 2))) / H;
   };
+  const dock = () => {
+    const host = dockHost();
+    if (!host || docked) return;
+    docked = true; host.prepend(canvas); canvas.classList.add('is-dock'); resize();
+  };
+  /** The canvas's top-left on screen (fixed: 0,0). */
+  const org = { x: 0, y: 0 };
+  const readOrg = () => { if (docked) { const r = canvas.getBoundingClientRect(); org.x = r.left; org.y = r.top; } else { org.x = 0; org.y = 0; } };
 
   const root = new THREE.Group(); scene.add(root);      // screen placement + scale + tilt
   const body = new THREE.Group(); root.add(body);       // orientation (euler in the loader, quaternion in the hero)
@@ -183,7 +206,8 @@ function create(): RizmCube {
   let mouse = { x: -9999, y: -9999, in: false };
   const hitViolet = (cx: number, cy: number) => {
     if (mode !== 'hero' || !poseHero.vis) return false;
-    ptr.set((cx / W) * 2 - 1, -(cy / H) * 2 + 1);
+    readOrg();
+    ptr.set(((cx - org.x) / W) * 2 - 1, -((cy - org.y) / CH) * 2 + 1);
     ray.setFromCamera(ptr, camera);
     const hits = ray.intersectObjects(meshes, false);
     return hits.length > 0 && hits[0].object === violet.mesh;
@@ -245,16 +269,17 @@ function create(): RizmCube {
   const tick = (_t: number, dms: number) => {
     if (mode === 'off') return;
     const dt = Math.min(dms / 1000, 0.05); elapsed += dt;
-    if (W !== window.innerWidth || H !== window.innerHeight) resize();
-    readPoses();
+    // docked on touch screens: only a width change resizes (the URL bar showing/hiding changes innerHeight while scrolling)
+    if (rW !== window.innerWidth || (!(docked && mobile) && H !== window.innerHeight)) resize();
+    readPoses(); readOrg();
     const visible = mode === 'loader' || poseHero.vis;
     if (!visible) { if (!cleared) { renderer.clear(); cleared = true; } return; }
     cleared = false;
 
     // placement: blend the loader box and the live hero box, then convert to world at z = 0
     const p = place.p;
-    const sx = poseLoader.x + (poseHero.x - poseLoader.x) * p;
-    const sy = poseLoader.y + (poseHero.y - poseLoader.y) * p;
+    const sx = poseLoader.x + (poseHero.x - poseLoader.x) * p - org.x;
+    const sy = poseLoader.y + (poseHero.y - poseLoader.y) * p - org.y;
     const se = poseLoader.e + (poseHero.e - poseLoader.e) * p;
     const s = (se * wpp) / EDGE;
     root.scale.setScalar(s);
@@ -275,7 +300,7 @@ function create(): RizmCube {
         if (mouse.in) {
           c.mesh.getWorldPosition(proj); proj.project(camera);
           if (proj.z < 1) {
-            const d = Math.hypot(((proj.x + 1) / 2) * W - mouse.x, ((1 - proj.y) / 2) * H - mouse.y);
+            const d = Math.hypot(((proj.x + 1) / 2) * W + org.x - mouse.x, ((1 - proj.y) / 2) * CH + org.y - mouse.y);
             if (d < R) target = Math.pow(1 - d / R, 0.8);
           }
         }
@@ -300,6 +325,7 @@ function create(): RizmCube {
     place.p = 1; solid.v = 0;
     mode = 'hero';
     canvas.classList.remove('is-intro');
+    dock();
     html.classList.add('c3d');
     if (fadeIn) { canvas.style.opacity = '0'; requestAnimationFrame(() => { canvas.style.transition = 'opacity .8s ease'; canvas.style.opacity = '1'; }); }
   };

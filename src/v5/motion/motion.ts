@@ -504,12 +504,15 @@ function signatures() {
   });
   // Metallic stage words: the light sweeps across the letters as the word passes the middle of the screen.
   $$('[data-sheen]').forEach((el) => {
-    gsap.fromTo(el, { '--sheen': '120%' }, { '--sheen': '-20%', ease: 'none', scrollTrigger: { trigger: el, start: 'top 85%', end: 'bottom 25%', scrub: 0.6 } });
+    gsap.fromTo(el, { '--sheen': '120%' }, { '--sheen': '-20%', ease: 'none', scrollTrigger: { trigger: el, start: 'top 92%', end: 'bottom 40%', scrub: 0.3 } });
   });
   // Scrubbed draws: paths that follow the scroll (journey ribbon, integration links): data-scrub-draw.
+  // Nick (20 Dec): effects felt late. The draw is tied to the drawing's own box, not the whole section: it starts as the
+  // drawing enters the screen and is complete while it is still well in view (tall drawings finish when centred).
   $$<SVGPathElement>('[data-scrub-draw]').forEach((p) => {
-    const host = p.closest('[data-m-section]') ?? p;
-    gsap.fromTo(p, { drawSVG: '0%' }, { drawSVG: '100%', ease: 'none', scrollTrigger: { trigger: host, start: p.dataset.scrubDraw || 'top 70%', end: 'bottom 60%', scrub: 0.8 } });
+    const box: Element = p.ownerSVGElement ?? p;
+    const end = () => (box.getBoundingClientRect().height > innerHeight * 0.6 ? 'center 50%' : 'bottom 72%');
+    gsap.fromTo(p, { drawSVG: '0%' }, { drawSVG: '100%', ease: 'none', scrollTrigger: { trigger: box, start: p.dataset.scrubDraw || 'top 95%', end, scrub: 0.25, invalidateOnRefresh: true } });
   });
   // Shooting star on the trust planet: the head travels the rim path while the section scrolls, its tail draws behind it.
   $$('[data-star]').forEach((wrap) => {
@@ -518,7 +521,7 @@ function signatures() {
     const tail = wrap.querySelector<SVGPathElement>('[data-star-tail]');
     if (!path || !head) return;
     const host = wrap.closest('[data-m-section]') ?? wrap;
-    const tl = gsap.timeline({ scrollTrigger: { trigger: host, start: 'top 75%', end: 'bottom 35%', scrub: 0.9 } });
+    const tl = gsap.timeline({ scrollTrigger: { trigger: host, start: 'top 90%', end: 'bottom 75%', scrub: 0.35 } });
     tl.fromTo(head, { motionPath: { path, align: path, alignOrigin: [0.5, 0.5], autoRotate: true, start: 0, end: 0 } },
       { motionPath: { path, align: path, alignOrigin: [0.5, 0.5], autoRotate: true, start: 0, end: 1 }, ease: 'none', duration: 1 }, 0);
     if (tail) tl.fromTo(tail, { drawSVG: '0% 0%' }, { drawSVG: '0% 100%', ease: 'none', duration: 1 }, 0);

@@ -7,7 +7,8 @@ import './s10-faq.css';
 /* Copy is word for word from Figma. Questions: S10 frames 1377:437 / 1385:520. Answers: the open item's answer is S10's
  * own text (1377:455); "How long..." and "Do you build Arabic..." are the answers to the same questions in the Figma page
  * "P04 Website design Riyadh" (1261:1740, and the sibling answer of 1261:1742). The other three questions have no answer
- * anywhere in Figma or in the old site, so they render as rows that do not expand (no invented copy). */
+ * anywhere in Figma or in the old site; their answers (20 Dec) are written from the site's own S2/S5 copy and wait for
+ * Atif's check before launch. */
 type Tab = 'all' | 'cost' | 'lang' | 'pay' | 'sec';
 type Item = { id: string; q: string; a?: string; tab?: Exclude<Tab, 'all'>; m2?: boolean };
 const ITEMS: Item[] = [
@@ -17,9 +18,12 @@ const ITEMS: Item[] = [
     a: 'A company website usually takes a few weeks from approved design to launch. Stores and custom features take longer. You get dates with the quote.' },
   { id: 'lang', q: 'Do you build Arabic and English websites?', tab: 'lang', m2: true,
     a: 'Yes. Arabic is built first, right-to-left, with its own page titles and URLs. English pages are full versions, not machine translations.' },
-  { id: 'pay', q: 'Can you connect my site to mada, Tabby and ZATCA e-invoicing?', tab: 'pay', m2: true },
-  { id: 'geo', q: 'What are GEO and AEO?' },
-  { id: 'sec', q: 'Do you test security before launch?', tab: 'sec' },
+  { id: 'pay', q: 'Can you connect my site to mada, Tabby and ZATCA e-invoicing?', tab: 'pay', m2: true,
+    a: 'Yes. We connect your checkout to the payment and instalment providers you choose, such as mada and Tabby, and link your invoices to ZATCA e-invoicing. Provider accounts and approvals stay in your company\'s name.' },
+  { id: 'geo', q: 'What are GEO and AEO?',
+    a: 'GEO (generative engine optimization) and AEO (answer engine optimization) help your business show up when people ask AI assistants and answer boxes instead of scrolling search results. We structure your pages, facts and FAQs so those tools can find and quote you.' },
+  { id: 'sec', q: 'Do you test security before launch?', tab: 'sec',
+    a: 'Yes. Before launch we check permissions, APIs, logins and account isolation, fix what we find and test again. Deeper assessments start with written authorization and agreed limits, and a test report is not a certification.' },
 ];
 const TABS: { id: Tab; label: string; mx: number; my: number }[] = [
   { id: 'all', label: 'All', mx: 20, my: 244 },

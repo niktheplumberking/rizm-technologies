@@ -2,6 +2,7 @@ import React from 'react';
 import { CONTACT_HREF, waLink } from '../site';
 import { Floor } from '../ui/Floor';
 import { CubeArt, MiniCube } from '../ui/Cube';
+import { BlockButton } from '../ui/BlockButton';
 import './s1-hero.css';
 
 const LOGOS = [
@@ -50,7 +51,7 @@ export function S1Hero() {
           <Headline size="d" />
           <p className="s1-sub" data-t="3">{SUB}</p>
           <div className="s1-ctas" data-t="3">
-            <a className="btn s1-btn" href={CONTACT_HREF} data-magnetic>Schedule a Consult <span className="arr">→</span></a>
+            <BlockButton href={CONTACT_HREF} width={330} className="s1-bb">Schedule a Consult</BlockButton>
             <a className="s1-wa" href={waLink()} target="_blank" rel="noopener noreferrer"><i aria-hidden="true" />Message us on WhatsApp</a>
           </div>
           <p className="s1-ar" lang="ar" dir="rtl" data-t="5">{AR}</p>
@@ -70,7 +71,7 @@ export function S1Hero() {
         </div>
         <MiniCube x={322.8} y={370.7} size={51} rot={-8} depth={30} />
         <MiniCube x={24.8} y={583.6} size={39} rot={10} blur={1} depth={24} />
-        <a className="btn s1m-btn" href={CONTACT_HREF} data-t="3">Schedule a Consult <span className="arr">→</span></a>
+        <div className="s1m-btn" data-t="3"><BlockButton href={CONTACT_HREF} width={350} small>Schedule a Consult</BlockButton></div>
         <a className="s1m-wa" href={waLink()} target="_blank" rel="noopener noreferrer" data-t="3" data-g="2"><i aria-hidden="true" />Message us on WhatsApp</a>
         <p className="s1m-ar" lang="ar" dir="rtl" data-t="5">{AR}</p>
       </div>
@@ -81,14 +82,14 @@ export function S1Hero() {
           <defs><linearGradient id="s1-seam-g" x1="0" x2="1440" y1="35" y2="35" gradientUnits="userSpaceOnUse">
             <stop stopColor="#8B5CF6" stopOpacity=".15" /><stop offset=".5" stopColor="#9E7AFA" stopOpacity=".95" /><stop offset="1" stopColor="#8B5CF6" stopOpacity=".15" />
           </linearGradient></defs>
-          <path d="M0 56C432 0 1008 0 1440 56H0Z" fill="var(--inverse)" />
+          <path d="M0 56C432 0 1008 0 1440 56V57H0Z" fill="var(--inverse)" />
           <path d="M0 56C432 0 1008 0 1440 56" fill="none" stroke="url(#s1-seam-g)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
         </svg>
         <svg className="s1-seam s1-seam--m m-only" viewBox="0 0 390 29" preserveAspectRatio="none" aria-hidden="true">
           <defs><linearGradient id="s1m-seam-g" x1="0" x2="390" y1="18" y2="18" gradientUnits="userSpaceOnUse">
             <stop stopColor="#8B5CF6" stopOpacity=".15" /><stop offset=".5" stopColor="#9E7AFA" stopOpacity=".95" /><stop offset="1" stopColor="#8B5CF6" stopOpacity=".15" />
           </linearGradient></defs>
-          <path d="M0 28C117 0 273 0 390 28H0Z" fill="var(--inverse)" />
+          <path d="M0 28C117 0 273 0 390 28V29H0Z" fill="var(--inverse)" />
           <path d="M0 28C117 0 273 0 390 28" fill="none" stroke="url(#s1m-seam-g)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
         </svg>
         <div className="s1-band-in">
