@@ -25,11 +25,16 @@ const MOB: Box[] = [
   { cx: 240.79, cy: 1357.79, w: 250, h: 237, r: 2 },
   { cx: 149.32, cy: 1606.57, w: 250, h: 252, r: -2 },
 ];
-/** Desktop cards sit in a band from y 660 (the stagger's trigger box), mobile ones in the column from 0. The tilt is a CSS
+/** Desktop cards sit in a band from Figma y 660 (the stagger's trigger box; the band is drawn RAISE higher than Figma so the
+ *  section fits a laptop screen), mobile ones in the column from 0. The tilt is a CSS
  *  variable, so motion.ts can clear its inline transform after the entrance without losing it. */
 const place = (b: Box, y0: number): React.CSSProperties => ({
   left: `${(b.cx - b.w / 2) / 10}rem`, top: `${(b.cy - b.h / 2 - y0) / 10}rem`, width: `${b.w / 10}rem`, height: `${b.h / 10}rem`, ['--r' as string]: `${b.r}deg`,
 });
+
+/** Desktop fit: the canvas is DH tall (Figma 1360) and the cards band / ribbon sit RAISE design px higher than in Figma. */
+const DH = 960;
+const RAISE = 250;
 
 const PAY = [
   { src: 'mada', alt: 'mada' },
@@ -132,15 +137,17 @@ export function S8Studio() {
         </h2>
         <p className="s8-lead" data-t="3">{LEAD}</p>
         <div className="s8-cta" data-t="3"><BlockButton href="/studio" width={360} className="s8-bb">Discover the studio</BlockButton></div>
-        <MiniCube x={1205.82} y={117.59} size={105} rot={-10} depth={50} />
-        <MiniCube x={1042.08} y={391.27} size={66} rot={8} blur={1.5} depth={35} />
+        {/* Figma 1205.82,117.59 and 1042.08,391.27: moved off the lead (now beside the title) into the free space above the
+            low cards (2 and 4) */}
+        <MiniCube x={420} y={455} size={105} rot={-10} depth={50} />
+        <MiniCube x={905} y={480} size={66} rot={8} blur={1.5} depth={35} />
 
-        <svg className="s8-ribbon" viewBox="0 0 1440 1360" preserveAspectRatio="none" aria-hidden="true">
+        <svg className="s8-ribbon" viewBox={`0 0 1440 ${DH}`} preserveAspectRatio="none" aria-hidden="true"><g transform={`translate(0 ${-RAISE})`}>
           <path d="M-60 900C85 900 85 830 230 830C370 830 370 1000 510 1000C645 1000 645 840 780 840C915 840 915 1010 1050 1010C1175 1010 1175 850 1300 850C1400 850 1400 960 1500 960"
-            fill="none" stroke="var(--copper)" strokeWidth="3" strokeLinecap="round" data-scrub-draw="top 50%" />
+            fill="none" stroke="var(--copper)" strokeWidth="3" strokeLinecap="round" data-scrub-draw="top 95%" />
           <path d="M-60 900C85 900 85 830 230 830C370 830 370 1000 510 1000C645 1000 645 840 780 840C915 840 915 1010 1050 1010C1175 1010 1175 850 1300 850C1400 850 1400 960 1500 960"
-            fill="none" stroke="var(--copper)" strokeOpacity=".12" strokeWidth="26" strokeLinecap="round" data-scrub-draw="top 50%" />
-        </svg>
+            fill="none" stroke="var(--copper)" strokeOpacity=".12" strokeWidth="26" strokeLinecap="round" data-scrub-draw="top 95%" />
+        </g></svg>
         <div className="s8-cards" data-t="4" data-stagger><Cards /></div>
         <p className="s8-cap mono" data-t="5">{CAPTION}</p>
       </div>

@@ -1,29 +1,31 @@
 /* S11 Brief. 1rem = 10 Figma px. Desktop 1378:437 (1440 x 1244), mobile 1385:564 (390 x 1513). */
-.sec.s11 { background: var(--field-2); overflow: clip; }
+.sec.s11 { background: linear-gradient(180deg, var(--field) 0 2px, var(--field-2) 2px); overflow: clip; }
+/* top 2px = the seam fill (S10's --field): the seam's anti-aliased top row never blends into a hairline */
 .s11-seam { position: absolute; left: 0; top: 0; width: 100%; height: 6rem; z-index: 2; overflow: visible; pointer-events: none; }
 .s11-seam--m { height: 3rem; }
 
 /* ---------- desktop ---------- */
-.s11-d { height: 124.4rem; }
-.s11-glow { left: -16rem; top: 40rem; width: 100rem; height: 80rem; background: radial-gradient(closest-side, rgba(140, 92, 245, .22), rgba(140, 92, 245, 0)); }
+.s11-d { height: 97rem; } /* Figma 124.4: fit to a laptop screen (title raised, terminal 8 % shorter, link + line in one row) */
+.s11-glow { left: -16rem; top: 32.1rem; width: 100rem; height: 80rem; background: radial-gradient(closest-side, rgba(140, 92, 245, .22), rgba(140, 92, 245, 0)); }
 /* bookend cube: 380 x 380 rotated -8 in Figma (CSS 8deg); bounding box 1067.1, 250, 429.19 -> centre 1281.7, 464.6 */
-.s11-cube { left: 109.17rem; top: 27.46rem; width: 38rem; height: 38rem; }
+.s11-cube { left: 109.17rem; top: 19.56rem; width: 38rem; height: 38rem; }
 .s11-cube-in, .s11-rot { position: absolute; inset: 0; display: block; }
 .s11-rot { transform: rotate(8deg); }
-.s11-h2 { position: absolute; left: 0; right: 0; top: 12.29rem; text-align: center; font-size: 11.2rem; line-height: 10.4rem; font-weight: 800;
+.s11-h2 { position: absolute; left: 0; right: 0; top: 8.6rem; text-align: center; font-size: 11.2rem; line-height: 10.4rem; font-weight: 800;
   letter-spacing: -.04em; color: var(--ink); white-space: nowrap; }
 .s11-h2 .hl, .s11m-h2 .hl { display: block; }
 .s11-mut { color: var(--muted); }
 .s11-book { display: inline-flex; align-items: center; gap: 1rem; font-weight: 700; color: var(--ink); white-space: pre; min-height: 4.4rem; }
 .s11-book .arr { color: var(--btn); display: inline-block; transition: transform .45s var(--ease); }
 .s11-book:hover .arr { transform: translateX(.5rem); }
-.s11-d .s11-book { position: absolute; left: 0; right: 0; top: 101.43rem; width: max-content; margin: 0 auto; font-size: 1.8rem; }
+/* one row under the terminal: the line on the left, the link on the right, both on the terminal's edges */
+.s11-d .s11-book { position: absolute; right: 12rem; top: 88.7rem; font-size: 1.8rem; }
 .s11-cta { color: var(--ink-2); font-weight: 500; text-align: center; }
-.s11-d .s11-cta { position: absolute; left: 44rem; top: 106.4rem; width: 56rem; font-size: 1.6rem; line-height: 1.55; }
+.s11-d .s11-cta { position: absolute; left: 12rem; top: 88.4rem; width: 60rem; font-size: 1.6rem; line-height: 1.55; text-align: left; }
 
 /* ---------- terminal (hard-coded dark in both themes, as in Figma) ---------- */
 .s11-term { color: #fff; background: #0e1330; overflow: clip; }
-.s11-term--d { position: absolute; left: 12rem; top: 41rem; width: 120rem; height: 56.6rem; border: 1px solid rgba(255, 255, 255, .1); border-radius: 2.4rem;
+.s11-term--d { position: absolute; left: 12rem; top: 33.5rem; width: 120rem; height: 52.2rem; border: 1px solid rgba(255, 255, 255, .1); border-radius: 2.4rem;
   box-shadow: 0 0 10rem 0 rgba(140, 92, 245, .25), 0 4rem 8rem -1rem rgba(10, 15, 38, .3); }
 .s11-bar { position: absolute; left: 0; top: 0; right: 0; height: 5.1rem; background: rgba(255, 255, 255, .04); }
 .s11-bar i { position: absolute; top: 1.9rem; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: #ff5f57; }
@@ -59,16 +61,16 @@
 .s11-bb.is-off .bb-face { filter: saturate(.55) brightness(.85); }
 
 .s11-term--d .s11-prompt { position: absolute; left: 3.5rem; top: 7.9rem; font-size: 1.5rem; line-height: 2rem; }
-.s11-term--d .s11-g { position: absolute; top: 10.9rem; }
+.s11-term--d .s11-g { position: absolute; top: 10.4rem; }
 .s11-term--d .s11-g--p { left: 3.5rem; }
 .s11-term--d .s11-g--s { left: 42.7rem; }
 .s11-term--d .s11-g--t { left: 81.9rem; }
 .s11-term--d .s11-gq { font-size: 2rem; line-height: 2.7rem; }
 .s11-term--d .s11-opt { position: absolute; left: 27.7rem; top: .4rem; font-size: 1.4rem; line-height: 1.9rem; }
-.s11-term--d .s11-opts { margin-top: 1.9rem; gap: 1.2rem; }
+.s11-term--d .s11-opts { margin-top: 1.7rem; gap: 1rem; }
 .s11-term--d .s11-o { gap: .8rem; padding: 1rem 1.6rem; font-size: 1.5rem; line-height: 2rem; }
-.s11-term--d .s11-cmd { position: absolute; left: 3.5rem; top: 39.9rem; width: 74rem; padding: 1.8rem 2rem; gap: .6rem; border-radius: 1.4rem; font-size: 1.4rem; }
-.s11-bb--d { position: absolute; left: 77.5rem; top: 41.9rem; width: 38.8rem; }
+.s11-term--d .s11-cmd { position: absolute; left: 3.5rem; top: 36.6rem; width: 74rem; padding: 1.8rem 2rem; gap: .6rem; border-radius: 1.4rem; font-size: 1.4rem; }
+.s11-bb--d { position: absolute; left: 77.5rem; top: 38.6rem; width: 38.8rem; }
 
 /* ---------- mobile ---------- */
 .s11-m { padding: 28.5rem 0 9rem; }

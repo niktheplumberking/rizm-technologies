@@ -6,7 +6,10 @@ import './s7-trust.css';
  *  the real theme, because its fill is the previous section's colour (--field-2). */
 
 type Seal = { code: string[]; title: string; body: string; x: number; y: number };
-/** Desktop seals ride the planet rim (circle centre 720,1690, r 1040): Figma frame x/y. */
+/** Desktop seals ride the planet rim (Figma circle centre 720,1690, r 1040): Figma frame x/y. The desktop canvas is 122 px
+ *  shorter than Figma (fit to a laptop screen): everything from the seals down is raised by LIFT, the title by 40. */
+const LIFT = 122;
+const DH = 920;
 const SEALS: Seal[] = [
   { code: ['PDPL'], title: 'Data protection', body: 'Clear roles. Only the data you need.', x: 74.44, y: 763.8 },
   { code: ['NCA'], title: 'Cybersecurity', body: 'Controls appropriate to your project.', x: 307.06, y: 648.72 },
@@ -40,7 +43,7 @@ const arc = (cx: number, cy: number, r: number, a0: number, a1: number) => {
  * section top at 75 % -> bottom at 35 %).
  * Mobile: the rim (r 700) runs in the free band between the first and second seal rows, so the star rides the rim
  * itself (as in Figma 1407:472). */
-const D = { cx: 720, cy: 1690, r: 1124, rim: 1039, a0: -79, a1: 61 };
+const D = { cx: 720, cy: 1690 - LIFT, r: 1124, rim: 1039, a0: -79, a1: 61 };
 const M = { cx: 195, cy: 1234, r: 700, rim: 699, a0: -33, a1: 37 };
 
 /** The comet: glow, a tail that curves with the orbit (radius r), and the white head. Local frame: travel = +x, the
@@ -102,7 +105,7 @@ export function S7Trust() {
 
           <span className="s7-planet" aria-hidden="true" />
           <div className="s7-sky" data-star aria-hidden="true">
-            <svg className="s7-sky-svg" viewBox="0 0 1440 1230" preserveAspectRatio="none">
+            <svg className="s7-sky-svg" viewBox={`0 0 1440 ${DH}`} preserveAspectRatio="none">
               <defs>
                 <linearGradient id="s7-rim" x1="-320" x2="1760" y1="0" y2="0" gradientUnits="userSpaceOnUse">
                   <stop offset=".15" stopColor="#8C5CF5" stopOpacity="0" /><stop offset=".5" stopColor="#BFA3FF" /><stop offset=".85" stopColor="#8C5CF5" stopOpacity="0" />
@@ -118,6 +121,8 @@ export function S7Trust() {
             </svg>
             <Head id="s7d" r={D.r} len={280} w={3.5} glow={60} dot={6} blur={6} />
           </div>
+          {/* the planet fades into flat --inverse at the very bottom, so S8's stepped navy seam continues it without a band */}
+          <span className="s7-base" aria-hidden="true" />
 
           <ul className="s7-seals" data-t="5" data-stagger>
             {SEALS.map((s) => (
@@ -155,6 +160,7 @@ export function S7Trust() {
             </svg>
             <Head id="s7m" r={M.r} len={267} w={2.5} glow={35} dot={4.5} blur={4} />
           </div>
+          <span className="s7-base s7m-base" aria-hidden="true" />
           <ul className="s7m-seals">
             {SEALS.map((s, i) => (
               <li key={s.title} className="s7m-item" data-t="5" style={{ left: `${MPOS[i][0] / 10}rem`, top: `${MPOS[i][1] / 10}rem` }}>

@@ -1,18 +1,20 @@
 /* S7 Trust. 1rem = 10 Figma px. Desktop 1374:437 (1440 x 1230), mobile 1383:553 (390 x 1240). Navy in both themes. */
-.sec.s7 { background: transparent; overflow: clip; }
-.s7-in { background: var(--inverse); color: var(--on-inverse); }
-.s7-d { height: 123rem; }
-.s7-glow { left: 12rem; top: 42rem; width: 120rem; height: 60rem; background: radial-gradient(closest-side, rgba(140, 92, 245, .28), rgba(140, 92, 245, 0)); }
+.sec.s7 { background: var(--field-2); overflow: clip; }
+/* the top 2px show the section's own (real-theme) --field-2 = the seam fill, so the seam's anti-aliased top row can never
+ * blend with navy into a hairline at fractional scales */
+.s7-in { background: linear-gradient(180deg, transparent 0 2px, var(--inverse) 2px); color: var(--on-inverse); }
+.s7-d { height: 92rem; } /* Figma 123: raised to fit a laptop screen (seals band -12.2, title -4, note beside the low seals) */
+.s7-glow { left: 12rem; top: 29.8rem; width: 120rem; height: 60rem; background: radial-gradient(closest-side, rgba(140, 92, 245, .28), rgba(140, 92, 245, 0)); }
 
 .s7-h { position: absolute; left: 0; font-weight: 800; letter-spacing: -.04em; white-space: nowrap; text-align: center; color: var(--on-inverse); }
 .s7-h .hl { display: block; }
-.s7-h--d { top: 14rem; width: 144rem; font-size: 10.4rem; line-height: 10.4rem; }
+.s7-h--d { top: 10rem; width: 144rem; font-size: 10.4rem; line-height: 10.4rem; }
 .s7-h--d .s7-h2 { margin-top: -.4rem; color: var(--inverse-muted); }
-.s7-lead { position: absolute; left: 41rem; top: 37rem; width: 62rem; text-align: center; font-size: 1.9rem; line-height: 1.55; font-weight: 500;
+.s7-lead { position: absolute; left: 41rem; top: 33rem; width: 62rem; text-align: center; font-size: 1.9rem; line-height: 1.55; font-weight: 500;
   color: color-mix(in srgb, var(--on-inverse) 80%, transparent); }
 
-/* planet (Figma ellipse 1374:442: -320, 650, 2080 x 2080): fill, violet halo above; the rim stroke is in the sky svg */
-.s7-planet { position: absolute; left: -32rem; top: 65rem; width: 208rem; height: 208rem; border-radius: 50%; pointer-events: none;
+/* planet (Figma ellipse 1374:442: -320, 650, 2080 x 2080; raised 12.2): fill, violet halo above; the rim stroke is in the sky svg */
+.s7-planet { position: absolute; left: -32rem; top: 52.8rem; width: 208rem; height: 208rem; border-radius: 50%; pointer-events: none;
   background: linear-gradient(180deg, #171a3d 0%, #0b1026 35%); box-shadow: 0 -.8rem 7rem rgba(140, 92, 245, .5); }
 .s7-sky, .s7m-sky { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
 .s7-sky-svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
@@ -27,7 +29,7 @@ html.no-motion .s7-head { display: none; }
 @media (prefers-reduced-motion: reduce) { .s7-head { display: none; } .s7-trail { display: none; } }
 
 /* seals on the rim */
-.s7-seals { position: absolute; left: 0; top: 59.17rem; width: 144rem; height: 39rem; } /* box = the seals' band (CST top 591.7), so the stagger triggers on it */
+.s7-seals { position: absolute; left: 0; top: 46.97rem; width: 144rem; height: 39rem; } /* box = the seals' band (CST top 591.7), so the stagger triggers on it */
 .s7-item { position: absolute; width: 12.8rem; height: 12.8rem; }
 .s7-seal { position: absolute; left: 0; top: 0; width: 12.8rem; height: 12.8rem; border-radius: 50%; display: flex; align-items: center; justify-content: center;
   background: rgba(20, 27, 66, .92); box-shadow: inset 0 0 0 .15rem rgba(167, 139, 250, .55), 0 0 3rem rgba(140, 92, 245, .35); }
@@ -36,7 +38,13 @@ html.no-motion .s7-head { display: none; }
 .s7-seal.is-2 .s7-code { font-size: 1.5rem; letter-spacing: .02em; }
 .s7-title { position: absolute; left: -10rem; right: -10rem; top: 14.6rem; text-align: center; font-weight: 700; font-size: 1.9rem; line-height: normal; color: #f5f3ee; white-space: nowrap; }
 .s7-body { position: absolute; left: -3.1rem; width: 19rem; top: 17.8rem; text-align: center; font-weight: 500; font-size: 1.4rem; line-height: 1.45; color: #b9b6cc; }
-.s7-note { position: absolute; left: 36rem; top: 106rem; width: 72rem; text-align: center; font-weight: 500; font-size: 1.3rem; line-height: 1.55; color: #b9b6cc; }
+.s7-note { position: absolute; left: 36rem; top: 77.6rem; width: 72rem; text-align: center; font-weight: 500; font-size: 1.3rem; line-height: 1.55; color: #b9b6cc; }
+
+/* bottom fade to flat --inverse, full viewport width (the planet is wider than the canvas): the next section's navy seam
+ * (S8, var(--inverse) in forced Light) then meets exactly the same colour, in both themes. */
+.s7-base { position: absolute; left: calc(50% - 50vw); width: 100vw; bottom: 0; height: 7rem; pointer-events: none;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--inverse) 0%, transparent) 0%, var(--inverse) 85%); }
+.s7m-base { height: 8rem; }
 
 /* seams: previous section (S6) colour, in the real theme */
 .s7-seam { position: absolute; left: 0; top: 0; width: 100%; height: 8.4rem; overflow: visible; pointer-events: none; z-index: 2; }

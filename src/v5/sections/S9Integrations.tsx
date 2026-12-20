@@ -29,6 +29,12 @@ const MOB: Sat[] = [
   { key: 'tamara', name: 'tamara', logo: 'tamara', x: 145, y: 789, s: [26.219, 17.2746], d: 'M26.219 17.2746C17.679 -29.392 9.13902 21.9013 0.59902 171.155' },
   { key: 'meta', name: 'Meta', x: 270, y: 759, s: [0.489263, 19.1692], d: 'M0.489263 19.1692C33.6159 -27.4975 66.7426 13.7959 99.8693 143.049' },
 ];
+/* Desktop fit (Figma canvas 1300 tall -> DH): the globe, orbits, links and satellites are drawn K of their Figma size
+ * vertically around the Riyadh pin (the globe and orbits uniformly, the satellites keep their x so the edges stay), then
+ * the whole group is raised LIFT. Mobile keeps Figma. */
+const DH = 955, K = 0.85, LIFT = 120;
+const fy = (y: number) => PIN_D[1] + (y - PIN_D[1]) * K - LIFT;
+const fx = (x: number) => PIN_D[0] + (x - PIN_D[0]) * K;
 const tr = (pin: [number, number], s: [number, number]) => `translate(${(pin[0] - s[0]).toFixed(3)} ${(pin[1] - s[1]).toFixed(3)})`;
 /* parallax depth + float per satellite: small (the link ends sit under the satellite's centre, so they stay covered) */
 const DEPTH = [12, 9, 14, 11, 13, 10, 8, 12];
@@ -40,7 +46,7 @@ function Satellites({ list, m }: { list: Sat[]; m?: boolean }) {
   return (
     <ul className={m ? 's9m-sats' : 's9-sats'} aria-label="Examples of tools">
       {list.map((s, i) => (
-        <li key={s.key} className={`s9-sat s9-sat--${s.key}`} style={{ left: `${s.x / 10}rem`, top: `${s.y / 10}rem` }} data-depth={DEPTH[i]} data-t="5">
+        <li key={s.key} className={`s9-sat s9-sat--${s.key}`} style={{ left: `${s.x / 10}rem`, top: `${(m ? s.y : fy(s.y + 29) - 29) / 10}rem` }} data-depth={DEPTH[i]} data-t="5">
           <span className="s9-sat-in" style={{ animationDelay: `${-(i * 0.83) % 4}s`, animationDuration: `${4.6 + (i % 3) * 0.7}s` }}>
             {s.logo ? <img src={`/v5/s9/${s.logo}.webp`} alt={s.name} loading="lazy" decoding="async" /> : <span className="s9-word">{s.name}</span>}
           </span>
@@ -64,12 +70,14 @@ export function S9Integrations() {
             <span className="hl s9-h2">Working together.</span>
           </h2>
           <p className="s9-lead" data-t="3">{LEAD}</p>
-          <svg className="s9-art" viewBox="0 0 1440 1300" preserveAspectRatio="none" aria-hidden="true" data-depth="10">
-            <ellipse cx="720" cy="900" rx="599.5" ry="219.5" fill="none" stroke="#A78BFA" strokeOpacity=".35" strokeDasharray="3 6" />
-            <ellipse cx="720" cy="900" rx="479.5" ry="159.5" fill="none" stroke="#A78BFA" strokeOpacity=".25" strokeDasharray="3 6" />
+          <svg className="s9-art" viewBox={`0 0 1440 ${DH}`} preserveAspectRatio="none" aria-hidden="true" data-depth="10">
+            <ellipse cx={fx(720)} cy={fy(900)} rx={599.5 * K} ry={219.5 * K} fill="none" stroke="#A78BFA" strokeOpacity=".35" strokeDasharray="3 6" />
+            <ellipse cx={fx(720)} cy={fy(900)} rx={479.5 * K} ry={159.5 * K} fill="none" stroke="#A78BFA" strokeOpacity=".25" strokeDasharray="3 6" />
           </svg>
-          <svg className="s9-art" viewBox="0 0 1440 1300" preserveAspectRatio="none" aria-hidden="true">
-            {DESK.map((s) => <path key={s.key} d={s.d} transform={tr(PIN_D, s.s)} fill="none" stroke="#B899FF" strokeOpacity=".55" strokeWidth="1.5" data-draw />)}
+          <svg className="s9-art" viewBox={`0 0 1440 ${DH}`} preserveAspectRatio="none" aria-hidden="true">
+            <g transform={`translate(0 ${PIN_D[1] - LIFT}) scale(1 ${K}) translate(0 ${-PIN_D[1]})`}>
+              {DESK.map((s) => <path key={s.key} d={s.d} transform={tr(PIN_D, s.s)} fill="none" stroke="#B899FF" strokeOpacity=".55" strokeWidth="1.5" data-draw />)}
+            </g>
           </svg>
           <Satellites list={DESK} />
           <span className="s9-pin-glow" aria-hidden="true" />

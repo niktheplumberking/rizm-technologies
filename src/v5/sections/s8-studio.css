@@ -1,6 +1,8 @@
 /* S8 RIZM Studio. 1rem = 10 Figma px. Desktop 1375:437 (1440 x 1360), mobile 1385:437 (390 x 1900). */
-.sec.s8 { background: var(--copper-tint); overflow: clip; }
-.s8-d { height: 136rem; }
+.sec.s8 { background: linear-gradient(180deg, #0b1026 0 2px, var(--copper-tint) 2px); overflow: clip; }
+/* top 2px = the seam's navy (Figma inverse, Light mode in both themes): the seam svg's anti-aliased top row then blends
+ * navy with navy, never with the cream/ink fill, so no hairline at fractional scales */
+.s8-d { height: 96rem; } /* Figma 136: lead + button moved beside the title, cards band raised 25 */
 .s8-seamw { position: absolute; left: 0; top: 0; width: 100%; z-index: 2; pointer-events: none; background: none; }
 .s8-seam { display: block; width: 100%; height: 8.8rem; overflow: visible; }
 .s8-seam--m { height: 4.4rem; }
@@ -12,8 +14,8 @@
 .s8-h .s8-h2 { color: var(--copper); }
 .s8-h--d { left: 7.6rem; top: 12rem; font-size: 12rem; line-height: 11.76rem; }
 .s8-h--d .s8-h2 { margin-top: -.56rem; }
-.s8-lead { position: absolute; left: 8.2rem; top: 38rem; width: 62rem; font-size: 2rem; line-height: 1.55; font-weight: 500; color: var(--ink-2); }
-.s8-cta { position: absolute; left: 8.2rem; top: 50.1rem; }
+.s8-lead { position: absolute; left: 96rem; top: 14.6rem; width: 40rem; font-size: 2rem; line-height: 1.55; font-weight: 500; color: var(--ink-2); }
+.s8-cta { position: absolute; left: 96rem; top: 32.6rem; }
 
 /* the copper block button (Figma 1402:445): BlockButton re-coloured */
 .s8-bb { color: var(--on-copper); }
@@ -30,7 +32,7 @@
 .s8-ribbon { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 
 /* ---------------- journey cards ---------------- */
-.s8-cards { position: absolute; left: 0; top: 66rem; width: 144rem; height: 48rem; }
+.s8-cards { position: absolute; left: 0; top: 41rem; width: 144rem; height: 48rem; }
 .s8-card { position: absolute; transform: rotate(var(--r, 0deg)); background: var(--surface); border: .09rem solid rgba(168, 124, 46, .25); border-radius: 1.98rem;
   overflow: hidden; box-shadow: 0 2.16rem 3.6rem -.72rem rgba(89, 64, 26, .16); color: var(--ink); }
 .s8-card > * { position: absolute; left: 1.71rem; white-space: nowrap; line-height: normal; }
@@ -66,7 +68,7 @@
 .s8-pay li { width: 5.4rem; height: 3.24rem; border-radius: .72rem; border: .09rem solid var(--line); background: #fff; overflow: hidden; }
 .s8-pay img { width: 100%; height: 100%; object-fit: contain; }
 
-.s8-cap { position: absolute; left: 0; top: 125rem; width: 144rem; text-align: center; font-size: 1.3rem; font-weight: 500; letter-spacing: .04em; color: var(--muted); white-space: nowrap; }
+.s8-cap { position: absolute; left: 0; top: 91rem; width: 144rem; text-align: center; font-size: 1.3rem; font-weight: 500; letter-spacing: .04em; color: var(--muted); white-space: nowrap; }
 
 /* ---------------- mobile ---------------- */
 .s8-m { height: 190rem; }
