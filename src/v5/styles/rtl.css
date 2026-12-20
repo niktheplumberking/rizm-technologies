@@ -44,7 +44,7 @@ html[dir='rtl'] .nv-cta { margin-left: 0; margin-right: 2rem; }
 
 /* ---------------- S1 hero: copy right, cube left ---------------- */
 html[dir='rtl'] .s1-copy { left: auto; right: 0; }
-html[dir='rtl'] .h1--d { left: auto; right: 7.2rem; top: 17.4rem; font-size: 9.6rem; line-height: 11.6rem; }
+html[dir='rtl'] .h1--d { left: auto; right: 7.2rem; top: 13.6rem; font-size: 9.6rem; line-height: 10.8rem; }
 html[dir='rtl'] .s1-sub, html[dir='rtl'] .s1-ctas, html[dir='rtl'] .s1-ar { left: auto; right: 8rem; }
 html[dir='rtl'] .s1-sub { line-height: 1.6; }
 html[dir='rtl'] .s1-cube { left: -5.6rem; }

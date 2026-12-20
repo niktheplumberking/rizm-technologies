@@ -22,15 +22,15 @@
 .s1-copy { position: absolute; left: 0; top: 0; width: 80rem; height: 91rem; }
 .h1 { font-weight: 800; color: var(--ink); white-space: nowrap; }
 .h1 .hl { display: block; }
-.h1--d { position: absolute; left: 7.2rem; top: 20.6rem; font-size: 10.4rem; line-height: 10rem; letter-spacing: -.05em; }
-.s1-sub { position: absolute; left: 8rem; top: 54.2rem; width: 52rem; font-size: 2.1rem; line-height: 1.5; font-weight: 500; color: var(--ink-2); }
-.s1-ctas { position: absolute; left: 8rem; top: 70rem; display: flex; align-items: center; gap: 3.2rem; }
+.h1--d { position: absolute; left: 7.2rem; top: 14.6rem; font-size: 10.4rem; line-height: 10rem; letter-spacing: -.05em; }
+.s1-sub { position: absolute; left: 8rem; top: 47.4rem; width: 52rem; font-size: 2.1rem; line-height: 1.5; font-weight: 500; color: var(--ink-2); }
+.s1-ctas { position: absolute; left: 8rem; top: 62.2rem; display: flex; align-items: center; gap: 3.2rem; }
 .s1-bb { --fs: 1.9rem; }
 .s1-wa { display: inline-flex; align-items: center; gap: 1rem; font-weight: 600; font-size: 1.7rem; color: var(--ink); min-height: 4.4rem; }
 .s1-wa i, .s1m-wa i { width: 1rem; height: 1rem; border-radius: 50%; background: var(--ok); flex: none; box-shadow: 0 0 0 0 rgba(31, 157, 92, .5); animation: s1-ping 2.4s var(--ease-io) infinite; }
 .s1-wa:hover { color: var(--accent-ink); }
 @keyframes s1-ping { 0% { box-shadow: 0 0 0 0 rgba(31, 157, 92, .45); } 70%, 100% { box-shadow: 0 0 0 .8rem rgba(31, 157, 92, 0); } }
-.s1-ar { position: absolute; left: 8rem; top: 81.3rem; font-family: var(--f-ar); font-weight: 700; font-size: 2.4rem; line-height: 1.4; color: var(--accent-ink); white-space: nowrap; }
+.s1-ar { position: absolute; left: 8rem; top: 73.2rem; font-family: var(--f-ar); font-weight: 700; font-size: 2.4rem; line-height: 1.4; color: var(--accent-ink); white-space: nowrap; }
 
 /* ---------- logo band (0, 910, 1440 x 150) + seam (0, 855, 56 high) ---------- */
 .s1-band { position: relative; background: var(--inverse); color: var(--on-inverse); }
